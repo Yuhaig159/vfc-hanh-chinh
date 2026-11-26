@@ -1,0 +1,7 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {read} from '@/lib/server';
+import {searchText} from '@/lib/format';
+import {errorResult} from '@/lib/errors';
+import {errorStatus} from '@/lib/http';
+import type {Row} from '@/lib/types';
+export async function GET(req:NextRequest){try{const q=req.nextUrl.searchParams.get('q')?.slice(0,150)??'';if(q.length<2)return NextResponse.json([]);const [ships,dir,docs,water]=await Promise.all([read('shipments',{q,from:'2000-01-01',to:'2200-12-31',limit:5}),read('directory'),read<Row[]>('stock_documents',{q,from:'2000-01-01',to:'2200-12-31'}),read<Row[]>('water_search',{q})]);const needle=searchText(q);const results=[...water,...ships.rows.slice(0,5).map((s:Row)=>({group:'Thư gửi',title:s.tracking_code||s.code,description:s.recipient_org_name||s.recipient_name,href:'/thu-gui/'+s.id})),...docs.slice(0,5).map(s=>({group:'Phiếu kho',title:s.doc_no||'Phiếu nháp',description:s.counterpart_name||s.supplier_name,href:'/kho/phieu/'+s.id})),...dir.items.filter((s:Row)=>searchText(s.code+' '+s.name).includes(needle)).slice(0,5).map((s:Row)=>({group:'Vật tư',title:s.name,description:s.code,href:'/kho/the-kho/'+s.id})),...dir.contacts.filter((s:Row)=>searchText(s.full_name+' '+s.organization_name+' '+s.phone).includes(needle)).slice(0,5).map((s:Row)=>({group:'Danh bạ',title:s.full_name,description:s.organization_name,href:'/danh-muc/nguoi-nhan'}))];return NextResponse.json(results,{headers:{'Cache-Control':'no-store'}});}catch(e){return NextResponse.json(errorResult(e),{status:errorStatus(e)});}}

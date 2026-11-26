@@ -1,0 +1,20 @@
+import type {Metadata} from 'next';
+import {appName} from '@/lib/brand';
+import '@fontsource/encode-sans/400.css';
+import '@fontsource/encode-sans/500.css';
+import '@fontsource/encode-sans/600.css';
+import '@fontsource/encode-sans/700.css';
+import '@fontsource/encode-sans/vietnamese-400.css';
+import '@fontsource/encode-sans/vietnamese-500.css';
+import '@fontsource/encode-sans/vietnamese-600.css';
+import '@fontsource/encode-sans/vietnamese-700.css';
+import './globals.css';
+import './warehouses.css';
+import './operations.css';
+import './water.css';
+import './water-calendar.css';
+import './settings.css';
+import './handbook.css';
+import './shell.css';
+export const metadata:Metadata={title:{default:appName,template:`%s | ${appName}`},description:'Quản lý thư gửi, kho vật tư, cấp phát và nước uống nội bộ VFC.'};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="vi"><body>{children}</body></html>;}

@@ -1,0 +1,561 @@
+{
+  "source": {
+    "number": "138/QyĐ/VFC-NSHC",
+    "effective_on": "2026-03-11",
+    "sha256": "00f1d2b9b82bc698159f398411571faac12062504405bc88aa557bd29729dfa6",
+    "file_name": "138. Quy định cấp phát đồng phục và đồ BHDLĐ.pdf",
+    "pages": 4
+  },
+  "categories": [
+    {
+      "id": "blue_shirt",
+      "name": "Áo xanh thương hiệu VFC",
+      "unit": "áo",
+      "needs_size": true
+    },
+    {
+      "id": "leather_shoes",
+      "name": "Giày tây",
+      "unit": "đôi",
+      "needs_size": true
+    },
+    {
+      "id": "safety_shoes",
+      "name": "Giày bảo hộ lao động",
+      "unit": "đôi",
+      "needs_size": true
+    },
+    {
+      "id": "ppe_set",
+      "name": "Quần áo bảo hộ lao động",
+      "unit": "bộ",
+      "needs_size": true
+    },
+    {
+      "id": "pco_set",
+      "name": "Đồng phục PCO: áo thun, quần tây",
+      "unit": "bộ",
+      "needs_size": true
+    },
+    {
+      "id": "raincoat",
+      "name": "Áo mưa",
+      "unit": "áo",
+      "needs_size": false
+    },
+    {
+      "id": "pco_cap",
+      "name": "Nón vải PCO",
+      "unit": "nón",
+      "needs_size": false
+    },
+    {
+      "id": "helmet",
+      "name": "Nón bảo hiểm",
+      "unit": "cái",
+      "needs_size": false
+    },
+    {
+      "id": "backpack",
+      "name": "Ba lô Sakos",
+      "unit": "cái",
+      "needs_size": false
+    },
+    {
+      "id": "gloves",
+      "name": "Găng tay",
+      "unit": "theo mặt hàng",
+      "needs_size": true
+    },
+    {
+      "id": "mask",
+      "name": "Khẩu trang",
+      "unit": "theo mặt hàng",
+      "needs_size": false
+    },
+    {
+      "id": "security_set",
+      "name": "Đồng phục bảo vệ",
+      "unit": "bộ",
+      "needs_size": true
+    },
+    {
+      "id": "security_shoes",
+      "name": "Giày bảo vệ",
+      "unit": "đôi",
+      "needs_size": true
+    },
+    {
+      "id": "cleaning_shirt",
+      "name": "Áo thun tạp vụ",
+      "unit": "áo",
+      "needs_size": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "blue_shirt_1",
+      "category_id": "blue_shirt",
+      "quantity": 4,
+      "criteria": {
+        "blue_class": [
+          "group1"
+        ]
+      },
+      "reference": "Trang 3, mục 1 – Nhóm 1",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "blue_shirt_2",
+      "category_id": "blue_shirt",
+      "quantity": 3,
+      "criteria": {
+        "blue_class": [
+          "pco_specialist"
+        ]
+      },
+      "reference": "Trang 3, mục 1 – Nhóm 2, chuyên viên / trưởng phó kỹ thuật PCO",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "blue_shirt_3",
+      "category_id": "blue_shirt",
+      "quantity": 3,
+      "criteria": {
+        "blue_class": [
+          "kt_station"
+        ]
+      },
+      "reference": "Trang 3, mục 1 – Nhóm 2, trưởng trạm Khử trùng",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "blue_shirt_4",
+      "category_id": "blue_shirt",
+      "quantity": 2,
+      "criteria": {
+        "blue_class": [
+          "kt_team"
+        ]
+      },
+      "reference": "Trang 3, mục 1 – Nhóm 2, trưởng nhóm Khử trùng",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "blue_shirt_5",
+      "category_id": "blue_shirt",
+      "quantity": 1,
+      "criteria": {
+        "blue_class": [
+          "group3"
+        ]
+      },
+      "reference": "Trang 3, mục 1 – Nhóm 3",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "leather_shoes_6",
+      "category_id": "leather_shoes",
+      "quantity": 1,
+      "criteria": {
+        "sector": [
+          "NOD"
+        ],
+        "role": [
+          "sales_marketing"
+        ]
+      },
+      "reference": "Trang 3, mục 2 – NOD Sales & MKT",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "leather_shoes_7",
+      "category_id": "leather_shoes",
+      "quantity": 1,
+      "criteria": {
+        "sector": [
+          "PCO"
+        ],
+        "role": [
+          "station_lead",
+          "team_lead",
+          "field_technician",
+          "field_worker",
+          "service_driver",
+          "warehouse"
+        ],
+        "field_work": [
+          true
+        ],
+        "hospitality": [
+          true
+        ]
+      },
+      "reference": "Trang 3, mục 2 – PCO tại khách sạn, resort, nhà hàng",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "safety_shoes_8",
+      "category_id": "safety_shoes",
+      "quantity": 1,
+      "criteria": {
+        "sector": [
+          "KT",
+          "PCO"
+        ],
+        "role": [
+          "station_lead",
+          "team_lead",
+          "field_technician",
+          "field_worker",
+          "service_driver",
+          "forklift_driver",
+          "warehouse"
+        ],
+        "fumigation_work": [
+          true
+        ]
+      },
+      "reference": "Trang 3, mục 3 – công tác Khử trùng tại hiện trường",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "safety_shoes_9",
+      "category_id": "safety_shoes",
+      "quantity": 1,
+      "criteria": {
+        "sector": [
+          "NOD"
+        ],
+        "role": [
+          "production_worker",
+          "production_support",
+          "warehouse"
+        ],
+        "packing_work": [
+          true
+        ]
+      },
+      "reference": "Trang 3, mục 3 – sản xuất hiện trường, nhà máy đóng gói",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "safety_shoes_10",
+      "category_id": "safety_shoes",
+      "quantity": 1,
+      "criteria": {
+        "sector": [
+          "SUPPORT"
+        ],
+        "role": [
+          "building_technical"
+        ]
+      },
+      "reference": "Trang 3, mục 3 – kỹ thuật tòa nhà",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "ppe_set_11",
+      "category_id": "ppe_set",
+      "quantity": 4,
+      "criteria": {
+        "sector": [
+          "KT"
+        ],
+        "role": [
+          "team_lead",
+          "field_technician",
+          "field_worker",
+          "service_driver",
+          "forklift_driver",
+          "warehouse"
+        ],
+        "field_work": [
+          true
+        ]
+      },
+      "reference": "Trang 4, mục 4 – công tác Khử trùng hiện trường",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "ppe_set_12",
+      "category_id": "ppe_set",
+      "quantity": 2,
+      "criteria": {
+        "sector": [
+          "KT"
+        ],
+        "role": [
+          "station_lead"
+        ],
+        "field_work": [
+          true
+        ]
+      },
+      "reference": "Trang 4, mục 4 – trưởng trạm",
+      "months": 12,
+      "pending": "specific"
+    },
+    {
+      "id": "ppe_set_13",
+      "category_id": "ppe_set",
+      "quantity": 4,
+      "criteria": {
+        "sector": [
+          "NOD"
+        ],
+        "role": [
+          "production_worker",
+          "production_support",
+          "warehouse"
+        ]
+      },
+      "reference": "Trang 4, mục 4 – sản xuất NOD",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "pco_set_14",
+      "category_id": "pco_set",
+      "quantity": 4,
+      "criteria": {
+        "sector": [
+          "PCO"
+        ],
+        "role": [
+          "station_lead",
+          "team_lead",
+          "field_technician",
+          "field_worker",
+          "service_driver"
+        ],
+        "field_work": [
+          true
+        ]
+      },
+      "reference": "Trang 4, mục 5 – công tác PCO hiện trường",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "pco_set_15",
+      "category_id": "pco_set",
+      "quantity": 3,
+      "criteria": {
+        "sector": [
+          "PCO"
+        ],
+        "role": [
+          "warehouse"
+        ]
+      },
+      "reference": "Trang 4, mục 5 – thủ kho PCO",
+      "months": 12,
+      "pending": "specific"
+    },
+    {
+      "id": "pco_set_16",
+      "category_id": "pco_set",
+      "quantity": 1,
+      "criteria": {
+        "sector": [
+          "PCO"
+        ],
+        "role": [
+          "technical_specialist",
+          "technical_head"
+        ]
+      },
+      "reference": "Trang 4, mục 5 – chuyên viên / trưởng phó kỹ thuật PCO",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "pco_set_17",
+      "category_id": "pco_set",
+      "quantity": 3,
+      "criteria": {
+        "sector": [
+          "SUPPORT"
+        ],
+        "role": [
+          "building_technical"
+        ]
+      },
+      "reference": "Trang 4, mục 5 – kỹ thuật tòa nhà",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "raincoat_18",
+      "category_id": "raincoat",
+      "quantity": 1,
+      "criteria": {},
+      "reference": "Trang 4, mục 6 – toàn thể nhân viên công ty",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "pco_cap_19",
+      "category_id": "pco_cap",
+      "quantity": 2,
+      "criteria": {
+        "sector": [
+          "PCO"
+        ],
+        "field_work": [
+          true
+        ]
+      },
+      "reference": "Trang 4, mục 7 – công tác PCO hiện trường",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "helmet_20",
+      "category_id": "helmet",
+      "quantity": 1,
+      "criteria": {
+        "sector": [
+          "NOD"
+        ],
+        "role": [
+          "sales_marketing"
+        ]
+      },
+      "reference": "Trang 4, mục 8 – NOD Sales & MKT",
+      "months": 24,
+      "pending": null
+    },
+    {
+      "id": "backpack_21",
+      "category_id": "backpack",
+      "quantity": 1,
+      "criteria": {
+        "sector": [
+          "NOD"
+        ],
+        "role": [
+          "sales_marketing"
+        ]
+      },
+      "reference": "Trang 4, mục 9 – NOD Sales & MKT",
+      "months": 24,
+      "pending": null
+    },
+    {
+      "id": "gloves_22",
+      "category_id": "gloves",
+      "quantity": null,
+      "criteria": {
+        "sector": [
+          "KT",
+          "PCO"
+        ],
+        "field_work": [
+          true
+        ]
+      },
+      "reference": "Trang 4, mục 10 – dịch vụ Khử trùng / PCO",
+      "months": null,
+      "pending": null
+    },
+    {
+      "id": "gloves_23",
+      "category_id": "gloves",
+      "quantity": null,
+      "criteria": {
+        "role": [
+          "agrochemical_store",
+          "logistics",
+          "warehouse"
+        ]
+      },
+      "reference": "Trang 4, mục 10 – cung ứng BVTV, giao nhận, thủ kho",
+      "months": null,
+      "pending": null
+    },
+    {
+      "id": "mask_24",
+      "category_id": "mask",
+      "quantity": null,
+      "criteria": {
+        "sector": [
+          "KT",
+          "PCO"
+        ],
+        "field_work": [
+          true
+        ]
+      },
+      "reference": "Trang 4, mục 10 – dịch vụ Khử trùng / PCO",
+      "months": null,
+      "pending": null
+    },
+    {
+      "id": "mask_25",
+      "category_id": "mask",
+      "quantity": null,
+      "criteria": {
+        "role": [
+          "agrochemical_store",
+          "logistics",
+          "warehouse"
+        ]
+      },
+      "reference": "Trang 4, mục 10 – cung ứng BVTV, giao nhận, thủ kho",
+      "months": null,
+      "pending": null
+    },
+    {
+      "id": "security_set_26",
+      "category_id": "security_set",
+      "quantity": 2,
+      "criteria": {
+        "role": [
+          "security"
+        ]
+      },
+      "reference": "Trang 4, mục 11",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "security_shoes_27",
+      "category_id": "security_shoes",
+      "quantity": 1,
+      "criteria": {
+        "role": [
+          "security"
+        ]
+      },
+      "reference": "Trang 4, mục 12 – giày bảo vệ",
+      "months": 12,
+      "pending": null
+    },
+    {
+      "id": "cleaning_shirt_28",
+      "category_id": "cleaning_shirt",
+      "quantity": 4,
+      "criteria": {
+        "role": [
+          "cleaning"
+        ]
+      },
+      "reference": "Trang 4, dòng cuối – áo thun tạp vụ (STT 12 lặp)",
+      "months": 12,
+      "pending": null
+    }
+  ]
+}

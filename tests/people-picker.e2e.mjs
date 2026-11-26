@@ -1,0 +1,15 @@
+import {chromium,expect} from '@playwright/test';
+import {readFile,writeFile} from 'node:fs/promises';
+const config=JSON.parse(await readFile('.local/analysis/water-qa-env.json','utf8')),base='http://127.0.0.1:'+config.port;
+if(!(await(await fetch(base+'/api/health')).json()).sandbox)throw Error('Separate sample instance required');
+const b=await chromium.launch({channel:'chrome',headless:true}),c=await b.newContext({viewport:{width:1440,height:1000}}),p=await c.newPage();
+await p.goto(base+'/login');await p.getByLabel('Email',{exact:true}).fill('huy@vfc.local');await p.getByLabel('Mật khẩu',{exact:true}).fill('VfcLocal!2026');await p.getByRole('button',{name:'Đăng nhập',exact:true}).click();await p.waitForURL(base+'/');
+const dir=await(await c.request.get(base+'/api/read?kind=directory')).json(),people=await(await c.request.get(base+'/api/read?kind=people&q='+encodeURIComponent('qa_Tên được cập nhật'))).json(),person=people.rows[0];expect(person).toBeTruthy();expect(dir.employees.some(e=>e.id===person.id)).toBe(false);
+const errors=[];p.on('pageerror',e=>errors.push(e.message));
+try{
+ await p.goto(base+'/kho/cap-phat');await p.getByRole('button',{name:'Tạo phiếu cấp phát',exact:true}).click();let d=p.getByRole('dialog').filter({visible:true});await d.getByRole('combobox',{name:'Người nhận',exact:true}).fill(person.employee_code);await d.getByRole('option').filter({hasText:person.employee_code}).click();await expect(d.getByRole('combobox',{name:'Phòng ban',exact:true})).toHaveValue(person.department_id);await p.screenshot({path:'.local/evidence/people/stock-picker.png',fullPage:true});await d.getByRole('button',{name:'Đóng',exact:true}).last().click();
+ await p.goto(base+'/nuoc-uong');await p.getByRole('button',{name:'Cấp nước',exact:true}).click();d=p.getByRole('dialog').filter({visible:true});await d.getByRole('combobox',{name:'Người nhận nước',exact:true}).fill(person.employee_code);await d.getByRole('option').filter({hasText:person.employee_code}).click();await expect(d.getByRole('combobox',{name:'Người nhận nước',exact:true})).toHaveValue(person.full_name);await p.screenshot({path:'.local/evidence/people/water-picker.png',fullPage:true});await d.getByRole('button',{name:'Đóng',exact:true}).last().click();
+ await p.goto(base+'/bao-cao/kho?view=issues');await p.getByRole('combobox',{name:'Người nhận trong báo cáo',exact:true}).fill(person.employee_code);await p.getByRole('option').filter({hasText:person.employee_code}).click();await p.getByRole('button',{name:'Xem báo cáo',exact:true}).click();await expect(p).toHaveURL(new RegExp('person='+person.id));await expect(p.getByRole('combobox',{name:'Người nhận trong báo cáo',exact:true})).toHaveValue(person.full_name);
+ expect(errors).toEqual([]);
+ await writeFile('.local/evidence/people/picker-retest.json',JSON.stringify({passed:true,person:person.employee_code,stock:true,water:true,report:true,errors},null,2));console.log('PASS stock, water and report pickers find and retain a person beyond the first 100 records');
+}finally{await b.close();}

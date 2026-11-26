@@ -1,0 +1,11 @@
+'use client';
+import {useState} from 'react';
+import {useCommand} from '@/components/ui';
+import {date,dateTime,quantity} from '@/lib/format';
+import {allocationKinds} from '@/lib/allocations';
+import Link from 'next/link';
+import type {Row} from '@/lib/types';
+export function DeliveryHistory({rows}:{rows:Row[]}){
+ const [selected,setSelected]=useState<string[]>([]),cmd=useCommand();
+ return <><div className="table-wrap"><table><thead><tr><th aria-label="Chọn ký nhận"/><th>Nhân sự / đơn vị</th><th>Loại / số lượng</th><th>Thời điểm / đợt</th><th>Bàn giao</th><th>Ký nhận</th><th>Phiếu kho</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td><input type="checkbox" aria-label={'Ký nhận '+r.employee_code+' '+r.category_name} disabled={r.acknowledged||r.document_status!=='posted'} checked={selected.includes(r.id)} onChange={e=>setSelected(a=>e.target.checked?[...a,r.id]:a.filter(id=>id!==r.id))}/></td><td>{r.rule_snapshot.employee_name||r.full_name}<small>{r.employee_code} · {r.department_name}</small></td><td>{r.category_name}<small>{quantity(r.quantity)} {r.unit} · {allocationKinds[r.kind]??r.kind}</small></td><td>{date(r.business_date)} {r.business_time?.slice(0,5)}<small><Link href={'/kho/dong-phuc/'+r.campaign_id}>{r.campaign_name}</Link></small></td><td>{r.handover_mode==='unit'?'Qua đầu mối đơn vị':'Giao trực tiếp'}<small>{r.receiver_name}</small></td><td>{r.document_status!=='posted'?'Phiếu đã đảo / ngừng hiệu lực':r.acknowledged?'Đã xác nhận thực nhận':'Chờ xác nhận từng người'}{r.acknowledged_at&&<small>{dateTime(r.acknowledged_at)}</small>}</td><td><Link className="table-link" href={'/kho/phieu/'+r.document_id}>{r.doc_no}</Link></td></tr>)}</tbody></table>{!rows.length&&<p className="panel-subnote">Chưa có lần giao theo bộ lọc này.</p>}</div><div className="form-actions no-print"><span className="form-note left">Chỉ xác nhận khi đã có ký nhận hoặc căn cứ từng người thực nhận.</span><button className="button primary" disabled={!selected.length||cmd.busy} onClick={async()=>{const reason=window.prompt('Căn cứ xác nhận thực nhận: số danh sách ký nhận, biên bản hoặc nội dung đối chiếu');if(reason?.trim())if(await cmd.run('allocation.acknowledge',{ids:selected,reason},'Đã ghi nhận ký nhận.'))setSelected([]);}}>Xác nhận {selected.length} dòng đã nhận</button></div>{cmd.feedback}</>;
+}

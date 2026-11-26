@@ -1,0 +1,9 @@
+import Link from 'next/link';
+import {read} from '@/lib/server';
+import {PageHeader,ExportLink} from '@/components/page';
+import {AllocationTabs} from '@/components/allocations/common';
+import {DeliveryHistory} from '@/components/allocations/acknowledge';
+import {PrintButton} from '@/components/record-actions';
+import {StockTabs} from '@/components/stock-tabs';
+import type {Row} from '@/lib/types';
+export default async function AllocationHistory({searchParams}:{searchParams:Promise<Row>}){const p=await searchParams,d=await read('allocation_deliveries',{...p,limit:50}),page=Number(d.page),pages=Math.max(1,Math.ceil(d.total/50)),link=(n:number)=>'/kho/dong-phuc/lich-su?'+new URLSearchParams({...p,page:String(n)});return <><PageHeader title="Lịch sử cấp và ký nhận" description="Đã giao cho đơn vị và xác nhận từng người được theo dõi riêng."><ExportLink kind="allocation-deliveries" params={p}/><PrintButton/></PageHeader><StockTabs active="dong-phuc"/><AllocationTabs active="lich-su"/><section className="panel"><form className="filters">{p.id&&<input type="hidden" name="id" value={p.id}/>}<label className="filter-field filter-search"><span>Nhân sự, đợt hoặc số phiếu</span><input name="q" defaultValue={p.q??''}/></label><label className="filter-field"><span>Năm</span><input type="number" name="year" min="2026" max="2200" defaultValue={p.year??''}/></label><button className="button secondary">Xem</button>{p.id&&<Link className="text-link" href={'/kho/dong-phuc/'+p.id}>Về đợt đang xem</Link>}</form><DeliveryHistory rows={d.rows}/><div className="table-foot"><span>{d.total} dòng · Bản in chỉ gồm các dòng trên trang {page}.</span><div className="pagination"><span>Trang {page}/{pages}</span>{page>1&&<Link className="button secondary" href={link(page-1)}>Trang trước</Link>}{page<pages&&<Link className="button secondary" href={link(page+1)}>Trang sau</Link>}</div></div></section></>;}

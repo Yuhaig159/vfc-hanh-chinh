@@ -1,0 +1,33 @@
+.app-shell{--sidebar-width:234px;height:100dvh;overflow:hidden}
+.app-shell .sidebar{width:var(--sidebar-width);height:100dvh;min-height:0}
+.app-shell .workspace{margin-left:var(--sidebar-width);width:calc(100% - var(--sidebar-width));height:100dvh;min-height:0;overflow:hidden}
+.sidebar-brand{flex-shrink:0}
+.sidebar-header{position:relative;flex-shrink:0}
+.sidebar-header .sidebar-brand img{width:128px;height:102px}
+.sidebar-navigation{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain}
+.sidebar-navigation .nav-heading{margin-top:20px}
+.sidebar-bottom{flex-shrink:0;margin-top:0}
+.topbar{flex:0 0 76px;position:relative;z-index:25}
+.topbar-left{display:flex;align-items:center;gap:15px;min-width:0;flex:1}
+.sidebar-toggle{position:absolute;top:12px;right:12px;width:30px;height:30px;padding:0;border-color:transparent;background:transparent;z-index:1}
+.sidebar-toggle svg{width:17px;height:17px;stroke-width:1.6}
+.sidebar-toggle:hover{background:var(--tint8)}
+.topbar-left .breadcrumbs{min-width:0}
+.topbar-left .breadcrumbs strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workspace-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scroll-padding-top:24px;display:flex;flex-direction:column}
+.workspace-scroll>.main-content{flex:1 0 auto}
+.workspace-scroll>.workspace-footer{flex-shrink:0}
+.workspace-scroll .water-event{scroll-margin-top:24px}
+.workspace>.sandbox-notice{flex-shrink:0}
+.app-shell.sidebar-collapsed{--sidebar-width:76px}
+.sidebar-collapsed .sidebar-header{display:flex;flex-direction:column;padding-top:12px}
+.sidebar-collapsed .sidebar-toggle{position:static;margin:0 auto}
+.sidebar-collapsed .sidebar-brand{height:100px;padding:12px 7px;align-items:center;justify-content:center}
+.sidebar-collapsed .sidebar-brand img{width:64px;height:60px;margin:0}
+.sidebar-collapsed .sidebar-brand>span,.sidebar-collapsed .nav-heading,.sidebar-collapsed .nav-label,.sidebar-collapsed .sample-panel{display:none}
+.sidebar-collapsed .sidebar nav{padding:12px 10px}
+.sidebar-collapsed .sidebar-bottom{padding:12px 10px}
+.sidebar-collapsed .nav-item{justify-content:center;padding:12px 0;min-height:46px;gap:0}
+.sidebar-collapsed .nav-selected{right:4px}
+@media(max-width:1180px){.app-shell{--sidebar-width:208px}.topbar-left{gap:10px}}
+@media print{.app-shell{height:auto;overflow:visible}.app-shell .workspace{margin:0;width:auto;height:auto;overflow:visible;display:block}.workspace-scroll{display:block;overflow:visible}.workspace-scroll>.main-content{padding:0}}
