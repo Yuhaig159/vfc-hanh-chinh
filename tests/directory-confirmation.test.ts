@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {createDatabase,seed,read,command,memberIds} from '../scripts/db-core.mjs';
 let db:any,dir:any,branch:any,child:any,person:any,mail:any;
 const actor=memberIds[0],get=(kind:string,p:any={})=>read(db,actor,kind,p);
-async function accepted(op:string,p:any){const impact=await get('directory_impact',{operation:op,payload:p});return command(db,actor,op,{...p,confirmation:'Tôi đồng ý',impact_token:impact.token},randomUUID());}
+async function accepted(op:string,p:any){if(op==='directory.delete')p={...p,delete_mode:'permanent'};const impact=await get('directory_impact',{operation:op,payload:p});return command(db,actor,op,{...p,confirmation:'Tôi đồng ý',impact_token:impact.token},randomUUID());}
 beforeAll(async()=>{db=await createDatabase();await seed(db);dir=await get('directory');});
 afterAll(async()=>{await db?.close();});
 it('requires typed acceptance and the reviewed impact at the database boundary',async()=>{
@@ -25,12 +25,13 @@ it('previews descendants and usage; refuses to orphan active personnel',async()=
  expect(impact.children).toBe(1);expect(impact.active_people).toBe(1);expect(impact.references).toBeGreaterThan(0);
  await expect(accepted('directory.delete',p)).rejects.toThrow('DIRECTORY_REPLACEMENT_REQUIRED');
 });
-it('archives a subtree, moves current personnel, preserves historical snapshots and refresh revision',async()=>{
+it('deletes a subtree, moves personnel and document links, preserves recorded names and refreshes revision',async()=>{
  const before=await get('shipment',{id:mail.id}),status=await get('app_status'),target=dir.departments.find((d:any)=>d.code==='NSHC');
  await accepted('directory.delete',{kind:'departments',id:branch.id,version:branch.version,replacement_id:target.id});
- const next=await get('directory');expect(next.departments.find((d:any)=>d.id===branch.id).is_active).toBe(false);expect(next.departments.find((d:any)=>d.id===child.id).is_active).toBe(false);
+ const next=await get('directory');expect(next.departments.some((d:any)=>d.id===branch.id||d.id===child.id)).toBe(false);
  expect((await get('people',{q:'QA-CF'})).rows[0].department_id).toBe(target.id);
  expect((await get('shipment',{id:mail.id})).department_name).toBe(before.department_name);
+ expect((await get('shipment',{id:mail.id})).department_id).toBe(target.id);
  expect(Number((await get('app_status')).revision)).toBeGreaterThan(Number(status.revision));
 });
 it('requires the same explicit review for work/size changes in the Personnel directory',async()=>{
@@ -44,7 +45,7 @@ it('requires one reviewed acceptance for a whole directory import transaction',a
  expect((await accepted('import.commit',p)).count).toBe(1);
  expect((await get('directory')).contacts.some((r:any)=>r.full_name==='qa_Liên hệ nhập')).toBe(true);
 });
-it('renames an existing group to an archived name while retaining its identity and descendants',async()=>{
+it('reuses a deleted name while retaining the renamed group identity and descendants',async()=>{
  const current=(await get('directory')).departments.find((d:any)=>d.code==='KCN');
  const archived=await accepted('directory.save',{kind:'departments',name:'Khối Hỗ Trợ',node_type:'group',parent_id:current.parent_id,code:'QA-ARCHIVED-SUPPORT'});
  await accepted('directory.delete',{kind:'departments',id:archived.id,version:archived.version});
@@ -52,13 +53,13 @@ it('renames an existing group to an archived name while retaining its identity a
  const renamed=await accepted('directory.save',{kind:'departments',...current,name:'Khối Hỗ trợ'});
  expect(renamed.id).toBe(current.id);expect(renamed.code).toBe('KCN');expect(renamed.version).toBe(current.version+1);
  expect((await get('directory')).departments.filter((d:any)=>d.parent_id===current.id).map((d:any)=>d.id).sort()).toEqual(children);
- await expect(accepted('directory.save',{kind:'departments',...archived,version:archived.version+1,is_active:true})).rejects.toThrow('ORGANIZATION_NAME_EXISTS');
+ await expect(accepted('directory.save',{kind:'departments',...archived,is_active:true})).rejects.toThrow('NOT_FOUND');
  await expect(accepted('directory.save',{kind:'departments',name:' KHỐI  HỖ TRỢ ',node_type:'group',parent_id:current.parent_id})).rejects.toThrow('ORGANIZATION_NAME_EXISTS');
  const sameNameElsewhere=await accepted('directory.save',{kind:'departments',name:'Khối Hỗ trợ',node_type:'group',parent_id:dir.departments.find((d:any)=>d.system_key==='executive').id});
  expect(sameNameElsewhere.id).not.toBe(renamed.id);
 });
-it('distinguishes duplicate active and archived organization codes from duplicate names',async()=>{
+it('rejects a live duplicate code and releases codes when units are deleted',async()=>{
  const parent=dir.departments.find((d:any)=>d.system_key==='nod').id;
  await expect(accepted('directory.save',{kind:'departments',name:'qa_Tên chưa dùng',parent_id:parent,code:'kcn'})).rejects.toThrow('ORGANIZATION_CODE_EXISTS');
- await expect(accepted('directory.save',{kind:'departments',name:'qa_Tên khác',parent_id:parent,code:'qa-archived-support'})).rejects.toThrow('ORGANIZATION_CODE_ARCHIVED');
+ expect((await accepted('directory.save',{kind:'departments',name:'qa_Tên khác',parent_id:parent,code:'qa-archived-support'})).code).toBe('qa-archived-support');
 });
