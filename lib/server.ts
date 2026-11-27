@@ -23,15 +23,21 @@ export const supabase=cache(async()=>{
  if(process.env.APP_ENV!=='production'&&!['localhost','127.0.0.1'].includes(new URL(url).hostname))throw new AppError('DATABASE_UNAVAILABLE');
  return createServerClient(url,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,{cookies:{getAll:()=>jar.getAll(),setAll:list=>{try{list.forEach(({name,value,options})=>jar.set(name,value,{...options,httpOnly:true,sameSite:'lax',secure:process.env.APP_ENV==='production'}));}catch{}}}});
 });
+const cloudIdentity=cache(async()=>{
+ const {data,error}=await(await supabase()).auth.getClaims();
+ if(error||!data?.claims?.sub)return null;
+ return {id:data.claims.sub,email:String(data.claims.email??'')};
+});
 export const getMember=cache(async():Promise<Member|null>=>{
  if(embedded){const token=(await cookies()).get(sessionCookie)?.value;if(!token)return null;try{return(await localCall('/session',{token})).user;}catch(e){if(e instanceof AppError&&e.code==='AUTH_REQUIRED')return null;throw e;}}
- const client=await supabase();const {data,error}=await client.auth.getClaims();const claims=data?.claims;if(error||!claims?.sub)return null;const user={id:claims.sub,email:String(claims.email??'')};const {data:member}=await client.from('app_members').select('*').eq('user_id',user.id).eq('is_active',true).single();return member?{id:user.id,email:user.email??'',display_name:member.display_name}:null;
+ const user=await cloudIdentity();if(!user)return null;const {data:member}=await(await supabase()).from('app_members').select('*').eq('user_id',user.id).eq('is_active',true).single();return member?{id:user.id,email:user.email,display_name:member.display_name}:null;
 });
 export async function requireMember(){const member=await getMember();if(!member)throw new AppError('AUTH_REQUIRED');return member;}
 export async function pageMember(){const m=await getMember();if(!m)redirect('/login');return m;}
 const memoRead=cache(async(kind:string,serialized:string):Promise<any>=>{
  const params=JSON.parse(serialized);
  if(embedded){await requireMember();return(await localCall('/read',{token:(await cookies()).get(sessionCookie)?.value,kind,params})).data;}
+ if(!await cloudIdentity())throw new AppError('AUTH_REQUIRED');
  // rpc_read authenticates and checks active membership in the same database call.
  // Avoid a separate remote member lookup for every protected API read.
  const {data,error}=await(await supabase()).rpc('rpc_read',{kind,p:params});if(error)throw new AppError(error.message);return data;
