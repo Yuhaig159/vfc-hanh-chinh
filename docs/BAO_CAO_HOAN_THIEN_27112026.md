@@ -35,6 +35,7 @@ Bản cập nhật đã chạy trên http://localhost:3000 với dữ liệu t�
 - TypeScript và bản dựng sản xuất đạt.
 - Kiểm tra giao diện tại 1440×900, 1280×720 và 1024×768: không tràn ngang trang; cây cơ cấu, danh sách chọn và xác nhận hoạt động.
 - Kiểm tra HTTP trên dữ liệu mẫu riêng: JSON sai trả 400; tải tệp mới trả 410; ba yêu cầu xuất đồng thời trả 200, 429, 429.
+- Luồng số hóa đơn trực tiếp đạt tại danh sách thư, chi tiết, báo cáo, xuất bảng và kiểm tra nhập dữ liệu. Số hóa đơn mới không bắt buộc tạo trước trong sổ hóa đơn.
 - Sao lưu/khôi phục tại máy, kiểm tra mã hóa và đối chiếu dữ liệu ứng dụng phục hồi đạt trên dữ liệu thử.
 - Không nạp dữ liệu mẫu hoặc ghi thử nghiệp vụ vào Supabase chính thức.
 
