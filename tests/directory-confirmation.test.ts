@@ -44,3 +44,21 @@ it('requires one reviewed acceptance for a whole directory import transaction',a
  expect((await accepted('import.commit',p)).count).toBe(1);
  expect((await get('directory')).contacts.some((r:any)=>r.full_name==='qa_Liên hệ nhập')).toBe(true);
 });
+it('renames an existing group to an archived name while retaining its identity and descendants',async()=>{
+ const current=(await get('directory')).departments.find((d:any)=>d.code==='KCN');
+ const archived=await accepted('directory.save',{kind:'departments',name:'Khối Hỗ Trợ',node_type:'group',parent_id:current.parent_id,code:'QA-ARCHIVED-SUPPORT'});
+ await accepted('directory.delete',{kind:'departments',id:archived.id,version:archived.version});
+ const children=dir.departments.filter((d:any)=>d.parent_id===current.id).map((d:any)=>d.id).sort();
+ const renamed=await accepted('directory.save',{kind:'departments',...current,name:'Khối Hỗ trợ'});
+ expect(renamed.id).toBe(current.id);expect(renamed.code).toBe('KCN');expect(renamed.version).toBe(current.version+1);
+ expect((await get('directory')).departments.filter((d:any)=>d.parent_id===current.id).map((d:any)=>d.id).sort()).toEqual(children);
+ await expect(accepted('directory.save',{kind:'departments',...archived,version:archived.version+1,is_active:true})).rejects.toThrow('ORGANIZATION_NAME_EXISTS');
+ await expect(accepted('directory.save',{kind:'departments',name:' KHỐI  HỖ TRỢ ',node_type:'group',parent_id:current.parent_id})).rejects.toThrow('ORGANIZATION_NAME_EXISTS');
+ const sameNameElsewhere=await accepted('directory.save',{kind:'departments',name:'Khối Hỗ trợ',node_type:'group',parent_id:dir.departments.find((d:any)=>d.system_key==='executive').id});
+ expect(sameNameElsewhere.id).not.toBe(renamed.id);
+});
+it('distinguishes duplicate active and archived organization codes from duplicate names',async()=>{
+ const parent=dir.departments.find((d:any)=>d.system_key==='nod').id;
+ await expect(accepted('directory.save',{kind:'departments',name:'qa_Tên chưa dùng',parent_id:parent,code:'kcn'})).rejects.toThrow('ORGANIZATION_CODE_EXISTS');
+ await expect(accepted('directory.save',{kind:'departments',name:'qa_Tên khác',parent_id:parent,code:'qa-archived-support'})).rejects.toThrow('ORGANIZATION_CODE_ARCHIVED');
+});
