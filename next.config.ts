@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 const config: NextConfig = {
   poweredByHeader: false,
+  experimental: { staleTimes: { dynamic: 30, static: 30 } },
   distDir: process.env.NEXT_DIST_DIR || '.next',
   devIndicators: false,
   logging: { serverFunctions: false, incomingRequests: false, browserToTerminal: false },

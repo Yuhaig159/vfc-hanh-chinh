@@ -19,7 +19,7 @@ const configs:Record<string,{kind:string;title:string;columns:[string,string][]}
 };
 export default async function DirectoryPage({params,searchParams}:{params:Promise<{section:string}>;searchParams:Promise<Row>}){
  const {section}=await params,config=configs[section];if(!config)notFound();
- const [directory,p]=await Promise.all([read<Directory>('directory'),searchParams]),people=config.kind==='employees';
+ const [directory,p]=await Promise.all([read<Directory>('directory',{scope:config.kind==='departments'?'departments':config.kind==='employees'?'water':config.kind==='contacts'?'mail':'stock'}),searchParams]),people=config.kind==='employees';
  if(config.kind==='departments')return <OrganizationDirectory directory={{departments:directory.departments}} tabs={<Tabs items={Object.entries(configs).map(([path,c])=>({href:'/danh-muc/'+path,label:c.title,active:path===section}))}/>}/>;
  const data=people?await read('people',{...p,limit:50}):null;
  const all=(directory as unknown as Record<string,Row[]>)[config.kind]??[];

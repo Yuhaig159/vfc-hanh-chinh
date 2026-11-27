@@ -1,0 +1,65 @@
+/* Fit the working area; keep readable text and scroll only long content/tables. */
+.workspace,.main-content,.panel,.detail-main,.detail-aside{min-width:0}
+.main-content{width:100%;padding:clamp(20px,2.2vw,40px);container-type:inline-size}
+.page-heading{gap:16px;flex-wrap:wrap}
+.page-heading>div:first-child{min-width:0;flex:1 1 320px}
+.page-actions{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.panel-heading{flex-wrap:wrap}
+.tabs{max-width:100%;gap:clamp(14px,1.5vw,26px);scrollbar-width:thin}
+.table-wrap{overscroll-behavior-x:contain;scrollbar-width:thin}
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.filters>*{max-width:100%}
+.filter-field{min-width:100px;max-width:100%}
+.filter-field.filter-search{min-width:min(200px,100%)}
+.report-summary{gap:12px 22px}
+.dialog{width:min(580px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:20px 24px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.dialog.wide{width:min(1040px,calc(100vw - 32px))}
+.dialog-title{position:sticky;top:-20px;z-index:20;background:white;margin:-1px -1px 20px;padding:8px 0 12px;border-bottom:1px solid var(--line)}
+.dialog-actions{position:sticky;bottom:-20px;z-index:15;background:white;padding:14px 0 6px;border-top:1px solid var(--line);flex-wrap:wrap}
+.dialog .lines-editor{overflow-x:auto;max-width:100%}
+.sync-notice{padding:9px 14px;background:var(--gold-tint);border:1px solid var(--gold);font-size:13px;margin-bottom:16px;border-radius:6px}
+@container(max-width:1050px){
+ .dashboard-grid,.detail-grid,.settings-grid,.water-overview-bottom{grid-template-columns:minmax(0,1fr)}
+ .form-layout{grid-template-columns:minmax(0,1fr)}
+ .form-tips{display:none}
+ .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat-strip>:nth-child(2){border-right:0}
+ .stat-strip>:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .inventory-warehouse-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container(max-width:700px){
+ .water-stock-grid{grid-template-columns:minmax(0,1fr)}
+ .form-grid,.detail-dl{grid-template-columns:minmax(0,1fr)}
+ .span-2,.detail-dl .span-2{grid-column:1}
+ .form-section,.detail-section{padding:20px}
+ .allocation-recipe-part{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1199px){
+ .app-shell:not(.sidebar-collapsed){--sidebar-width:208px}
+ .topbar{padding-inline:20px}
+ .topbar-right{gap:10px}
+ .sidebar-header .sidebar-brand img{height:85px}
+ .breadcrumbs>span{display:none}
+}
+@media(max-height:760px){
+ .topbar{flex-basis:62px;min-height:62px}
+ .sidebar-brand{height:132px;padding-block:18px}
+ .sidebar-header .sidebar-brand img{width:104px;height:77px}
+ .sidebar-navigation .nav-heading{margin-top:10px}
+ .sidebar .nav-item{min-height:40px;padding-block:9px}
+ .sidebar-bottom{padding-block:10px}
+ .sample-panel{padding:10px;margin-top:8px}
+ .sidebar-collapsed .sidebar-brand{height:75px}
+ .sidebar-collapsed .sidebar-brand img{width:60px;height:46px}
+ .sidebar-collapsed .sidebar nav{padding-block:8px}
+ .dialog .field{margin-bottom:14px}
+}
+@media(max-width:800px){
+ .topbar .account>span:last-child,.search-trigger kbd,.topbar-divider{display:none}
+ .topbar{padding-inline:14px}
+ .main-content{padding:18px 16px}
+ .dialog .form-grid{grid-template-columns:minmax(0,1fr)}
+ .dialog .span-2{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{.main-content{container-type:normal;width:auto;padding:0}.dialog-title,.dialog-actions{position:static}.sync-notice{display:none}}
