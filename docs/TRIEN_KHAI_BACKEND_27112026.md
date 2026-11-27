@@ -1,5 +1,11 @@
 # Cập nhật cơ cấu tổ chức và backend ngày 27/11/2026
 
+## Trạng thái phát hành
+
+Đã hoàn tất trên Supabase Seoul `ppikjuiwstvrkmevsbpq` và https://vfc-hanh-chinh.vercel.app ngày 27/11/2026. Migrations 032–035 đã có trong lịch sử cơ sở dữ liệu; không chạy lại tệp cài đặt. Mã ứng dụng `228c901e9147c36324ebab9884330476fc178241` đã lên nhánh `main` và Vercel production tại vùng `icn1`. Thao tác ghi đã mở lại sau khi địa chỉ chính thức nhận bản mới.
+
+Trước nâng cấp đã sao lưu mã hóa dữ liệu thật. Sau nâng cấp đã đối chiếu 53 bảng nghiệp vụ không thay đổi, giữ đủ 180 vật tư, 5 thư gửi và số lượng hai kho. Hai tài khoản xác thực và đọc dữ liệu thành công; thiếu xác nhận danh mục hoặc gọi tải tệp mới đều bị từ chối. Chi tiết và giới hạn kiểm thử nằm trong [báo cáo hoàn tất](BAO_CAO_HOAN_THIEN_27112026.md).
+
 ## Nội dung
 
 - Danh mục Phòng ban đổi tên thành Cơ cấu tổ chức. Khối chức năng thuộc Nông dược, gồm NSHC, TCKT, QTRR và Cung ứng. Tên khối có thể sửa lại.
@@ -16,13 +22,13 @@
 
 ## Sao lưu cloud
 
-GitHub Actions chuẩn bị chạy hằng ngày khoảng 02:23 giờ Việt Nam; dịch vụ có thể chạy trễ. Mỗi bản được nén và mã hóa AES-256-GCM trước khi chuyển lên artifact riêng tư, giữ 7 ngày. Giới hạn 20 MiB/bản để giữ dung lượng nhỏ. Lưu cả thông tin khôi phục tài khoản và các tệp riêng tư cũ còn được tham chiếu; không mở lại chức năng tải tệp mới.
+GitHub Actions đã được kích hoạt để chạy hằng ngày khoảng 02:23 giờ Việt Nam; dịch vụ có thể chạy trễ. Mỗi bản được nén và mã hóa AES-256-GCM trước khi chuyển lên artifact riêng tư, giữ 7 ngày. Giới hạn 20 MiB/bản để giữ dung lượng nhỏ. Lưu cả thông tin khôi phục tài khoản và các tệp riêng tư cũ còn được tham chiếu; không mở lại chức năng tải tệp mới.
 
 Mỗi lần chạy phải mở lại bản mã hóa và phục hồi dữ liệu ứng dụng sang PostgreSQL nhúng riêng: đối chiếu từng dòng, liên kết và mã băm tệp trước khi xuất artifact. Việc này không thay thế thử đăng nhập Supabase Auth trên một dự án phục hồi riêng.
 
 Khóa giải mã nằm ở GitHub Secret và bản vận hành tại `.local/cloud-backup-recovery-key`. Chủ dự án cần cất thêm một bản ở nơi được bảo vệ ngoài máy này. Không đưa khóa lên Git hoặc gửi qua chat. Khóa dịch vụ chỉ dành cho công việc vận hành, không thêm vào môi trường Vercel hoặc mã trình duyệt.
 
-Ba GitHub Secrets đã được chuẩn bị: `BACKUP_SUPABASE_URL`, `BACKUP_SUPABASE_SERVICE_KEY`, `CLOUD_BACKUP_KEY`. Có secret không có nghĩa đã có bản sao lưu: chỉ coi lịch hoạt động sau khi job chạy thành công và artifact tải/mở được.
+Ba GitHub Secrets đã được cấu hình: `BACKUP_SUPABASE_URL`, `BACKUP_SUPABASE_SERVICE_KEY`, `CLOUD_BACKUP_KEY`. [Job 45969054057](https://github.com/Yuhaig159/vfc-hanh-chinh/actions/runs/45969054057) đã chạy thành công. Artifact đã được tải về và phục hồi thử tại máy: 56 bảng, 948 dòng, 1 tệp cũ; có đủ hai tài khoản trong bản mã hóa. Ứng dụng nhận được trạng thái sao lưu thành công. Bằng chứng tại `.local/backend-release/github-backup/restored.json`.
 
 Workflow đặt giới hạn 10 phút/lần, giữ artifact 7 ngày, không tạo R2 và không đổi gói trả phí. Cần theo dõi tổng hạn mức GitHub của tài khoản, bao gồm các dự án khác; không thể bảo đảm chi phí bằng cấu hình của riêng repository.
 
@@ -35,6 +41,6 @@ Workflow đặt giới hạn 10 phút/lần, giữ artifact 7 ngày, không tạ
 5. Đưa workflow vào nhánh mặc định rồi chạy thử `Encrypted daily database backup`. Kiểm tra quyền truy cập artifact riêng tư, tải một bản, mở bằng khóa và kiểm tra phục hồi. Khi lỗi, xem log đã che dữ liệu; không in snapshot, mật khẩu hoặc khóa.
 6. Kiểm tra lại hai tài khoản, cơ cấu tổ chức, xác nhận danh mục, nhập số hóa đơn, xuất báo cáo, trạng thái dữ liệu và số lượng kho trên web thật.
 
-Phiên cập nhật này không có kết nối quản trị SQL Supabase bằng CLI. Công cụ điều khiển trình duyệt đã dừng vì không xác định được URL trên Windows. Nếu chưa áp dụng SQL bằng phiên quản trị hợp lệ, giữ nguyên bản web chính thức và ghi rõ bước kích hoạt còn chờ; không gọi đây là phát hành cloud hoàn tất.
+Các bước trên đã được thực hiện bằng phiên CLI quản trị được người dùng xác thực. Không áp dụng lên dự án Singapore cũ hoặc dự án ứng dụng khác. Các bản sao lưu và khóa vận hành ở `.local/` không được đưa lên Git. Quy trình này không thay thế diễn tập phục hồi toàn bộ Supabase Auth trên một dự án riêng.
 
 Tham khảo: [Sao lưu Supabase](https://supabase.com/docs/guides/platform/backups), [GitHub mã hóa secret tại máy](https://cli.github.com/manual/gh_secret_set).
