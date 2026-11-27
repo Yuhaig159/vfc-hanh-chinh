@@ -19,7 +19,7 @@
 .dialog .lines-editor{overflow-x:auto;max-width:100%}
 .sync-notice{padding:9px 14px;background:var(--gold-tint);border:1px solid var(--gold);font-size:13px;margin-bottom:16px;border-radius:6px}
 @container(max-width:1050px){
- .dashboard-grid,.detail-grid,.settings-grid,.water-overview-bottom{grid-template-columns:minmax(0,1fr)}
+ .dashboard-grid,.detail-grid,.settings-grid,.water-overview-bottom,.water-settings{grid-template-columns:minmax(0,1fr)}
  .form-layout{grid-template-columns:minmax(0,1fr)}
  .form-tips{display:none}
  .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
