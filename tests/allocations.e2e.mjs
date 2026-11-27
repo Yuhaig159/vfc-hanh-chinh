@@ -3,7 +3,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import ExcelJS from 'exceljs';
-import {DEMO_PASSWORD} from '../scripts/db-core.mjs';
+import {DEMO_PASSWORD} from './helpers/db-fixture.mjs';
 const env=JSON.parse(await readFile('.local/analysis/water-qa-env.json','utf8')),base='http://127.0.0.1:'+env.port,out='.local/evidence/allocations';
 if(!(await(await fetch(base+'/api/health')).json()).sandbox)throw Error('This mutation suite requires the isolated sample instance');
 await mkdir(out,{recursive:true});

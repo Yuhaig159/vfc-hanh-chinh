@@ -1,6 +1,6 @@
 import {chromium,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
-import {DEMO_PASSWORD} from '../scripts/db-core.mjs';
+import {DEMO_PASSWORD} from './helpers/db-fixture.mjs';
 const base=process.env.VFC_UI_BASE??'http://127.0.0.1:3000',out='.local/evidence/shell-navigation-'+new URL(base).port;
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true}),context=await browser.newContext({viewport:{width:1440,height:900}}),page=await context.newPage(),checks=[],errors=[];

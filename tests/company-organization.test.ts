@@ -1,6 +1,6 @@
 import {beforeAll,afterAll,describe,it,expect} from 'vitest';
 import {randomUUID} from 'node:crypto';
-import {createDatabase,seed,read,command,memberIds,asUser} from '../scripts/db-core.mjs';
+import {createDatabase,seed,read,command,memberIds,asUser} from './helpers/db-fixture.mjs';
 import {organizationTree} from '../lib/organization';
 let db:any,dir:any,nod:any,combined:any,kt:any,pco:any,ktBranch:any,pcoBranch:any,ktDept:any,pcoDept:any,person:any,sent:any;
 const actor=memberIds[0],cmd=(op:string,p:any)=>command(db,actor,op,p,randomUUID()),get=(kind:string,p:any={})=>read(db,actor,kind,p);
@@ -9,7 +9,7 @@ beforeAll(async()=>{db=await createDatabase();await seed(db);dir=await get('dire
 afterAll(async()=>{await db?.close();});
 describe('Current company organization',()=>{
  it('has exactly three top-level units and two sectors below Khử trùng - PCO',()=>{expect(dir.departments.filter((d:any)=>!d.parent_id).map((d:any)=>d.system_key).sort()).toEqual(['executive','kt_pco','nod']);expect(dir.departments.filter((d:any)=>d.parent_id===combined.id).map((d:any)=>d.system_key).sort()).toEqual(['kt','pco']);});
- it('keeps every existing unit under Nông dược, including the sales-area hierarchy',()=>{const tree=organizationTree(dir.departments);const existing=tree.filter(d=>!d.system_key);expect(existing).toHaveLength(23);expect(existing.every(d=>d.path_ids.includes(nod.id))).toBe(true);expect(tree.find(d=>d.code==='BH-A01')?.depth).toBe(2);expect(dir.departments.filter((d:any)=>d.node_type==='branch')).toHaveLength(0);});
+ it('keeps every existing unit under Nông dược, including the sales-area hierarchy',()=>{const tree=organizationTree(dir.departments);const existing=tree.filter(d=>!d.system_key);expect(existing).toHaveLength(24);expect(existing.every(d=>d.path_ids.includes(nod.id))).toBe(true);expect(tree.find(d=>d.code==='BH-A01')?.depth).toBe(2);expect(dir.departments.filter((d:any)=>d.node_type==='branch')).toHaveLength(0);});
  it('creates identically named branches in different sectors with distinct automatic codes',async()=>{ktBranch=await save({name:'qa_Chi nhánh miền Nam',node_type:'branch',parent_id:kt.id});pcoBranch=await save({name:'qa_Chi nhánh miền Nam',node_type:'branch',parent_id:pco.id});expect(ktBranch.code).not.toBe(pcoBranch.code);expect(ktBranch.is_group).toBe(false);expect(pcoBranch.node_type).toBe('branch');});
  it('creates equal department names under those branches without confusing their paths',async()=>{ktDept=await save({name:'qa_Phòng Hành chính',node_type:'department',parent_id:ktBranch.id});pcoDept=await save({name:'qa_Phòng Hành chính',node_type:'department',parent_id:pcoBranch.id});const next=await get('directory');expect(next.departments.find((d:any)=>d.id===ktDept.id).display_name).toContain('Khử trùng · qa_Chi nhánh miền Nam · qa_Phòng Hành chính');expect(next.departments.find((d:any)=>d.id===pcoDept.id).display_name).toContain('PCO · qa_Chi nhánh miền Nam · qa_Phòng Hành chính');});
  it('rejects duplicate codes and normalized names in the same parent',async()=>{await expect(save({name:'qa_Phòng khác',code:ktDept.code.toLowerCase(),parent_id:ktBranch.id})).rejects.toThrow();await expect(save({name:' QA_PHÒNG   HÀNH CHÍNH ',parent_id:ktBranch.id})).rejects.toThrow();});

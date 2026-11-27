@@ -25,7 +25,7 @@ export function DataSync({initial}:{initial:{revision:number;today:string}}){
   // Other tabs notify promptly without broadcasting any business information.
   const channel=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('vfc-data-change'):null;
   if(channel)channel.onmessage=()=>{last=0;void check();};
-  const changed=()=>channel?.postMessage('changed');window.addEventListener('vfc-data-change',changed);
+  const changed=(event:Event)=>{channel?.postMessage('changed');if((event as CustomEvent).detail?.refresh)router.refresh();};window.addEventListener('vfc-data-change',changed);
   return()=>{clearInterval(timer);controller.abort();channel?.close();document.removeEventListener('visibilitychange',check);window.removeEventListener('focus',check);window.removeEventListener('vfc-data-change',changed);};
  },[router]);
  return offline?<div className="sync-notice" role="status">Chưa kết nối được máy chủ. Số đang xem có thể chưa cập nhật.</div>:null;

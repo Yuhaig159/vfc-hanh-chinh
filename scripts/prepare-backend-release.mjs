@@ -1,0 +1,5 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+const files=['202611270032_directory_changes.sql','202611270033_no_attachments.sql','202611270034_backend_operations.sql','202611270035_profile_confirmation.sql'];
+let sql="begin;\nselect pg_advisory_xact_lock(72772);\n";
+for(const name of files){const version=name.slice(0,12),body=await readFile('supabase/migrations/'+name,'utf8');sql+=`\ndo $$ begin if exists(select 1 from supabase_migrations.schema_migrations where version='${version}') then raise exception 'Migration ${version} already applied; inspect before retry';end if;end $$;\n`+body+`\ninsert into supabase_migrations.schema_migrations(version,name,statements) values('${version}','${name.slice(13,-4)}',array[$migration_body$${body}$migration_body$]);\n`;}
+sql+='commit;\n';await mkdir('.local/backend-release',{recursive:true});await writeFile('.local/backend-release/install.sql',sql);console.log('Prepared transactional incremental migrations in .local/backend-release/install.sql');

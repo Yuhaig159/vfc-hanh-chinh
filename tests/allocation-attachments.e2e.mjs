@@ -1,7 +1,7 @@
 import {chromium,expect} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {DEMO_PASSWORD} from '../scripts/db-core.mjs';
+import {DEMO_PASSWORD} from './helpers/db-fixture.mjs';
 const env=JSON.parse(await readFile('.local/analysis/water-qa-env.json','utf8')),base='http://127.0.0.1:'+env.port,report=JSON.parse(await readFile('.local/evidence/allocations/results.json','utf8'));
 if(!(await(await fetch(base+'/api/health')).json()).sandbox)throw Error('Separate sample instance required');
 const b=await chromium.launch({channel:'chrome',headless:true}),c=await b.newContext(),p=await c.newPage(),file='.local/evidence/allocations/qa-receipt.pdf',bytes=await readFile(file);

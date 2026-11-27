@@ -2,7 +2,7 @@ import {chromium,expect} from '@playwright/test';
 import ExcelJS from 'exceljs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
-import {DEMO_PASSWORD} from '../scripts/db-core.mjs';
+import {DEMO_PASSWORD} from './helpers/db-fixture.mjs';
 const config=JSON.parse(await readFile('.local/analysis/water-qa-env.json','utf8')),base='http://127.0.0.1:'+config.port,out='.local/evidence/company-organization';
 if(!(await(await fetch(base+'/api/health')).json()).sandbox)throw Error('Mutation tests require a sample instance');
 await mkdir(out,{recursive:true});

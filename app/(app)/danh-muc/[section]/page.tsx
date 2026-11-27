@@ -10,7 +10,7 @@ import {Empty} from '@/components/ui';
 import type {Directory,Row} from '@/lib/types';
 const configs:Record<string,{kind:string;title:string;columns:[string,string][]}>={
  'nhan-su':{kind:'employees',title:'Nhân sự',columns:[['employee_code','Mã nhân sự'],['full_name','Họ và tên'],['department','Phòng ban'],['position_name','Chức vụ'],['job_title','Chức danh']]},
- 'phong-ban':{kind:'departments',title:'Phòng ban',columns:[['code','Mã phòng ban'],['name','Tên phòng ban']]},
+ 'phong-ban':{kind:'departments',title:'Cơ cấu tổ chức',columns:[['code','Mã phòng ban'],['name','Tên phòng ban']]},
  'nguoi-nhan':{kind:'contacts',title:'Danh bạ người nhận',columns:[['full_name','Người nhận'],['organization_name','Công ty / đơn vị'],['phone','Điện thoại'],['address_line','Địa chỉ']]},
  'mat-hang':{kind:'items',title:'Mặt hàng',columns:[['code','Mã vật tư'],['name','Tên mặt hàng'],['unit','Đơn vị cơ sở'],['min_stock','Mức tối thiểu']]},
  'don-vi':{kind:'units',title:'Đơn vị tính',columns:[['code','Mã đơn vị'],['name','Tên đơn vị']]},

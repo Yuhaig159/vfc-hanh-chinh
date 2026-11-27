@@ -1,6 +1,6 @@
 import {beforeAll,afterAll,describe,it,expect} from 'vitest';
 import {randomUUID} from 'node:crypto';
-import {createDatabase,seed,command,read,memberIds,asUser} from '../scripts/db-core.mjs';
+import {createDatabase,seed,command,read,memberIds,asUser} from './helpers/db-fixture.mjs';
 let db:any,dir:any,item:string,person:string,department:string;
 const who=memberIds[0];const cmd=(op:string,p:any,key=randomUUID())=>command(db,who,op,p,key);
 const stock=(type:string,qty:number,extra:any={})=>cmd('stock.save',{type,date:'2026-11-25',warehouse_id:'main',person_id:person,department_id:department,note:'Kiểm tra hai kho',lines:[{item_id:item,qty}],post:true,...extra});

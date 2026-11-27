@@ -1,6 +1,6 @@
 import {chromium,expect} from '@playwright/test';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
-import {DEMO_PASSWORD} from '../scripts/db-core.mjs';
+import {DEMO_PASSWORD} from './helpers/db-fixture.mjs';
 const env=JSON.parse(await readFile('.local/analysis/water-qa-env.json','utf8')),base=process.env.VFC_PICKER_BASE??'http://127.0.0.1:'+env.port,out='.local/evidence/picker-position';await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true}),context=await browser.newContext({viewport:{width:1816,height:900}}),p=await context.newPage(),checks=[],errors=[];p.on('pageerror',e=>errors.push(e.message));
 const test=async(name,fn)=>{try{await fn();checks.push({name,passed:true});console.log('PASS',name);}catch(e){checks.push({name,passed:false,error:e.message});console.log('FAIL',name,e.message.slice(0,350));await p.screenshot({path:out+'/failure-'+checks.length+'.png',fullPage:true});}};

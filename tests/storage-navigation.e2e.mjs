@@ -3,7 +3,7 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
 import {restoreBackup} from '../scripts/backup-package.mjs';
-import {createDatabase,read,memberIds} from '../scripts/db-core.mjs';
+import {createDatabase,read,memberIds} from './helpers/db-fixture.mjs';
 const base='http://localhost:3000',out=resolve('../vfc-qa-20261126');await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true}),context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();
 const checks=[],errors=[],timings=[];page.on('pageerror',e=>errors.push(e.message));

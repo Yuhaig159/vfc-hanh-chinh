@@ -51,7 +51,10 @@ export async function seed(db) {
  }
  const deps=[],emps=[],units=[],groups=[],items=[],contacts=[];
  await db.query("select set_config('request.jwt.claim.sub',$1,true)",[memberIds[0]]);
- const run=async(op,p)=>(await db.query('select public.rpc_command($1,$2::jsonb,$3::uuid) result',[op,JSON.stringify(p),randomUUID()])).rows[0].result;
+ const run=async(op,p)=>{
+  if(op==='directory.save'){const impact=(await db.query('select public.rpc_read($1,$2::jsonb) result',['directory_impact',JSON.stringify({operation:op,payload:p})])).rows[0].result;p={...p,confirmation:'Tôi đồng ý',impact_token:impact.token};}
+  return(await db.query('select public.rpc_command($1,$2::jsonb,$3::uuid) result',[op,JSON.stringify(p),randomUUID()])).rows[0].result;
+ };
  for(const [code,name] of [['NSHC','Nhân sự – Hành chính'],['TCKT','Tài chính – Kế toán'],['QTRR','Quản trị rủi ro'],['BH-A01','A01 - Mekong 1']]) {const existing=(await db.query('select id from public.departments where code=$1',[code])).rows[0];deps.push(existing?.id??(await run('directory.save',{kind:'departments',code,name})).id);}
  for(const [n,full_name] of ['Nguyễn Anh Tú','Trần Minh Anh','Lê Quốc Bảo','Phạm Thu Hà','Võ Hoàng Nam','Nguyễn Ngọc Mai'].entries()) emps.push((await run('directory.save',{kind:'employees',full_name,employee_code:'NV00'+(n+1),department_id:deps[n%4]})).id);
  for(const [code,name] of [['ram','Ram'],['cai','Cái'],['hop','Hộp'],['cuon','Cuộn'],['thung','Thùng']]) units.push((await run('directory.save',{kind:'units',code,name})).id);

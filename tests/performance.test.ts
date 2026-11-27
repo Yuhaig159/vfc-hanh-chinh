@@ -1,5 +1,5 @@
 import {beforeAll,afterAll,describe,it,expect} from 'vitest';
-import {createDatabase,seed,read,command,memberIds} from '../scripts/db-core.mjs';
+import {createDatabase,seed,read,command,memberIds} from './helpers/db-fixture.mjs';
 import {vietnamToday} from '../lib/today';
 let db:any;
 beforeAll(async()=>{db=await createDatabase();await seed(db);});

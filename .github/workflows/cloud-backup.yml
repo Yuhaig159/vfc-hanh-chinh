@@ -1,0 +1,49 @@
+name: Encrypted daily database backup
+on:
+  schedule:
+    - cron: '23 19 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloud-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - name: Capture and encrypt
+        run: node scripts/cloud-backup.mjs
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.BACKUP_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.BACKUP_SUPABASE_SERVICE_KEY }}
+          CLOUD_BACKUP_KEY: ${{ secrets.CLOUD_BACKUP_KEY }}
+          BACKUP_OUTPUT: backup-output
+      - name: Rehearse application-data restore
+        run: node scripts/verify-cloud-backup.mjs backup-output/*.vfcbackup
+        env:
+          CLOUD_BACKUP_KEY: ${{ secrets.CLOUD_BACKUP_KEY }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: encrypted-vfc-backup-${{ github.run_id }}
+          path: backup-output/*.vfcbackup
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - name: Record backup status
+        if: always()
+        run: node scripts/cloud-backup-status.mjs
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.BACKUP_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.BACKUP_SUPABASE_SERVICE_KEY }}
+          BACKUP_JOB_STATE: ${{ job.status }}

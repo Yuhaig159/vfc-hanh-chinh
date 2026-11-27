@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
 import ExcelJS from 'exceljs';
 import {restoreBackup} from '../scripts/backup-package.mjs';
-import {createDatabase,read,memberIds} from '../scripts/db-core.mjs';
+import {createDatabase,read,memberIds} from './helpers/db-fixture.mjs';
 const config=JSON.parse(await readFile('.local/analysis/water-qa-env.json','utf8')),base='http://127.0.0.1:'+config.port,out=resolve('../vfc-water-qa-20261126');await mkdir(out,{recursive:true});
 if(!(await(await fetch(base+'/api/health')).json()).sandbox)throw Error('This mutation suite only runs against the isolated sample instance');
 const b=await chromium.launch({channel:'chrome',headless:true}),context=await b.newContext({viewport:{width:1440,height:1000}}),p=await context.newPage(),checks=[],errors=[];p.on('pageerror',e=>errors.push(e.message));

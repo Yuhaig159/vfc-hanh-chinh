@@ -1,6 +1,6 @@
 import {beforeAll,afterAll,describe,it,expect} from 'vitest';
 import {randomUUID} from 'node:crypto';
-import {createDatabase,seed,read,command,memberIds} from '../scripts/db-core.mjs';
+import {createDatabase,seed,read,command,memberIds} from './helpers/db-fixture.mjs';
 import {initialInventory,initializeStock} from '../scripts/initialize-stock.mjs';
 let db:any,initial:any,dir:any,positive:string,negative:string,empty:string,secondary:string;
 const actor=memberIds[0],cmd=(op:string,p:any)=>command(db,actor,op,p,randomUUID());

@@ -3,7 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {restoreBackup} from '../scripts/backup-package.mjs';
-import {createDatabase,read,memberIds,DEMO_PASSWORD} from '../scripts/db-core.mjs';
+import {createDatabase,read,memberIds,DEMO_PASSWORD} from './helpers/db-fixture.mjs';
 import {objectPath} from '../scripts/object-store.mjs';
 const env=JSON.parse(await readFile('.local/analysis/water-qa-env.json','utf8')),base='http://127.0.0.1:'+env.port;
 if(!(await(await fetch(base+'/api/health')).json()).sandbox)throw Error('Separate sample instance required');

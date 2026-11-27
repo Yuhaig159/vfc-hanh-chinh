@@ -39,4 +39,7 @@ function validate(op:string,p:Row){
 export async function commandAction(op:string,payload:Row,key:string):Promise<ActionResult>{
  try{await requireMember();z.uuid().parse(key);validate(op,payload);const data=await execute(op,payload,key);revalidatePath('/','layout');return {ok:true,data};}catch(e){return errorResult(e instanceof z.ZodError?new AppError('VALIDATION'):e);}
 }
+export async function directoryPreviewAction(operation:string,payload:Row):Promise<ActionResult>{
+ try{await requireMember();if(!['directory.save','directory.delete','allocation.profile'].includes(operation))throw new AppError('VALIDATION');const {read}=await import('./server');return {ok:true,data:await read('directory_impact',{operation,payload})};}catch(e){return errorResult(e);}
+}
 export async function passwordAction(current:string,password:string){try{await requireMember();if(password.length<12||password.length>128)throw new AppError('PASSWORD_INVALID');if(!current||current.length>128)throw new AppError('PASSWORD_CURRENT_INVALID');if(embedded)await localCall('/password',{token:(await cookies()).get(sessionCookie)?.value,current,password});else {const client=await supabase();const {error}=await client.auth.updateUser({password,current_password:current});if(error)throw new AppError(error.code==='weak_password'?'PASSWORD_INVALID':'PASSWORD_CURRENT_INVALID');await client.auth.signOut({scope:'others'});}return {ok:true as const};}catch(e){return errorResult(e);}}
