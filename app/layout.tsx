@@ -17,5 +17,6 @@ import './settings.css';
 import './handbook.css';
 import './shell.css';
 import './adaptive.css';
+import './actions.css';
 export const metadata:Metadata={title:{default:appName,template:`%s | ${appName}`},description:'Quản lý thư gửi, kho vật tư, cấp phát và nước uống nội bộ VFC.'};
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="vi"><body>{children}</body></html>;}

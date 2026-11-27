@@ -1,0 +1,30 @@
+/* The workspace and each dialog own a non-scrolling dock; controls never cover data. */
+.workspace-actions{flex:0 0 auto;background:var(--white);border-top:1px solid var(--line-strong);z-index:30;max-height:32dvh;overflow:auto;padding:0 clamp(20px,2.2vw,40px)}
+.workspace-actions:empty{display:none}
+.action-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0;padding:13px 0}
+.action-bar .left,.action-bar>.action-summary{margin-right:auto}
+.action-bar .form-note{margin:0;max-width:65ch}
+.action-bar .button{flex-shrink:0}
+.action-bar.form-actions,.action-bar.dialog-actions{position:static;margin:0;border:0;background:var(--white);padding:13px 0}
+.workspace-actions .action-bar+.action-bar{border-top:1px solid var(--line)}
+.dialog[open]{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.dialog>.dialog-title{position:static;flex:0 0 auto;margin:0;padding:20px 24px 12px;border-bottom:1px solid var(--line)}
+.dialog-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scroll-padding-block:16px;padding:20px 24px}
+.dialog-footer{flex:0 0 auto;max-height:35dvh;overflow:auto;padding:0 24px;border-top:1px solid var(--line);background:var(--white)}
+.dialog-footer:empty{display:none}
+.dialog-body :is(input,select,textarea,button){scroll-margin-block:16px}
+.item-list-toolbar{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid var(--line)}
+.item-list-toolbar .filters{border:0;padding:0;margin:0;flex:1}
+.item-list-toolbar .field{margin:0}
+.items-table{table-layout:fixed;width:100%;min-width:760px}
+.items-table th:nth-child(1){width:15%}.items-table th:nth-child(2){width:32%}.items-table th:nth-child(3){width:17%}.items-table th:nth-child(4){width:14%}.items-table th:nth-child(5){width:16%}.items-table th:last-child{width:6%}
+.items-table td{height:64px;vertical-align:middle;overflow-wrap:anywhere}
+.items-table :is(input,select){min-height:38px;padding:7px 9px;font-size:inherit}
+.items-table tr.is-changed td{background:var(--gold-tint)}
+.items-table .item-error{display:block;color:var(--ink);font-size:12px;white-space:normal;margin-top:5px}
+.items-table [aria-invalid=true]{border-color:var(--gold);outline:1px solid var(--gold)}
+.item-edit-notice{padding:12px 22px;margin:0;border-bottom:1px solid var(--line);font-size:13px}
+.item-edit-feedback{width:100%}.item-edit-feedback:empty{display:none}.item-edit-feedback .notice{margin:0 0 10px}
+.action-summary{font-size:14px}.action-summary small{display:block;color:var(--green);font-size:12px}
+@media(max-width:1100px){.workspace-actions{padding-inline:20px}.action-bar{gap:8px}.action-bar .form-note{flex:1 1 260px}.items-table{min-width:740px}}
+@media print{.workspace-actions,.dialog-footer,.action-bar{display:none!important}.dialog[open]{display:block;overflow:visible}.dialog-body{overflow:visible}}

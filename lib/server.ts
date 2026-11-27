@@ -46,5 +46,5 @@ export async function read<T=any>(kind:string,params:Row={}):Promise<T>{const st
 export async function execute(op:string,payload:Row,key:string){
  await requireMember();
  if(embedded)return(await localCall('/command',{token:(await cookies()).get(sessionCookie)?.value,op,payload,key})).data;
- const {data,error}=await(await supabase()).rpc('rpc_command',{op,payload,request_key:key});if(error)throw new AppError(error.code==='23505'?error.message.includes('tracking')?'DUPLICATE_TRACKING':'DUPLICATE_CODE':error.message);return data;
+ const {data,error}=await(await supabase()).rpc('rpc_command',{op,payload,request_key:key});if(error){let detail;try{if(error.message==='ITEM_BATCH_ROW_ERROR')detail=JSON.parse(error.details);}catch{}throw new AppError(error.code==='23505'?error.message.includes('tracking')?'DUPLICATE_TRACKING':'DUPLICATE_CODE':error.message,detail);}return data;
 }

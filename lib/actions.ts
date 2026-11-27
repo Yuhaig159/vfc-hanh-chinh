@@ -26,6 +26,7 @@ function validate(op:string,p:Row){
   z.object({status:z.enum(['draft','sent']),sender_name:z.string().max(240).optional(),cost_status:z.enum(['unknown','estimated','confirmed']),recipient_phone:z.string().max(40).optional(),tracking_code:z.string().max(100).nullable().optional()}).passthrough().parse(p);
   if(p.cost_status!=='unknown')z.coerce.number().int().min(0).max(1_000_000_000_000).parse(p.cost_amount);
  }
+ if(op==='directory.bulk_save')z.object({kind:z.literal('items'),rows:z.array(z.object({id:z.uuid(),version:z.number().int().positive(),code:z.string().trim().min(1).max(80),name:z.string().trim().min(1).max(240),base_unit_id:z.uuid(),min_stock:z.number().min(0).max(1_000_000_000),is_active:z.boolean()}).strict()).min(1).max(500)}).passthrough().parse(p);
  if(op==='directory.save'){
   if(p.kind==='departments')z.string().trim().max(80).optional().parse(p.code);
   if(['items','units'].includes(p.kind))z.string().trim().min(1).max(80).parse(p.code);
@@ -40,6 +41,6 @@ export async function commandAction(op:string,payload:Row,key:string):Promise<Ac
  try{await requireMember();z.uuid().parse(key);validate(op,payload);const data=await execute(op,payload,key);revalidatePath('/','layout');return {ok:true,data};}catch(e){return errorResult(e instanceof z.ZodError?new AppError('VALIDATION'):e);}
 }
 export async function directoryPreviewAction(operation:string,payload:Row):Promise<ActionResult>{
- try{await requireMember();if(!['directory.save','directory.delete','allocation.profile'].includes(operation))throw new AppError('VALIDATION');const {read}=await import('./server');return {ok:true,data:await read('directory_impact',{operation,payload})};}catch(e){return errorResult(e);}
+ try{await requireMember();if(!['directory.save','directory.delete','directory.bulk_save','allocation.profile'].includes(operation))throw new AppError('VALIDATION');const {read}=await import('./server');return {ok:true,data:await read('directory_impact',{operation,payload})};}catch(e){return errorResult(e);}
 }
 export async function passwordAction(current:string,password:string){try{await requireMember();if(password.length<12||password.length>128)throw new AppError('PASSWORD_INVALID');if(!current||current.length>128)throw new AppError('PASSWORD_CURRENT_INVALID');if(embedded)await localCall('/password',{token:(await cookies()).get(sessionCookie)?.value,current,password});else {const client=await supabase();const {error}=await client.auth.updateUser({password,current_password:current});if(error)throw new AppError(error.code==='weak_password'?'PASSWORD_INVALID':'PASSWORD_CURRENT_INVALID');await client.auth.signOut({scope:'others'});}return {ok:true as const};}catch(e){return errorResult(e);}}
