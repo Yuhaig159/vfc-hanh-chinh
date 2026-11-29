@@ -1,4 +1,9 @@
 /* Fit the working area; keep readable text and scroll only long content/tables. */
+.form-feedback:not(:empty),.draft-notice{padding:16px 28px 0}
+.form-feedback:empty{display:none}
+.form-feedback:focus{outline:2px solid var(--green);outline-offset:-4px}
+.draft-notice{font-size:13px;margin:0;padding-bottom:16px;background:var(--gold-tint)}
+.upload-zone h2{font-size:16px;margin-bottom:7px}
 .workspace,.main-content,.panel,.detail-main,.detail-aside{min-width:0}
 .main-content{width:100%;padding:clamp(20px,2.2vw,40px);container-type:inline-size}
 .page-heading{gap:16px;flex-wrap:wrap}
@@ -33,6 +38,17 @@
  .span-2,.detail-dl .span-2{grid-column:1}
  .form-section,.detail-section{padding:20px}
  .allocation-recipe-part{grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:480px){
+ .panel .button{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+ .water-calendar-controls{min-width:0;flex-wrap:wrap}
+ .water-calendar-month{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;width:100%;min-width:0}
+ .water-month-selects{grid-row:1;grid-column:1/-1;min-width:0;width:100%}
+ .water-month-selects select:first-child,.water-month-selects select:last-child{width:0;min-width:0;flex:1}
+ .water-calendar-month>a:first-child{grid-row:2;grid-column:1}
+ .water-calendar-month>a:nth-of-type(2){grid-row:2;grid-column:3}
+ .water-calendar-heading{flex-wrap:wrap}
+ .form-feedback:not(:empty),.draft-notice{padding-inline:20px}
 }
 @media(max-width:1199px){
  .app-shell:not(.sidebar-collapsed){--sidebar-width:208px}

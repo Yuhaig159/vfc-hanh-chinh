@@ -4,7 +4,7 @@ import type {ReactNode,RefObject} from 'react';
 
 // Keep the list in the dialog's DOM for focus/inert handling. A native popover
 // lifts it above scroll containers without moving it outside the modal.
-export function PickerMenu({id,anchor,onClose,children,role='listbox'}:{role?:'listbox'|'dialog';id:string;anchor:RefObject<HTMLDivElement|null>;onClose:()=>void;children:ReactNode}){
+export function PickerMenu({id,anchor,onClose,children,role='listbox',label}:{role?:'listbox'|'dialog';label?:string;id:string;anchor:RefObject<HTMLDivElement|null>;onClose:()=>void;children:ReactNode}){
  const menu=useRef<HTMLDivElement>(null),close=useRef(onClose),reposition=useRef<()=>void>(()=>{});
  useLayoutEffect(()=>{close.current=onClose;},[onClose]);
  useLayoutEffect(()=>{
@@ -43,5 +43,5 @@ export function PickerMenu({id,anchor,onClose,children,role='listbox'}:{role?:'l
   const active=list.querySelector<HTMLElement>('button.active');
   if(active){const item=active.getBoundingClientRect(),box=list.getBoundingClientRect();if(item.bottom>box.bottom)list.scrollTop+=item.bottom-box.bottom;if(item.top<box.top)list.scrollTop-=box.top-item.top;}
  },[children]);
- return <div ref={menu} id={id} className="picker-options picker-menu" role={role} popover="manual" style={{position:'fixed',margin:0,inset:'auto',right:'auto',bottom:'auto'}}>{children}</div>;
+ return <div ref={menu} id={id} className="picker-options picker-menu" role={role} aria-label={label} popover="manual" style={{position:'fixed',margin:0,inset:'auto',right:'auto',bottom:'auto'}}>{children}</div>;
 }
