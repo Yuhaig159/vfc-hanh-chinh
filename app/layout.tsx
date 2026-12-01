@@ -1,5 +1,7 @@
 import type {Metadata} from 'next';
+import {cookies} from 'next/headers';
 import {appName} from '@/lib/brand';
+import {fontCookie,parseFont} from '@/lib/fonts';
 import '@fontsource/encode-sans/400.css';
 import '@fontsource/encode-sans/500.css';
 import '@fontsource/encode-sans/600.css';
@@ -8,6 +10,18 @@ import '@fontsource/encode-sans/vietnamese-400.css';
 import '@fontsource/encode-sans/vietnamese-500.css';
 import '@fontsource/encode-sans/vietnamese-600.css';
 import '@fontsource/encode-sans/vietnamese-700.css';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/600.css';
+import '@fontsource/roboto/700.css';
 import './globals.css';
 import './warehouses.css';
 import './operations.css';
@@ -19,4 +33,4 @@ import './shell.css';
 import './adaptive.css';
 import './actions.css';
 export const metadata:Metadata={title:{default:appName,template:`%s | ${appName}`},description:'Quản lý thư gửi, kho vật tư, cấp phát và nước uống nội bộ VFC.'};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="vi"><body>{children}</body></html>;}
+export default async function RootLayout({children}:{children:React.ReactNode}){const font=parseFont((await cookies()).get(fontCookie)?.value);return <html lang="vi" data-font={font}><body>{children}</body></html>;}

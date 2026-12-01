@@ -7,6 +7,7 @@ import {z} from 'zod';
 import {embedded,localCall,supabase,execute,requireMember,sessionCookie} from './server';
 import {AppError,errorResult} from './errors';
 import type {ActionResult,Row} from './types';
+import {fontCookie,fontOptions} from './fonts';
 
 // Bộ đếm đăng nhập sai (F-02). Khóa là HMAC của IP thật và email + IP, nên DB không giữ email/IP gốc
 // và người gọi API trực tiếp không tạo được khóa của người khác. Lỗi của bộ đếm không chặn đăng nhập.
@@ -28,6 +29,11 @@ export async function loginAction(email:string,password:string){
    await guard('success');const {data:member}=await client.from('app_members').select('is_active').eq('user_id',data.user.id).single();if(!member?.is_active){await client.auth.signOut();throw new AppError('NOT_MEMBER');}}
   return {ok:true as const};
  }catch(e){return errorResult(e instanceof z.ZodError?new AppError('INVALID_CREDENTIALS'):e);}
+}
+export async function fontAction(id:string){
+ if(!fontOptions.some(f=>f.id===id))return {ok:false as const};
+ (await cookies()).set(fontCookie,id,{httpOnly:true,sameSite:'lax',secure:process.env.APP_ENV==='production',path:'/',maxAge:365*24*3600});
+ return {ok:true as const};
 }
 export async function logoutAction(){
  if(embedded){const jar=await cookies();try{await localCall('/logout',{token:jar.get(sessionCookie)?.value});}catch{}jar.delete(sessionCookie);}else await(await supabase()).auth.signOut();redirect('/login');
