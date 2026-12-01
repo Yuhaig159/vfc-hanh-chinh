@@ -9,8 +9,9 @@
 .invoice-batch .check-cell{width:44px;padding-right:0}.invoice-batch tbody tr{cursor:pointer}.invoice-batch tbody tr:hover td{background:var(--tint)}
 .invoice-batch tr.row-muted td{color:color-mix(in srgb,var(--ink) 55%,white)}.invoice-batch tr.row-muted td small{opacity:.7}
 .invoice-batch input[type=checkbox]{width:18px;min-height:18px;cursor:pointer}
-.invoice-batch-bar{justify-content:flex-start}.invoice-batch-field{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
-.invoice-batch-field input{width:220px;min-height:42px;font-size:16px;font-weight:600;letter-spacing:.3px}
-.invoice-batch-summary{margin-right:auto;font-size:13px;color:var(--green)}.invoice-batch-summary strong{color:var(--ink);font-weight:600}
+.invoice-batch-bar{justify-content:flex-start;align-items:flex-end}.invoice-batch-fields{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.invoice-batch-field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}.invoice-batch-field input{width:190px;min-height:42px}.invoice-batch-field .date-field,.invoice-batch-field .date-field input{width:170px}
+.invoice-batch-number input{width:200px;font-size:16px;font-weight:600;letter-spacing:.3px}
+.invoice-batch-summary{margin-right:auto;font-size:13px;color:var(--green);max-width:420px;align-self:center}.invoice-batch-summary strong{color:var(--ink);font-weight:600}
 .empty-action{display:flex;justify-content:center;padding:0 0 32px}
-@media(max-width:760px){.invoice-batch-field{flex-direction:column;align-items:stretch;gap:4px;width:100%}.invoice-batch-field input{width:100%}.invoice-batch-summary{width:100%}.invoice-batch-bar .button{width:100%}}
+@media(max-width:760px){.invoice-batch-fields{width:100%}.invoice-batch-field{width:100%}.invoice-batch-field input,.invoice-batch-number input,.invoice-batch-field .date-field,.invoice-batch-field .date-field input{width:100%}.invoice-batch-summary{width:100%}.invoice-batch-bar .button{width:100%}}
