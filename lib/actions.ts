@@ -1,5 +1,6 @@
 'use server';
-import {cookies} from 'next/headers';
+import {cookies,headers} from 'next/headers';
+import {createHmac} from 'node:crypto';
 import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
 import {z} from 'zod';
@@ -7,11 +8,24 @@ import {embedded,localCall,supabase,execute,requireMember,sessionCookie} from '.
 import {AppError,errorResult} from './errors';
 import type {ActionResult,Row} from './types';
 
+// Bộ đếm đăng nhập sai (F-02). Khóa là HMAC của IP thật và email + IP, nên DB không giữ email/IP gốc
+// và người gọi API trực tiếp không tạo được khóa của người khác. Lỗi của bộ đếm không chặn đăng nhập.
+async function loginGuard(client:Awaited<ReturnType<typeof supabase>>,email:string){
+ const secret=process.env.IMPORT_SIGNING_SECRET;const h=await headers();
+ const ip=(h.get('x-real-ip')??h.get('x-forwarded-for')?.split(',')[0]??'').trim()||'unknown';
+ const mac=(v:string)=>createHmac('sha256',secret??'').update('login-throttle|'+v).digest('hex');
+ const keys=['p:'+mac('pair|'+email.trim().toLowerCase()+'|'+ip),'i:'+mac('ip|'+ip)];
+ return async(action:'check'|'fail'|'success')=>{if(!secret)return 0;const {data,error}=await client.rpc('login_guard',{p_keys:keys,p_action:action});if(error){console.error('login_guard',error.message);return 0;}return Number(data)||0;};
+}
 export async function loginAction(email:string,password:string){
  try{
   z.email().max(254).parse(email);z.string().min(1).max(128).parse(password);
   if(embedded){const data=await localCall('/login',{email,password});(await cookies()).set(sessionCookie,data.token,{httpOnly:true,sameSite:'lax',secure:false,path:'/',maxAge:8*3600});}
-  else {const client=await supabase();const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw new AppError('INVALID_CREDENTIALS');const {data:member}=await client.from('app_members').select('is_active').eq('user_id',data.user.id).single();if(!member?.is_active){await client.auth.signOut();throw new AppError('NOT_MEMBER');}}
+  else {const client=await supabase();const guard=await loginGuard(client,email);
+   if(await guard('check')>0)throw new AppError('LOGIN_THROTTLED');
+   const {data,error}=await client.auth.signInWithPassword({email,password});
+   if(error){if(error.status===429)throw new AppError('LOGIN_THROTTLED');throw new AppError(await guard('fail')>0?'LOGIN_THROTTLED':'INVALID_CREDENTIALS');}
+   await guard('success');const {data:member}=await client.from('app_members').select('is_active').eq('user_id',data.user.id).single();if(!member?.is_active){await client.auth.signOut();throw new AppError('NOT_MEMBER');}}
   return {ok:true as const};
  }catch(e){return errorResult(e instanceof z.ZodError?new AppError('INVALID_CREDENTIALS'):e);}
 }
