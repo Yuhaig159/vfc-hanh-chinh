@@ -12,7 +12,7 @@ export async function createBackupManager({db,root,gate,env=process.env}){
  const dir=resolve(root,'.local/backup-vault'),keyPath=resolve(root,'.local/backup-key');await mkdir(resolve(dir,'objects'),{recursive:true});await mkdir(resolve(dir,'snapshots'),{recursive:true});
  let key;try{key=Buffer.from((await readFile(keyPath,'utf8')).trim(),'base64');}catch(e){if(e.code!=='ENOENT')throw e;key=randomBytes(32);await writeFile(keyPath,key.toString('base64'),{flag:'wx',mode:0o600});}if(key.length!==32)throw new Error('Invalid backup key');
  let index;try{index=JSON.parse(await readFile(resolve(dir,'index.json'),'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;index={version:1,snapshots:[],jobs:[]};}
- for(const job of index.jobs)if(['queued','running'].includes(job.state)){job.state='failed';job.error='Máy đã khởi động lại trước khi hoàn tất. Hãy tạo lại bản sao lưu.';}
+ for(const job of index.jobs)if(['queued','running'].includes(job.state)){job.state='failed';job.error='Máy đã khởi động lại trước khi hoàn tất. Tạo lại bản sao lưu.';}
  const persist=async()=>{const temp=resolve(dir,'index.'+randomUUID()+'.tmp');await writeFile(temp,JSON.stringify(index),{mode:0o600});await rename(temp,resolve(dir,'index.json'));};
  let running=null,completion=Promise.resolve();
  async function diskBytes(){let bytes=0;for(const sub of ['objects','snapshots'])for(const file of await readdir(resolve(dir,sub)))if(/^[a-f0-9-]+\.vfc$/.test(file))bytes+=(await stat(resolve(dir,sub,file))).size;return bytes;}

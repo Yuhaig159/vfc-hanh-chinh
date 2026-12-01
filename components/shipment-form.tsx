@@ -21,11 +21,11 @@ export function ShipmentForm({directory,invoices,initial,clone=false}:{directory
  useEffect(()=>{if(validation||cmd.error){feedback.current?.scrollIntoView({block:'center'});feedback.current?.focus({preventScroll:true});}},[validation,cmd.error]);
  const input=(k:string)=>({value:f[k]??'',onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>)=>set(k,e.target.value)});
  async function save(status:string,next=false){if(submitting.current)return;setValidation('');if(status==='sent'){
-  if(!f.sender_name?.trim()||!f.department_id||!f.sent_date||!f.recipient_address?.trim()||!f.recipient_name?.trim()&&!f.recipient_org_name?.trim()){setValidation('Hãy điền người gửi, phòng ban, ngày gửi, bên nhận và địa chỉ trước khi lưu thư.');return;}
-  if(f.parcel==='goods'&&!f.goods_description?.trim()){setValidation('Hãy kê khai nội dung hàng hóa.');return;}
-  if(f.scope==='international'&&(!f.recipient_country?.trim()||f.recipient_country==='VN')){setValidation('Hãy điền quốc gia nhận khi gửi nước ngoài.');return;}
+  if(!f.sender_name?.trim()||!f.department_id||!f.sent_date||!f.recipient_address?.trim()||!f.recipient_name?.trim()&&!f.recipient_org_name?.trim()){setValidation('Điền người gửi, phòng ban, ngày gửi, bên nhận và địa chỉ trước khi lưu thư.');return;}
+  if(f.parcel==='goods'&&!f.goods_description?.trim()){setValidation('Kê khai nội dung hàng hóa.');return;}
+  if(f.scope==='international'&&(!f.recipient_country?.trim()||f.recipient_country==='VN')){setValidation('Điền quốc gia nhận khi gửi nước ngoài.');return;}
  }
- if(f.cost_status!=='unknown'&&(f.cost_amount===''||!Number.isSafeInteger(Number(f.cost_amount))||Number(f.cost_amount)<0||Number(f.cost_amount)>1_000_000_000_000)){setValidation('Hãy nhập cước từ 0 đến 1.000.000.000.000 VND, hoặc chọn “Chưa có cước”.');return;}
+ if(f.cost_status!=='unknown'&&(f.cost_amount===''||!Number.isSafeInteger(Number(f.cost_amount))||Number(f.cost_amount)<0||Number(f.cost_amount)>1_000_000_000_000)){setValidation('Nhập cước từ 0 đến 1.000.000.000.000 VND, hoặc chọn “Chưa có cước”.');return;}
  submitting.current=true;const result=await cmd.run('shipment.save',{...f,status,cost_amount:f.cost_status==='unknown'?null:Number(f.cost_amount)},status==='draft'?'Đã lưu bản nháp.':'Đã lưu thư gửi.');submitting.current=false;
  if(result){setDirty(false);if(next){setF({...blank,sender_name:f.sender_name,department_id:f.department_id,sent_date:f.sent_date,speed:f.speed,scope:f.scope,parcel:f.parcel,delivery_receipt:f.delivery_receipt});(document.querySelector('[data-workspace-scroll]')??window).scrollTo({top:0,behavior:'smooth'});}else router.push('/thu-gui/'+result.id);}
  }

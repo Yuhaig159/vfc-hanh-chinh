@@ -2,7 +2,7 @@ import Link from 'next/link';
 import {IntentLink} from './intent-link';
 import {CalendarDays,Download,Plus} from 'lucide-react';
 import type {Row} from '@/lib/types';
-export function PageHeader({title,description,children,section}:{title:string;description?:string;children?:React.ReactNode;section?:string}){return <div className="page-heading"><div>{section&&<div className="section-label">{section}</div>}<h1>{title}</h1>{description&&<p>{description}</p>}</div><div className="page-actions">{children}</div></div>;}
+export function PageHeader({title,description,children,section,status}:{title:string;description?:string;children?:React.ReactNode;section?:string;status?:React.ReactNode}){return <div className="page-heading"><div>{section&&<div className="section-label">{section}</div>}{status?<div className="heading-title"><h1>{title}</h1>{status}</div>:<h1>{title}</h1>}{description&&<p>{description}</p>}</div><div className="page-actions">{children}</div></div>;}
 export function AddLink({href,children}:{href:string;children:React.ReactNode}){return <Link className="button primary" href={href}><Plus size={17}/>{children}</Link>;}
 export function ExportLink({kind,params,label='Xuất Excel'}:{kind:string;params?:Row;label?:string}){const search=new URLSearchParams({kind,...params});return <a href={'/api/export?'+search.toString()} className="button secondary"><Download size={16}/>{label}</a>;}
 export function Tabs({items,prefetch,label='Các mục'}:{prefetch?:boolean;label?:string;items:{href:string;label:string;active:boolean}[]}){return <nav className="tabs" aria-label={label}>{items.map(i=><IntentLink intent={prefetch!==false} key={i.href} className={i.active?'active':''} href={i.href}>{i.label}</IntentLink>)}</nav>;}

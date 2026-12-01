@@ -27,7 +27,7 @@
 .handbook-guide[open]>summary>svg{transform:rotate(180deg)}
 .handbook-guide-body{padding:0 23px 24px}
 .handbook-guide-body ol{padding-left:23px;margin:0 0 18px;max-width:72ch}
-.handbook-guide-body li{padding-left:4px;margin-bottom:12px;font-size:15px;line-height:1.7}
+.handbook-guide-body li{padding-left:4px;margin-bottom:12px;font-size:14px;line-height:1.7}
 .handbook-guide-body li::marker{color:var(--green);font-weight:600}
 .handbook-note{font-size:13px;line-height:1.7;background:var(--gold-tint);border-left:3px solid var(--gold);padding:10px 13px;margin:0 0 18px;max-width:75ch;color:var(--ink)}
 .handbook-empty{padding:30px 23px}

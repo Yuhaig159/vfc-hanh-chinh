@@ -1,0 +1,8 @@
+.env*
+.local/
+qa-workspace/
+node_modules/
+.next/
+test-results/
+playwright-report/
+.claude/

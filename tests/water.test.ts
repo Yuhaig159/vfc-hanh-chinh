@@ -7,7 +7,9 @@ const actor=memberIds[0],cmd=(op:string,p:any,key=randomUUID(),who=actor)=>comma
 const state=(section='tong-quan')=>read(db,actor,'water',{section});
 const full=async(id='tap19')=>Number((await state()).products.find((p:any)=>p.id===id).full);
 const doc=(kind:string,units:number,extra:any={})=>cmd('document.save',{kind,date:'2026-11-25',time:'10:00',supplier_id:supplier,employee_id:employee,post:true,lines:[{product_id:'tap19',units}],...extra});
-beforeAll(async()=>{db=await createDatabase();await seed(db);const dir=await read(db,actor,'directory');employee=dir.employees[0].id;department=dir.departments[0].id;},90000);
+// Kịch bản dùng ngày cố định tháng 11/2026, nên ghim private.today() để kết quả không phụ thuộc ngày chạy.
+const pinToday=(d:string)=>db.exec(`create or replace function private.today() returns date language sql stable set search_path='' as $$ select '${d}'::date $$`);
+beforeAll(async()=>{db=await createDatabase();await seed(db);await pinToday('2026-11-28');const dir=await read(db,actor,'directory');employee=dir.employees[0].id;department=dir.departments[0].id;},90000);
 afterAll(async()=>{await db?.close();});
 it('requires an active member for water reads and commands',async()=>{await expect(read(db,null,'water')).rejects.toThrow('AUTH_REQUIRED');await expect(cmd('settings',{version:1},randomUUID(),randomUUID())).rejects.toThrow('NOT_MEMBER');});
 it('starts with three catalog entries and explicitly uninitialized water',async()=>{const d=await state();expect(d.products).toHaveLength(3);expect(d.settings.initialized).toBe(false);expect(d.settings.bottles_per_case).toBeNull();expect(waterLow(d.products[0],d.settings)).toBe(false);});
