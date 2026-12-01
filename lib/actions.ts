@@ -54,6 +54,8 @@ function validate(op:string,p:Row){
   if(p.kind==='employees')z.string().trim().min(1).max(80).parse(p.employee_code);
   if(['employees','contacts'].includes(p.kind))z.string().trim().min(1).max(240).parse(p.full_name);
  }
+ if(op==='shipment.invoice_batch')z.object({invoice_number:z.string().trim().min(1).max(100),shipment_ids:z.array(z.uuid()).min(1).max(500)}).parse(p);
+ if(op==='shipment.invoice_clear')z.object({shipment_id:z.uuid(),version:z.number().int().positive(),reason:z.string().max(4000)}).parse(p);
  if(op==='stock.save')z.object({type:z.enum(['opening','receipt','issue','return','adjust_in','adjust_out','transfer']),warehouse_id:z.enum(['main','secondary']).optional(),date:z.string().regex(/^\d{4}-\d{2}-\d{2}$/),time:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$|^$/).optional(),lines:z.array(z.object({item_id:z.uuid(),qty:z.coerce.number().positive().max(1_000_000_000)}).passthrough()).min(1).max(200)}).passthrough().parse(p);
  if(op==='source.review')z.object({batch_hash:z.string().regex(/^[a-f0-9]{64}$/),row_id:z.string().min(1).max(100),opening:z.coerce.number().min(0).max(1_000_000_000),unit:z.string().trim().min(1).max(40),note:z.string().trim().min(1).max(2000),version:z.number().int().min(0)}).parse(p);
 }
