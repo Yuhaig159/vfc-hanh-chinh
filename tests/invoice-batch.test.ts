@@ -67,3 +67,13 @@ it('bumps the shared revision so other sessions refresh',async()=>{
  await cmd('shipment.invoice_batch',{invoice_number:'0008888',shipment_ids:[other.id]});
  expect(Number((await read(db,actor,'runtime_status')).revision)).toBeGreaterThan(Number(before.revision));
 });
+it('includes older pending dates beyond the first 60 and keeps overview totals complete',async()=>{
+ for(let index=0;index<65;index++){
+  const day=new Date(Date.UTC(2025,0,index+1)).toISOString().slice(0,10);
+  await ship({sent_date:day,tracking_code:null});
+ }
+ const data=await batch();
+ expect(data.days.length).toBeGreaterThan(60);
+ expect(data.days.some((d:any)=>d.sent_date==='2025-01-01')).toBe(true);
+ expect(data.days.reduce((sum:number,d:any)=>sum+Number(d.shipments),0)).toBe(Number(data.pending));
+},30000);

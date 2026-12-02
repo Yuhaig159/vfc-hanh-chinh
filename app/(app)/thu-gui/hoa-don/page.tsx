@@ -5,6 +5,7 @@ import {mailTabs} from '@/components/mail-tabs';
 import {PageHeader,Tabs} from '@/components/page';
 import {Badge,Empty} from '@/components/ui';
 import {InvoiceWizard} from '@/components/invoice-wizard';
+import {InvoicePending} from '@/components/invoice-pending';
 import {Check} from 'lucide-react';
 import type {Row} from '@/lib/types';
 export const metadata={title:'Hóa đơn'};
@@ -17,11 +18,11 @@ export default async function Invoices({searchParams}:{searchParams:Promise<Row>
  const open=rows.filter(i=>i.status==='open').map(i=>({id:i.id,invoice_no:i.invoice_no,shipment_count:Number(i.shipment_count),total_amount:i.total_amount==null?null:Number(i.total_amount),invoice_date:i.invoice_date,allocated:Number(i.allocated)}));
  const autoDay=typeof p.ngay==='string'&&!done?p.ngay:'';
  return <><PageHeader title="Hóa đơn" description="Mỗi hóa đơn bưu điện gồm các vận đơn gửi trong một ngày. Nhập số theo ngày gửi, bổ sung tổng tiền khi có chứng từ rồi đối chiếu với cước.">
-   <InvoiceWizard today={batch.today} days={days.map(d=>({sent_date:d.sent_date,shipments:Number(d.shipments),cost_total:Number(d.cost_total),no_cost:Number(d.no_cost)}))} invoices={open} autoOpen={p.nhap==='1'} autoDay={autoDay}/>
+   <InvoiceWizard key={`${p.nhap==='1'}-${autoDay}`} today={batch.today} days={days.map(d=>({sent_date:d.sent_date,shipments:Number(d.shipments),cost_total:Number(d.cost_total),no_cost:Number(d.no_cost)}))} invoices={open} autoOpen={p.nhap==='1'} autoDay={autoDay}/>
   </PageHeader>
   <Tabs items={mailTabs('invoices')}/>
   {done&&<div className="notice success" role="status"><Check size={18}/><span>Đã gắn số hóa đơn {done.number} cho {done.count} thư{done.day?` gửi ngày ${date(done.day)}`:''}.{doneInvoice&&<> <Link className="text-link" prefetch={false} href={'/thu-gui/hoa-don/'+doneInvoice.id}>Mở hóa đơn {done.number}</Link></>}</span></div>}
-  {pending>0&&<div className="notice warning"><span>{pending} thư đã gửi chưa có số hóa đơn: {days.map(d=>`${date(d.sent_date)} (${d.shipments} thư)`).join(', ')}. Bấm Nhập hóa đơn để gắn số.</span></div>}
+  <InvoicePending pending={pending} days={days.map(d=>({sent_date:d.sent_date,shipments:Number(d.shipments)}))}/>
   <section className="panel"><div className="table-wrap"><table><thead><tr><th>Số hóa đơn</th><th>Ngày gửi</th><th>Ngày hóa đơn</th><th className="numeric">Vận đơn</th><th className="numeric">Cước cộng lại</th><th className="numeric">Tổng hóa đơn</th><th className="numeric">Chênh lệch</th><th>Trạng thái</th></tr></thead>
    <tbody>{rows.map(i=><tr key={i.id}><td><Link prefetch={false} className="table-link" href={'/thu-gui/hoa-don/'+i.id}>{i.invoice_no}</Link><small>{i.series}</small></td><td>{sentRange(i)}</td><td>{i.invoice_date?date(i.invoice_date):<span className="muted">Chưa nhập</span>}</td><td className="numeric">{i.shipment_count}</td><td className="numeric">{money(i.allocated)}{Number(i.unconfirmed)>0&&<small>{i.unconfirmed} thư chưa xác nhận cước</small>}</td><td className="numeric">{i.total_amount==null?<span className="muted">Chưa nhập</span>:money(i.total_amount)}</td><td className="numeric">{i.difference==null?'':money(i.difference)}</td><td><Badge value={i.status}/></td></tr>)}</tbody>
   </table>{!rows.length&&<Empty title="Chưa có hóa đơn" description="Bấm Nhập hóa đơn, nhập số và chọn các vận đơn thuộc hóa đơn."/>}</div></section></>;

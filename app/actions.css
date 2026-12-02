@@ -7,12 +7,39 @@
 .action-bar .button{flex-shrink:0}
 .action-bar.form-actions,.action-bar.dialog-actions{position:static;margin:0;border:0;background:var(--white);padding:13px 0}
 .workspace-actions .action-bar+.action-bar{border-top:1px solid var(--line)}
-.dialog[open]{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.dialog>.dialog-title{position:static;flex:0 0 auto;margin:0;padding:20px 24px 12px;border-bottom:1px solid var(--line)}
-.dialog-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scroll-padding-block:16px;padding:20px 24px}
-.dialog-footer{flex:0 0 auto;max-height:35dvh;overflow:auto;padding:0 24px;border-top:1px solid var(--line);background:var(--white)}
+.dialog{--dialog-inset:24px;scrollbar-gutter:auto}
+.dialog[open]{display:flex;flex-direction:column;margin:auto;padding:0;overflow:hidden}
+/* Reserve the same scrollbar space in all three regions, on both sides. */
+.dialog>.dialog-title,.dialog-body,.dialog-footer{min-width:0;overflow:auto;scrollbar-gutter:stable both-edges}
+.dialog>.dialog-title{position:static;flex:0 0 auto;margin:0;padding:24px var(--dialog-inset) 20px;border-bottom:1px solid var(--line)}
+.dialog-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain;scroll-padding-block:24px;padding:24px var(--dialog-inset)}
+.dialog-footer{flex:0 0 auto;max-height:35dvh;padding:0 var(--dialog-inset);border-top:1px solid var(--line);background:var(--white)}
 .dialog-footer:empty{display:none}
+.dialog-footer .action-bar{padding-block:16px}
+.dialog-body form>.form-grid{gap:20px 24px;margin-bottom:24px}
+.dialog-body form>.form-grid>.field{margin-bottom:0}
+.dialog-body .form-note{line-height:1.65}
 .dialog-body :is(input,select,textarea,button){scroll-margin-block:16px}
+.dialog.water-order-close{--dialog-inset:28px;width:min(600px,calc(100vw - 32px))}
+.dialog.water-order-close>.dialog-title{padding:24px var(--dialog-inset) 12px;border-bottom:0;align-items:center}
+.water-order-close .dialog-title h2{font-size:21px;line-height:1.4;font-weight:650}
+.water-order-close .dialog-body{padding:0 var(--dialog-inset) 24px}
+.water-order-close .dialog-footer{padding:0 var(--dialog-inset)}
+.water-close-context{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:0 0 20px}
+.water-close-context strong{font-weight:600}.water-close-context span{color:var(--muted)}
+.water-close-description{font-size:14px;line-height:1.65;margin:0 0 16px;color:var(--ink)}
+.water-close-summary{padding:16px 18px;background:var(--gold-tint);border:1px solid var(--line);border-radius:6px}
+.water-close-summary h3{font-size:13px;font-weight:600;margin:0 0 8px}
+.water-close-summary dl{margin:0}.water-close-summary dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:5px 0;font-size:14px}
+.water-close-summary dt{min-width:0;overflow-wrap:anywhere}.water-close-summary dd{margin:0;font-size:15px;font-weight:650;flex-shrink:0;text-align:right}
+.water-close-impact{font-size:13px;line-height:1.6;margin:12px 0 24px}
+.water-order-close .water-close-reason{margin:0}.water-close-reason>span{font-size:14px;font-weight:600}
+.water-close-reason textarea{min-height:116px;font-size:14px;line-height:1.65;resize:vertical}
+.water-close-reason textarea::placeholder{color:var(--neutral);opacity:1}
+.water-close-hint{font-size:12px;margin:7px 0 0;line-height:1.6}
+.action-bar.water-close-actions{justify-content:space-between;padding:16px 0;gap:12px}
+.water-close-actions .button{min-height:44px;padding-inline:18px}
+@media(max-width:520px){.dialog{--dialog-inset:16px}.dialog.water-order-close{--dialog-inset:16px}.dialog.water-order-close>.dialog-title{padding-block:20px 10px}.water-order-close .dialog-title h2{font-size:19px}.water-order-close .dialog-body{padding-block:0 20px}.water-close-summary{padding:12px 14px}.water-close-summary dl>div{font-size:13px}.water-close-summary dd{font-size:14px}.water-close-actions .button{padding-inline:14px}}
 .item-list-toolbar{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid var(--line)}
 .item-list-toolbar .filters{border:0;padding:0;margin:0;flex:1}
 .item-list-toolbar .field{margin:0}

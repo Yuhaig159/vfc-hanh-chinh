@@ -1,7 +1,7 @@
 import {beforeAll,afterAll,it,expect} from 'vitest';
 import {randomUUID} from 'node:crypto';
 import {createDatabase,seed,command,read,memberIds,asUser} from './helpers/db-fixture.mjs';
-import {waterAmount,waterLow,waterCalendar,waterMonth} from '../lib/water';
+import {waterAmount,waterLow,waterCalendar,waterMonth,safeWaterReturn} from '../lib/water';
 let db:any,supplier:string,employee:string,department:string;
 const actor=memberIds[0],cmd=(op:string,p:any,key=randomUUID(),who=actor)=>command(db,who,'water.'+op,p,key);
 const state=(section='tong-quan')=>read(db,actor,'water',{section});
@@ -42,6 +42,25 @@ it('keeps water reports consistent with the full balance ledger',async()=>{const
 it('keeps 19L shell exchange supplier figures separate from water available',async()=>{const d=await state();const x=d.supplier_exchange.find((x:any)=>x.supplier_id===supplier&&x.product_id==='tap19');expect(x.opening).toBe(2);expect(Number(x.received)).toBeGreaterThan(0);expect(Number(x.returned)).toBe(7);});
 it('increments the shared backup revision for changes to schedules and stock',async()=>{const before=await read(db,actor,'runtime_status');const s=(await state()).settings;await cmd('settings',{version:s.version,bottles_per_case:24});const after=await read(db,actor,'runtime_status');expect(Number(after.revision)).toBeGreaterThan(Number(before.revision));});
 it('keeps material stock independent of the water catalogue',async()=>{const a=await read(db,actor,'directory');expect(a.items.some((i:any)=>i.code==='tap19')).toBe(false);expect((await read(db,actor,'stock')).length).toBe(8);});
+it('shows usable-water documents and counts without legacy shell-only records',async()=>{
+ const all=await state('nhap-xuat'),stock=await read(db,actor,'water',{section:'nhap-xuat',stock_only:true});
+ expect(all.documents.some((d:any)=>d.kind==='shell_return')).toBe(true);
+ expect(stock.documents.some((d:any)=>['shell_return','shell_send','custody_move'].includes(d.kind))).toBe(false);
+ expect(stock.total).toBe(all.total-all.documents.filter((d:any)=>['shell_return','shell_send','custody_move'].includes(d.kind)).length);
+ expect(stock.products).toEqual(all.products);
+});
+it('filters usable-water history before pagination and keeps the correct total',async()=>{
+ const d=await read(db,actor,'water_product',{id:'tap19',stock_only:true});
+ expect(d.history.length).toBeGreaterThan(0);
+ expect(d.history.every((m:any)=>m.resource==='full')).toBe(true);
+ const expected=Number((await db.query("select count(*) n from public.water_movements where product_id='tap19' and resource='full'")).rows[0].n);
+ expect(d.history_total).toBe(expected);expect(d.history).toHaveLength(Math.min(100,expected));
+});
+it('keeps old order and shell links compatible with the simplified navigation',()=>{
+ expect(safeWaterReturn('/nuoc-uong/dat-nuoc?month=2026-11&view=list')).toBe('/nuoc-uong/lich-dat?month=2026-11&view=list');
+ expect(safeWaterReturn('/nuoc-uong/vo-binh')).toBe('/nuoc-uong');
+ expect(safeWaterReturn('https://outside.example/nuoc-uong/dat-nuoc')).toBe('/nuoc-uong');
+});
 it('formats case and loose quantities and strictly compares the threshold',()=>{expect(waterAmount(123,'vfc500',24)).toBe('5 thùng và 3 chai');expect(waterLow({id:'vfc500',full:120,threshold:5},{initialized:true,bottles_per_case:24})).toBe(false);expect(waterLow({id:'vfc500',full:119,threshold:5},{initialized:true,bottles_per_case:24})).toBe(true);expect(waterMonth('2028-02','2026-11-26').to).toBe('2028-02-29');});
 it('refreshes a stale count and posts a reasoned physical difference',async()=>{const today=(await state()).today,c=await cmd('count.create',{date:today});await doc('receipt',1,{date:today});let row=(await state('kiem-ke')).counts.find((x:any)=>x.id===c.id);row=await cmd('count.refresh',{id:row.id,version:row.version});const before=await full('plain19');await cmd('count.post',{id:row.id,version:row.version,lines:row.lines.map((l:any)=>({...l,counted:l.quantity+(l.product_id==='plain19'&&l.resource==='full'?1:0),reason:'qa_Đếm thực tế'}))});expect(await full('plain19')).toBe(before+1);});
 it('rejects duplicate count rows without applying partial adjustments',async()=>{const today=(await state()).today,c=await cmd('count.create',{date:today}),row=(await state('kiem-ke')).counts.find((x:any)=>x.id===c.id),lines=row.lines.map((l:any)=>({...l,counted:l.quantity,reason:''}));lines[1]=lines[0];await expect(cmd('count.post',{id:row.id,version:row.version,lines})).rejects.toThrow('VALIDATION');await cmd('count.cancel',{id:row.id,version:row.version});});
