@@ -1,0 +1,13 @@
+import Link from 'next/link';
+import {read} from '@/lib/server';
+import {PrintButton} from '@/components/record-actions';
+import {CycleReceiptAck} from '@/components/allocations/cycle-followup';
+import {allocationIndustry} from '@/lib/allocation-organization';
+import {date,quantity} from '@/lib/format';
+import type {Row} from '@/lib/types';
+export default async function UniformHandover({params}:{params:Promise<{id:string}>}){
+ const {id}=await params,receipt=await read('allocation_cycle_handover',{id});
+ const columns=Array.from(new Map(receipt.rows.map((r:Row)=>[r.category_id+'|'+r.component_key,{key:r.category_id+'|'+r.component_key,label:r.label}])).values()) as Row[];
+ const people=new Map<string,Row>();for(const line of receipt.rows){const row=people.get(line.employee_id)??{...line,items:{}};row.items[line.category_id+'|'+line.component_key]=line;people.set(line.employee_id,row);}
+ return <article className="annual-print cycle-receipt"><div className="cycle-plan-actions no-print"><Link className="button secondary" href={'/kho/dong-phuc?id='+receipt.run_id}>Về kế hoạch</Link><PrintButton label="In phiếu bàn giao"/></div><h1>Phiếu bàn giao đồng phục và BHLĐ</h1><p><strong>{receipt.doc_no}</strong> · Ngày giao {date(receipt.date)} · Năm cấp {receipt.year}</p><p>{receipt.plan_name}</p>{receipt.status!=='posted'&&<p className="notice">Phiếu này đã được đảo. Giữ bản để đối chiếu lịch sử.</p>}<p className="cycle-receipt-note">{receipt.signature_mode==='representative'?'Người đại diện ký nhận cho toàn bộ danh sách chi tiết kèm phiếu.':'Cá nhân ký nhận các món đã giao dưới đây.'} Chỉ thể hiện hàng thực tế của lần bàn giao này.</p><div className="table-wrap"><table><thead><tr><th>STT</th><th>Nhân viên</th><th>Nhóm ngành / Đơn vị / Bộ phận</th>{columns.map(c=><th key={c.key}>{c.label}</th>)}</tr></thead><tbody>{[...people.values()].map((person,index)=><tr key={person.employee_id}><td>{index+1}</td><td><strong>{person.full_name}</strong><small>{person.employee_code}</small></td><td>{allocationIndustry(person.industry)}<small>{person.unit_name}</small>{person.area&&<small>{person.area}</small>}</td>{columns.map(c=>{const item=person.items[c.key];return <td key={c.key}>{item?<><strong>{quantity(item.quantity)} {item.unit}</strong>{item.size&&<small>Cỡ {item.size}</small>}<small>{item.item_name}</small></>:'—'}</td>;})}</tr>)}</tbody></table></div><div className="cycle-signatures"><div>Người giao<p>Ký và ghi rõ họ tên</p></div><div>{receipt.signature_mode==='representative'?'Người ký đại diện đơn vị':'Cá nhân nhận hàng'}<p>Ký và ghi rõ họ tên</p><strong>{receipt.signer_name}</strong></div></div><CycleReceiptAck receipt={receipt}/></article>;
+}

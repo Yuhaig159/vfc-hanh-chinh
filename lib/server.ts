@@ -13,7 +13,9 @@ export const embedded=process.env.DATA_PROVIDER!=='supabase';
 export async function localResponse(route:string,p:Row={}){
  if(process.env.APP_ENV==='production')throw new AppError('DATABASE_UNAVAILABLE');
  const key=await readFile(path.join(process.env.VFC_DATA_ROOT??process.cwd(),'.local/runtime-key'),'utf8').catch(()=>{throw new AppError('DATABASE_UNAVAILABLE');});
- let response:Response;try{response=await fetch('http://127.0.0.1:'+(process.env.VFC_RUNTIME_PORT??'54329')+route,{method:'POST',headers:{'Content-Type':'application/json','x-local-key':key.trim()},body:JSON.stringify(p),cache:'no-store'});}catch{throw new AppError('DATABASE_UNAVAILABLE');}
+ // Loopback connections are inexpensive. Closing each one avoids reusing an idle
+ // runtime socket that may have closed while a longer read was being prepared.
+ let response:Response;try{response=await fetch('http://127.0.0.1:'+(process.env.VFC_RUNTIME_PORT??'54329')+route,{method:'POST',headers:{'Content-Type':'application/json','x-local-key':key.trim(),Connection:'close'},body:JSON.stringify(p),cache:'no-store'});}catch{throw new AppError('DATABASE_UNAVAILABLE');}
  if(!response.ok){const body=await response.json();throw new AppError(body.error,body.detail);}return response;
 }
 export async function localCall(route:string,p:Row={}){return(await localResponse(route,p)).json();}

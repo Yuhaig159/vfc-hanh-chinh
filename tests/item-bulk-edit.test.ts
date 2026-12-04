@@ -31,9 +31,10 @@ it('saves multiple rows, retains hidden catalogue fields and leaves stock and ol
  const r=await save(p);expect(r.count).toBe(2);const saved=r.rows.find((i:any)=>i.id===first.id);expect(saved.version).toBe(before.version+1);expect(saved.spec).toBe(before.spec);expect(saved.note).toBe(before.note);expect(saved.qty_scale).toBe(2);expect(saved.group_id).toBe(before.group_id);
  expect((await db.query('select * from public.stock_balances order by item_id,warehouse_id')).rows).toEqual(balances);expect((await db.query('select item_id,item_name,item_code,unit_name from public.stock_document_lines order by id')).rows).toEqual(snapshots);
 });
-it('rolls back every row if a later row duplicates another item code',async()=>{
- const all=await items(),before=all.slice(0,2),detail=await failure([{...row(before[0]),name:'qa_Must roll back'},{...row(before[1]),code:all[2].code.toLowerCase()}]);
- expect(detail).toMatchObject({item_id:before[1].id,cause:'DUPLICATE_CODE'});expect((await items()).slice(0,2)).toEqual(before);
+it('allows shared item codes in a confirmed bulk edit while preserving separate identities',async()=>{
+ const all=await items(),before=all.slice(0,2),stock=(await db.query('select * from public.stock_balances order by item_id,warehouse_id')).rows;
+ const saved=await save([{...row(before[0]),name:'qa_Same code first',code:all[2].code},{...row(before[1]),code:all[2].code.toLowerCase()}]);
+ expect(saved.count).toBe(2);expect(new Set(saved.rows.map((i:any)=>i.id)).size).toBe(2);expect((await db.query('select * from public.stock_balances order by item_id,warehouse_id')).rows).toEqual(stock);
 });
 it('preserves base-unit guards and rolls back the batch on a forbidden unit change',async()=>{
  const all=await items(),first=all[0],second=all[1],unit=dir.units.find((u:any)=>u.id!==second.base_unit_id);

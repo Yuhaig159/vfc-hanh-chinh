@@ -17,7 +17,7 @@ function payload(row:Row){return {id:row.id,version:Number(row.version),code:Str
 const ItemRow=memo(function ItemRow({row,draft,editing,busy,error,directory,onChange,onUndo}:{row:Row;draft?:Row;editing:boolean;busy:boolean;error:string;directory:Directory;onChange:(id:string,patch:Row)=>void;onUndo:(id:string)=>void}){
  const current=draft??row;
  return <tr data-item-id={row.id} className={draft?'is-changed':undefined}>
-  <td>{editing?<input aria-label={'Mã '+row.code} value={current.code} required maxLength={80} disabled={busy} onChange={e=>onChange(row.id,{code:e.target.value})}/>:row.code}</td>
+  <td>{editing?<input aria-label={'Mã '+row.code} title={current.code} value={current.code} required maxLength={80} disabled={busy} onChange={e=>onChange(row.id,{code:e.target.value})}/>:row.code}</td>
   <td>{editing?<input aria-label={'Tên '+row.code} value={current.name} required maxLength={240} disabled={busy} aria-invalid={!!error} onChange={e=>onChange(row.id,{name:e.target.value})}/>:row.name}{error&&<span className="item-error" role="alert">{error}</span>}</td>
   <td>{editing?<select aria-label={'Đơn vị '+row.code} value={current.base_unit_id} required disabled={busy} onChange={e=>onChange(row.id,{base_unit_id:e.target.value})}>{directory.units.filter(u=>u.is_active||u.id===current.base_unit_id).map(u=><option key={u.id} value={u.id}>{u.name}</option>)}</select>:directory.units.find(u=>u.id===current.base_unit_id)?.name??'—'}</td>
   <td>{editing?<input aria-label={'Mức tối thiểu '+row.code} type="number" min="0" max="1000000000" step="0.001" value={current.min_stock} required disabled={busy} onChange={e=>onChange(row.id,{min_stock:e.target.value})}/>:row.min_stock}</td>
@@ -37,11 +37,10 @@ export function ItemDirectory({directory,params}:{directory:Directory;params:Row
  const current=useMemo(()=>{const map=new Map(directory.items.map(i=>[i.id,saved[i.id]&&Number(saved[i.id].version)>=Number(i.version)?saved[i.id]:i]));return [...order,...directory.items.filter(i=>!order.includes(i.id)).map(i=>i.id)].map(id=>map.get(id)).filter((i):i is Row=>!!i);},[directory.items,saved,order]);
  const items=editing?session:current,q=searchText(query),rows=items.filter(i=>(params.inactive==='1'||i.is_active!==false)&&(!q||searchText(i.code+' '+i.name).includes(q))),changed=Object.values(drafts);
  const errors=useMemo(()=>{
-  const result:Record<string,string>={},codes=new Map<string,string>();
-  for(const row of items){const d=drafts[row.id]??row,key=String(d.code??'').replace(/\s+/g,'').toUpperCase();const other=codes.get(key);if(other&&key){result[row.id]='Mã đang trùng với mặt hàng khác.';result[other]='Mã đang trùng với mặt hàng khác.';}else codes.set(key,row.id);}
+  const result:Record<string,string>={};
   for(const d of Object.values(drafts))if(!String(d.code).trim()||!String(d.name).trim())result[d.id]='Điền đủ mã và tên mặt hàng.';else if(d.min_stock===''||!Number.isFinite(Number(d.min_stock))||Number(d.min_stock)<0||Number(d.min_stock)>1_000_000_000||Math.abs(Number(d.min_stock)*1000-Math.round(Number(d.min_stock)*1000))>0.00001)result[d.id]='Mức tối thiểu từ 0 đến 1 tỷ, tối đa 3 chữ số lẻ.';
   return result;
- },[items,drafts]);
+ },[drafts]);
  const update=useCallback((id:string,patch:Row)=>{clearFeedback.current();setDrafts(previous=>{const base=baseline.current[id],next={...(previous[id]??base),...patch},result={...previous};if(fields.every(k=>value(next,k)===value(base,k)))delete result[id];else result[id]=next;return result;});},[]);
  const undo=useCallback((id:string)=>{clearFeedback.current();setDrafts(previous=>{const next={...previous};delete next[id];return next;});},[]);
  function start(){keepPlace();baseline.current=Object.fromEntries(current.map(i=>[i.id,{...i}]));setSession(Object.values(baseline.current));setDrafts({});setNotice('');cmd.clear();setEditing(true);}

@@ -1,0 +1,5947 @@
+{
+  "title": "Hướng dẫn sử dụng VFC Hành Chính",
+  "date": "03/12/2026",
+  "environment": "Localhost",
+  "caseCount": 200,
+  "topics": [
+    {
+      "id": "kho",
+      "name": "Kho vật tư",
+      "icon": "stock"
+    },
+    {
+      "id": "thu",
+      "name": "Thư gửi",
+      "icon": "mail"
+    },
+    {
+      "id": "dong-phuc",
+      "name": "Đồng phục và bảo hộ",
+      "icon": "uniform"
+    },
+    {
+      "id": "nuoc",
+      "name": "Nước uống",
+      "icon": "water"
+    },
+    {
+      "id": "bao-cao",
+      "name": "Báo cáo",
+      "icon": "report"
+    },
+    {
+      "id": "danh-muc",
+      "name": "Danh mục",
+      "icon": "directory"
+    },
+    {
+      "id": "cai-dat",
+      "name": "Cài đặt và sao lưu",
+      "icon": "settings"
+    },
+    {
+      "id": "sua-sai",
+      "name": "Khi cần sửa sai",
+      "icon": "repair"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "xem-ton",
+      "topic": "kho",
+      "title": "Xem còn bao nhiêu vật tư",
+      "steps": [
+        "Chọn Kho chính, Kho phụ hoặc cả hai kho.",
+        "Tìm mặt hàng; với áo, mở Bảng kích cỡ áo để xem theo cỡ.",
+        "Mở thẻ kho của mặt hàng để xem từng lần nhập, xuất."
+      ],
+      "note": "Kho phụ vẫn theo dõi số lượng. Số tồn âm ban đầu được giữ để đối chiếu.",
+      "links": [
+        {
+          "label": "Xem tồn kho",
+          "href": "/kho/ton-kho"
+        }
+      ],
+      "keywords": "size sz áo quần tồn hết hàng tra cứu"
+    },
+    {
+      "id": "cap-vat-tu",
+      "topic": "kho",
+      "title": "Cấp vật tư cho một người",
+      "steps": [
+        "Mở Cấp / Cho / Hủy → Tạo phiếu cấp phát, chọn kho và ngày.",
+        "Chọn người nhận, thêm các mặt hàng và số lượng.",
+        "Kiểm tra số còn sau cấp, bấm Ghi nhận phiếu rồi xác nhận."
+      ],
+      "note": "Lưu nháp chưa làm giảm tồn. Cấp nhiều người theo định kỳ: dùng Đồng phục & BHLĐ.",
+      "links": [
+        {
+          "label": "Mở cấp phát vật tư",
+          "href": "/kho/cap-phat"
+        }
+      ],
+      "keywords": "xuất kho ít nhân viên mới sự kiện hội nghị"
+    },
+    {
+      "id": "nhap-vat-tu",
+      "topic": "kho",
+      "title": "Nhập vật tư vào kho",
+      "steps": [
+        "Mở Nhập kho → Tạo phiếu nhập kho.",
+        "Chọn kho, ngày, nguồn nhập; thêm mặt hàng, số lượng và đúng đơn vị tính.",
+        "Ghi nhận phiếu rồi kiểm tra số tồn trên phiếu."
+      ],
+      "note": "Mặt hàng chưa có: thêm trong Danh mục → Mặt hàng trước.",
+      "links": [
+        {
+          "label": "Mở nhập kho",
+          "href": "/kho/nhap"
+        }
+      ]
+    },
+    {
+      "id": "nhan-lai-vat-tu",
+      "topic": "kho",
+      "title": "Nhận lại vật tư đã cấp",
+      "steps": [
+        "Mở Nhận lại, tạo phiếu và chọn người trả.",
+        "Chọn dòng cấp nguồn còn được trả, số lượng và tình trạng vật tư.",
+        "Kiểm tra cách xử lý hàng không dùng được rồi ghi nhận phiếu."
+      ],
+      "note": "Chọn đúng phiếu cấp nguồn để số người đang giữ được cập nhật.",
+      "links": [
+        {
+          "label": "Mở nhận lại vật tư",
+          "href": "/kho/nhan-lai"
+        }
+      ],
+      "keywords": "thu hồi trả lại hỏng"
+    },
+    {
+      "id": "chuyen-cho-huy",
+      "topic": "kho",
+      "title": "Chuyển kho, cho hoặc hủy vật tư",
+      "steps": [
+        "Chuyển giữa hai kho: mở Chuyển kho, chọn kho đi và kho đến.",
+        "Xuất kho phụ: mở Cấp / Cho / Hủy, chọn Kho phụ và phương thức xuất.",
+        "Điền bên nhận hoặc đơn vị thực hiện, ghi chú và số lượng; kiểm tra rồi ghi nhận."
+      ],
+      "note": "Chuyển kho chỉ đổi nơi giữ; tổng tồn hai kho không tăng thêm.",
+      "links": [
+        {
+          "label": "Mở chuyển kho",
+          "href": "/kho/chuyen-kho"
+        },
+        {
+          "label": "Mở cho / hủy",
+          "href": "/kho/cap-phat"
+        }
+      ],
+      "keywords": "kho hủy biếu tặng kho chính kho phụ"
+    },
+    {
+      "id": "them-thu",
+      "topic": "thu",
+      "title": "Ghi một thư gửi mới",
+      "steps": [
+        "Mở Thư gửi → Thêm thư gửi.",
+        "Gõ tên người gửi, chọn phòng ban; điền bên nhận và địa chỉ.",
+        "Chọn cách gửi, loại bưu gửi; thêm vận đơn, cước nếu đã có rồi lưu."
+      ],
+      "note": "Tên người gửi sẽ được gợi ý từ lần sau. Gửi hàng hóa cần kê khai bên trong gửi gì.",
+      "links": [
+        {
+          "label": "Thêm thư gửi",
+          "href": "/thu-gui/moi"
+        }
+      ],
+      "keywords": "người gửi lịch sử gợi ý bưu điện Vietnam Post hỏa tốc nước ngoài"
+    },
+    {
+      "id": "so-hoa-don",
+      "topic": "thu",
+      "title": "Nhập hóa đơn cho cả ngày gửi",
+      "steps": [
+        "Mở Thư gửi → Hóa đơn → Nhập hóa đơn.",
+        "Nhập số hóa đơn (ngày và tổng tiền nếu đã có), chọn ngày gửi ghi trên hóa đơn.",
+        "Ở bước chọn vận đơn, bỏ chọn thư không thuộc hóa đơn, xem phần đối chiếu rồi bấm Gắn."
+      ],
+      "note": "Tổng tiền có thể bổ sung sau trong hóa đơn; cần có tổng tiền mới hoàn tất đối chiếu. Nhập nhầm số: mở thư và chọn Gỡ số hóa đơn.",
+      "links": [
+        {
+          "label": "Nhập hóa đơn",
+          "href": "/thu-gui/hoa-don?nhap=1"
+        },
+        {
+          "label": "Danh sách hóa đơn",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "hoa don so hd vat buu dien sau gui doi chieu"
+    },
+    {
+      "id": "bo-sung-thu",
+      "topic": "thu",
+      "title": "Bổ sung vận đơn, cước hoặc hóa đơn",
+      "steps": [
+        "Tìm thư theo người gửi, bên nhận hoặc mã vận đơn rồi mở thư.",
+        "Dùng phần sửa thông tin hoặc điều chỉnh cước để bổ sung nội dung còn thiếu.",
+        "Nhập số hóa đơn nếu đã có, lưu và kiểm tra lại thông tin trên thư."
+      ],
+      "note": "Chưa biết cước: để trạng thái chưa có cước, không nhập 0 thay cho số chưa biết.",
+      "links": [
+        {
+          "label": "Tìm thư cần bổ sung",
+          "href": "/thu-gui"
+        },
+        {
+          "label": "Mở hóa đơn",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "số hóa đơn tiền cước tạm tính báo phát"
+    },
+    {
+      "id": "cap-dong-phuc",
+      "topic": "dong-phuc",
+      "title": "Cấp phát đồng phục hằng năm cho cả danh sách",
+      "steps": [
+        "Mở Đồng phục và BHLĐ, import danh sách nhân viên cho đúng năm cấp và kiểm tra các cột cơ cấu.",
+        "Xử lý công việc, cỡ và mặt hàng còn thiếu; chọn hàng theo từng thành phần thực tế.",
+        "Lập đơn đặt, nhận số hàng thực về rồi lọc đúng chi nhánh hoặc khu vực để chuẩn bị bàn giao.",
+        "Kiểm tra số thực giao, chọn cá nhân hoặc đại diện rồi ghi giao và in đúng phiếu ký nhận."
+      ],
+      "note": "Nón bảo hiểm và ba lô theo số thủ kho quyết định. Thủ kho PCO và trưởng trạm Khử trùng có quy định riêng theo công việc thực tế.",
+      "links": [
+        {
+          "label": "Mở Đồng phục và BHLĐ",
+          "href": "/kho/dong-phuc"
+        },
+        {
+          "label": "Mở cấp lẻ",
+          "href": "/kho/dong-phuc/cap-le"
+        }
+      ],
+      "keywords": "cấp phát năm nhân viên import excel danh sách nhóm chức danh cỡ nhu cầu vật tư"
+    },
+    {
+      "id": "ky-nhan",
+      "topic": "dong-phuc",
+      "title": "Bàn giao và ký nhận đồng phục",
+      "steps": [
+        "Mở Cấp phát, lọc đúng cá nhân hoặc Ngành/Phòng ban rồi kiểm tra số thực giao.",
+        "Chọn ký cá nhân hoặc ký đại diện, ghi người ký rồi lưu phiếu bàn giao.",
+        "In đúng phiếu và ghi nhận đã ký khi có chữ ký."
+      ],
+      "note": "Mỗi phiếu giữ danh sách thực giao của lần đó. Ký đại diện áp dụng cho toàn bộ danh sách kèm phiếu; số lượng được theo dõi đến từng nhân viên.",
+      "links": [
+        {
+          "label": "Mở kế hoạch cấp phát",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "ký cá nhân ký đại diện phiếu bàn giao đổi cỡ cấp bù"
+    },
+    {
+      "id": "nhap-cap-nuoc",
+      "topic": "nuoc",
+      "title": "Nhập nước hoặc cấp nước cho nơi sử dụng",
+      "steps": [
+        "Mở Nước uống, chọn Nhập nước hoặc Cấp nước.",
+        "Chọn nhà cung cấp hoặc nơi nhận; điền ngày, loại nước và số thực tế.",
+        "Kiểm tra số bình nước còn nguyên hoặc số chai thực tế, rồi ghi nhận phiếu."
+      ],
+      "note": "Nước chai nhập theo thùng và chai lẻ. Dưới 5 bình hoặc 5 thùng mới cảnh báo, tính riêng từng loại.",
+      "links": [
+        {
+          "label": "Mở Nước uống",
+          "href": "/nuoc-uong"
+        }
+      ],
+      "keywords": "19L có vòi không vòi 500ml 500 ml bình chai xuất nước tồn nước"
+    },
+    {
+      "id": "lich-nuoc",
+      "topic": "nuoc",
+      "title": "Đặt nước và theo dõi lịch giao",
+      "steps": [
+        "Mở Lịch đặt hàng, chọn tháng/năm; tạo lịch một lần hoặc lặp lại.",
+        "Đến ngày đặt, tạo đơn từ lịch. Đặt phát sinh thì bấm Đặt nước ngay trong Lịch đặt hàng.",
+        "Khi hàng đến, mở đơn và ghi số thực nhận; có thể nhận nhiều lần."
+      ],
+      "note": "Đơn đã đặt chưa cộng vào tồn. Dùng Thu gọn lịch khi chỉ cần xem danh sách các lần đặt.",
+      "links": [
+        {
+          "label": "Mở lịch đặt nước",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "lịch tháng năm tuần nhà cung cấp nhận một phần"
+    },
+    {
+      "id": "bao-cao-thu",
+      "topic": "bao-cao",
+      "title": "Xem tiền gửi thư và số thư theo phòng ban",
+      "steps": [
+        "Mở Báo cáo → Thư gửi, chọn năm và kỳ cần xem.",
+        "Chọn báo cáo theo tháng, người gửi hoặc phòng ban.",
+        "Bấm Xem báo cáo; cần tải tệp thì bấm Xuất Excel."
+      ],
+      "note": "Nháp và thư hủy không tính vào số lượt gửi. Cước xác nhận, tạm tính và chưa có cước được tách riêng.",
+      "links": [
+        {
+          "label": "Mở báo cáo thư gửi",
+          "href": "/bao-cao/thu-gui"
+        }
+      ],
+      "keywords": "tổng tiền tổng năm tháng tỉ lệ tỷ lệ phần trăm cá nhân"
+    },
+    {
+      "id": "bao-cao-kho",
+      "topic": "bao-cao",
+      "title": "Biết ai đã nhận, nhận bao nhiêu và tồn cuối kỳ",
+      "steps": [
+        "Mở Báo cáo kho, chọn kho và tháng, quý hoặc năm.",
+        "Xem Nhập – Xuất – Tồn; cần tra người nhận thì chọn Cấp phát theo người / phòng ban.",
+        "Lọc người, phòng ban hoặc mặt hàng rồi mở phiếu nguồn để đối chiếu."
+      ],
+      "note": "Nước uống có báo cáo riêng tại Nước uống → Báo cáo.",
+      "links": [
+        {
+          "label": "Mở báo cáo kho",
+          "href": "/bao-cao/kho"
+        },
+        {
+          "label": "Mở báo cáo nước uống",
+          "href": "/nuoc-uong/bao-cao"
+        }
+      ],
+      "keywords": "nhập xuất tồn hàng tháng quý năm cấp cho ai cấp bao nhiêu thời điểm"
+    },
+    {
+      "id": "co-cau",
+      "topic": "danh-muc",
+      "title": "Thêm chi nhánh hoặc phòng ban đúng ngành",
+      "steps": [
+        "Mở Danh mục → Cơ cấu tổ chức, chọn nhóm ngành cần quản lý.",
+        "Chọn đúng Ngành KTR - PCO hoặc Ngành Nông dược, rồi mở đơn vị liên quan để thêm chi nhánh hoặc phòng ban đúng cấp.",
+        "Kiểm tra mục Trực thuộc rồi lưu; có thể để trống mã để tạo tự động."
+      ],
+      "note": "Kiểm tra đường dẫn đơn vị để phân biệt nơi trùng tên. Cơ cấu trong danh sách cấp phát lấy từ tệp nhân sự đã nhập.",
+      "links": [
+        {
+          "label": "Mở cơ cấu tổ chức",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "Ban Điều hành Nông dược Khử trùng PCO cơ cấu tổ chức bộ phận"
+    },
+    {
+      "id": "xoa-don-vi",
+      "topic": "danh-muc",
+      "title": "Xóa một đơn vị khỏi cơ cấu",
+      "steps": [
+        "Mở Cơ cấu tổ chức, bấm biểu tượng thùng rác ở đơn vị cần xóa.",
+        "Nếu có dữ liệu liên quan, chọn đơn vị tiếp nhận ở ngoài nhánh đang xóa.",
+        "Xem số nhân sự, chứng từ và cấp dưới bị ảnh hưởng; nhập Tôi đồng ý rồi xác nhận."
+      ],
+      "note": "Chứng từ đã lập giữ thông tin cũ để đối chiếu. Chọn kỹ đơn vị tiếp nhận các liên kết đang dùng; các cấp cơ cấu chính được giữ để liên kết hệ thống.",
+      "links": [
+        {
+          "label": "Mở cơ cấu tổ chức",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "xóa khối phòng ban chi nhánh đơn vị tiếp nhận"
+    },
+    {
+      "id": "sua-nhanh-mat-hang",
+      "topic": "danh-muc",
+      "title": "Sửa nhiều mặt hàng cùng lúc",
+      "steps": [
+        "Mở Danh mục → Mặt hàng, lọc danh sách cần xem rồi bấm Sửa nhanh.",
+        "Sửa mã, tên, đơn vị, mức tối thiểu hoặc trạng thái ngay trên bảng. Dùng nút hoàn tác để bỏ phần sửa của một dòng.",
+        "Bấm Lưu ở thanh cố định dưới màn hình, xem ảnh hưởng rồi nhập Tôi đồng ý để lưu cả đợt."
+      ],
+      "note": "Chỉ lưu những dòng đã đổi, tối đa 500 mặt hàng mỗi lần. Nếu một dòng lỗi, cả đợt chưa được lưu và phần đang nhập vẫn giữ nguyên. Mặt hàng đã có phát sinh có thể bị khóa đổi đơn vị.",
+      "links": [
+        {
+          "label": "Mở Mặt hàng",
+          "href": "/danh-muc/mat-hang"
+        }
+      ],
+      "keywords": "sửa nhanh nhiều dòng hàng loạt thanh lưu cố định freeze"
+    },
+    {
+      "id": "nhan-su",
+      "topic": "danh-muc",
+      "title": "Thêm hoặc cập nhật nhân sự",
+      "steps": [
+        "Mở Danh mục → Nhân sự, tìm theo mã hoặc họ tên.",
+        "Thêm người mới hoặc sửa hồ sơ đang có; chọn đúng phòng ban và thông tin công việc.",
+        "Cập nhật cỡ trang phục khi cần tính nhu cầu cấp đồng phục."
+      ],
+      "note": "Người gửi thư được nhập bằng tên và gợi ý từ lịch sử; không bắt buộc tạo hồ sơ nhân sự trước.",
+      "links": [
+        {
+          "label": "Mở danh sách nhân sự",
+          "href": "/danh-muc/nhan-su"
+        }
+      ],
+      "keywords": "nhân viên mới chức vụ chức danh size sz mã nhân viên"
+    },
+    {
+      "id": "nhap-dau",
+      "topic": "cai-dat",
+      "title": "Nhập nhiều dòng dữ liệu cùng lúc",
+      "steps": [
+        "Mở chức năng cần bổ sung dữ liệu, bấm Nhập Excel và tải mẫu.",
+        "Điền theo mẫu, chọn tệp rồi bấm Kiểm tra tệp.",
+        "Sửa các dòng báo lỗi; kiểm tra bản xem trước rồi xác nhận nhập."
+      ],
+      "note": "Dùng khi thiết lập ban đầu hoặc bổ sung hàng loạt. Khi có lỗi, sửa tệp và kiểm tra lại trước khi nhập.",
+      "links": [
+        {
+          "label": "Mở nhập dữ liệu",
+          "href": "/danh-muc/nhan-su?setup=import&importKind=employees"
+        }
+      ],
+      "keywords": "nạp dữ liệu hàng loạt excel bảng tính danh sách"
+    },
+    {
+      "id": "sao-luu",
+      "topic": "cai-dat",
+      "title": "Sao lưu và cất bản dữ liệu dự phòng",
+      "steps": [
+        "Mở Cài đặt → Lưu trữ và sao lưu, bấm Sao lưu ngay.",
+        "Chờ hoàn tất rồi tải bản sao lưu.",
+        "Tải khóa khôi phục, cất riêng với bản sao lưu và ngoài máy đang dùng."
+      ],
+      "note": "Xuất Excel chỉ là dữ liệu báo cáo; để phục hồi hệ thống cần bản sao lưu và khóa khôi phục.",
+      "links": [
+        {
+          "label": "Mở lưu trữ và sao lưu",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "backup lưu dữ liệu dự phòng phục hồi dung lượng bộ nhớ đệm cache"
+    },
+    {
+      "id": "sua-phieu",
+      "topic": "sua-sai",
+      "title": "Nhập sai hoặc ghi nhận nhầm phiếu",
+      "steps": [
+        "Phiếu còn nháp: mở phiếu, sửa thông tin rồi lưu lại.",
+        "Phiếu đã ghi nhận: mở phiếu, dùng thao tác đảo phiếu và ghi rõ lý do.",
+        "Kiểm tra số tồn sau khi đảo, sau đó tạo phiếu đúng nếu cần."
+      ],
+      "note": "Đảo phiếu có thể bị chặn khi có phiếu liên quan hoặc tháng đã khóa. Xử lý theo thông báo trên màn hình.",
+      "links": [
+        {
+          "label": "Tìm phiếu kho",
+          "href": "/kho/ton-kho"
+        },
+        {
+          "label": "Tìm phiếu nước",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "hủy phiếu xóa sửa sai trùng phiếu"
+    },
+    {
+      "id": "lech-ton",
+      "topic": "sua-sai",
+      "title": "Số tồn thực tế khác số trên ứng dụng",
+      "steps": [
+        "Chọn đúng kho, loại nước và kỳ; kiểm tra lại các phiếu gần nhất.",
+        "Tạo đợt kiểm kê, nhập số đếm thực tế và lý do chênh lệch.",
+        "Đối chiếu xong mới ghi nhận điều chỉnh theo kết quả kiểm kê."
+      ],
+      "note": "Tháng đã khóa cần mở lại có lý do trước khi sửa nghiệp vụ trong tháng đó.",
+      "links": [
+        {
+          "label": "Kiểm kê vật tư",
+          "href": "/kho/kiem-ke"
+        },
+        {
+          "label": "Kiểm kê nước",
+          "href": "/nuoc-uong/kiem-ke"
+        }
+      ],
+      "keywords": "lệch số lượng khóa kỳ khóa tháng kiểm đếm thiếu thừa"
+    },
+    {
+      "id": "thiet-lap-tai-cho",
+      "topic": "cai-dat",
+      "title": "Mở thiết lập ngay tại chức năng đang làm",
+      "steps": [
+        "Ở Nước uống, bấm Nhà cung cấp / thiết lập; ở Đồng phục và BHLĐ, bấm Thiết lập cấp phát; ở Kho vật tư, bấm Thiết lập kho.",
+        "Thực hiện thay đổi cần thiết và lưu tại cửa sổ đang mở.",
+        "Đóng cửa sổ để tiếp tục biểu mẫu hoặc bộ lọc bên dưới. Esc chỉ đóng cửa sổ trên cùng."
+      ],
+      "note": "Cài đặt chung giữ tài khoản, giao diện, lưu trữ và sao lưu, nhật ký.",
+      "links": [
+        {
+          "label": "Mở Nước uống",
+          "href": "/nuoc-uong"
+        },
+        {
+          "label": "Mở cấp phát",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA151",
+        "QA152",
+        "QA156",
+        "QA157",
+        "QA162"
+      ]
+    },
+    {
+      "id": "lap-nam",
+      "topic": "dong-phuc",
+      "title": "Lập kế hoạch cấp phát hằng năm",
+      "steps": [
+        "Mở Đồng phục và BHLĐ, chọn Import danh sách nhân viên.",
+        "Chọn đúng năm cấp và ngày chốt danh sách. Cuối năm có thể chuẩn bị cho năm sau.",
+        "Chọn tệp, đọc và kiểm tra các cột, mã nhân viên, công việc và cỡ.",
+        "Lưu danh sách rồi đối chiếu số người trong kế hoạch với tệp gốc."
+      ],
+      "note": "Số nhân sự lấy từ tệp thực tế. Ngày chốt danh sách, năm cấp và ngày nhận hàng là các thông tin khác nhau.",
+      "links": [
+        {
+          "label": "Lập kế hoạch",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA090",
+        "QA092",
+        "QA100",
+        "QA102"
+      ]
+    },
+    {
+      "id": "cot-co-cau",
+      "topic": "dong-phuc",
+      "title": "Đối chiếu cơ cấu nhân sự trong tệp nhập",
+      "steps": [
+        "Ghép cột Ngành hoặc Nhóm ngành vào Nhóm ngành.",
+        "Ghép Phòng ban/Chi nhánh vào đơn vị, Khu vực/Bộ phận vào cấp dưới của đơn vị.",
+        "Kiểm tra bản xem trước trước khi nhập.",
+        "Sau khi lưu, chọn ngành rồi chi nhánh; khu vực chỉ xuất hiện nếu có dữ liệu liên quan."
+      ],
+      "note": "Cơ cấu lọc có Ngành Nông dược và Ngành KTR - PCO. Các khối hỗ trợ có trong nguồn được giữ riêng.",
+      "links": [
+        {
+          "label": "Mở danh sách cấp phát",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA003",
+        "QA004",
+        "QA005"
+      ]
+    },
+    {
+      "id": "bo-sung-danh-sach",
+      "topic": "dong-phuc",
+      "title": "Bổ sung hoặc thay toàn bộ danh sách trong năm",
+      "steps": [
+        "Chọn cập nhật kế hoạch đang có khi import.",
+        "Chọn Bổ sung và cập nhật theo mã để giữ những người không có trong tệp này.",
+        "Chỉ chọn Thay toàn bộ danh sách khi tệp thật sự là danh sách đầy đủ mới.",
+        "Đối chiếu số thêm, số cập nhật và số vắng trước khi lưu."
+      ],
+      "note": "Giữ mã nhân viên ổn định. Người được nhập lại bằng mã cũ vẫn có lịch sử cấp cũ.",
+      "links": [
+        {
+          "label": "Bổ sung danh sách",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA006",
+        "QA079",
+        "QA092"
+      ]
+    },
+    {
+      "id": "kiem-tra-san-sang",
+      "topic": "dong-phuc",
+      "title": "Xử lý việc còn thiếu trước khi phát đồ",
+      "steps": [
+        "Xem Việc cần làm trước khi cấp.",
+        "Bấm nhóm cần xác định công việc, thiếu cỡ hoặc chưa chọn mặt hàng để đi thẳng tới phần liên quan.",
+        "Xác nhận công việc thực tế, điền cỡ và chọn mặt hàng phù hợp.",
+        "Kiểm tra lại nhu cầu và phần còn chờ trong phạm vi đang lọc."
+      ],
+      "note": "Không đoán công việc chỉ từ tên chi nhánh nếu chưa đủ thông tin để áp quy định.",
+      "links": [
+        {
+          "label": "Kiểm tra sẵn sàng",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA008",
+        "QA089",
+        "QA091",
+        "QA093"
+      ]
+    },
+    {
+      "id": "quy-dinh-rieng",
+      "topic": "dong-phuc",
+      "title": "Kiểm tra định mức theo công việc thực tế",
+      "steps": [
+        "Mở nhóm công việc của đúng người hoặc phạm vi đang lọc.",
+        "Xác nhận ngành công việc và nhiệm vụ thực tế, gồm việc hiện trường nếu có.",
+        "Kiểm tra định mức: thủ kho PCO áp mức riêng 3 bộ PCO; trưởng trạm Khử trùng làm hiện trường áp mức riêng 2 bộ BHLĐ.",
+        "Nếu cần thay tùy chọn áp quy định, mở Thiết lập cấp phát và Nâng cao, ghi lý do rồi lưu."
+      ],
+      "note": "Bộ lọc cơ cấu dùng ngành gộp KTR - PCO; định mức vẫn dựa vào công việc thực tế KTR hoặc PCO.",
+      "links": [
+        {
+          "label": "Mở cấp phát",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA010",
+        "QA088",
+        "QA089"
+      ]
+    },
+    {
+      "id": "co-thanh-phan",
+      "topic": "dong-phuc",
+      "title": "Chọn hàng và cỡ cho áo quần riêng",
+      "steps": [
+        "Điền cỡ áo và cỡ quần vào đúng cột hoặc đúng dòng của nhân sự.",
+        "Mở Chọn mặt hàng cho từng loại và cỡ.",
+        "Chọn đúng mặt hàng trong kho cho từng thành phần và lượng trong một đơn vị định mức.",
+        "Kiểm tra tên hàng, cỡ và đơn vị cơ sở trước khi lưu lựa chọn."
+      ],
+      "note": "Một bộ có thể gồm áo và quần riêng; không coi một bộ chỉ là một chiếc áo.",
+      "links": [
+        {
+          "label": "Chọn mặt hàng cấp phát",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA077",
+        "QA078",
+        "QA091",
+        "QA093"
+      ]
+    },
+    {
+      "id": "phan-ton",
+      "topic": "dong-phuc",
+      "title": "Dùng tồn kho cho kế hoạch trước khi đặt thêm",
+      "steps": [
+        "Mở bước Đặt hàng của đúng kế hoạch năm.",
+        "Xem Cần cấp tiếp, Tồn khả dụng, Đã phân cho kế hoạch và Đã đặt chờ về.",
+        "Dùng tồn kho cho kế hoạch khi phù hợp rồi kiểm tra lại số cần đặt thêm.",
+        "Chỉ lập đơn theo phần thực sự cần bổ sung."
+      ],
+      "note": "Phần đã phân cho kế hoạch được bảo vệ khỏi các lần xuất khác. Quyền được nhận chưa tăng hoặc giảm chỉ vì phân tồn.",
+      "links": [
+        {
+          "label": "Mở kế hoạch",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA086",
+        "QA093",
+        "QA096"
+      ]
+    },
+    {
+      "id": "dat-dong-phuc",
+      "topic": "dong-phuc",
+      "title": "Lập đơn đặt đồng phục cho năm cấp",
+      "steps": [
+        "Mở Đặt hàng và xem nhu cầu theo phạm vi phù hợp.",
+        "Lập đơn, điền nhà cung cấp, ngày đặt và các lượng cần đặt.",
+        "Đối chiếu mặt hàng, cỡ, đơn vị và số lượng trước khi lưu.",
+        "Theo dõi hàng về ở bước Nhập hàng."
+      ],
+      "note": "Lập đơn đặt chưa cộng tồn và chưa ghi nhận nhân viên đã nhận đồ.",
+      "links": [
+        {
+          "label": "Đặt đồng phục",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA094",
+        "QA100"
+      ]
+    },
+    {
+      "id": "nhan-dong-phuc",
+      "topic": "dong-phuc",
+      "title": "Nhận hàng theo số thực về",
+      "steps": [
+        "Mở Nhập hàng và chọn đúng đơn.",
+        "Bấm Nhận hàng, nhập lượng thực về từng mặt hàng.",
+        "Chọn ngày nhận từ ngày đặt đến hôm nay rồi ghi nhận.",
+        "Kiểm tra phiếu nhập và phần còn chờ của đơn; có thể nhận tiếp ở lần sau."
+      ],
+      "note": "Không nhập đủ theo đơn nếu hàng mới về một phần.",
+      "links": [
+        {
+          "label": "Nhận hàng đồng phục",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA080",
+        "QA081",
+        "QA095"
+      ]
+    },
+    {
+      "id": "giao-chi-nhanh",
+      "topic": "dong-phuc",
+      "title": "Bàn giao và ký đại diện theo chi nhánh hoặc khu vực",
+      "steps": [
+        "Lọc Nhóm ngành, Phòng ban/Chi nhánh rồi Khu vực/Bộ phận nếu có.",
+        "Mở Cấp phát và Chuẩn bị bàn giao.",
+        "Đọc Phạm vi bàn giao, kiểm tra các người và số thực giao trong bảng; cập nhật lượng thực giao nếu đã sửa.",
+        "Chọn hình thức đại diện, điền người ký nhận và ngày giao, rồi ghi giao và tạo phiếu.",
+        "In đúng phiếu vừa tạo để lấy chữ ký."
+      ],
+      "note": "Không lấy bảng dự kiến làm bằng chứng đã giao. Với nhiều người, dùng hình thức ký đại diện phù hợp.",
+      "links": [
+        {
+          "label": "Chuẩn bị bàn giao",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA009",
+        "QA010",
+        "QA075",
+        "QA098"
+      ]
+    },
+    {
+      "id": "giao-ca-nhan",
+      "topic": "dong-phuc",
+      "title": "Cấp riêng và ký nhận cá nhân",
+      "steps": [
+        "Tìm đúng nhân viên trong kế hoạch.",
+        "Chọn Cấp riêng trên dòng người đó.",
+        "Kiểm tra các món thực giao và chọn hình thức cá nhân.",
+        "Ghi phiếu rồi in để cá nhân nhận và ký."
+      ],
+      "note": "Hình thức cá nhân chỉ phù hợp với phiếu có một người.",
+      "links": [
+        {
+          "label": "Tìm nhân viên để cấp",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA009",
+        "QA098"
+      ]
+    },
+    {
+      "id": "cap-bo-sung-thanh-phan",
+      "topic": "dong-phuc",
+      "title": "Giao áo trước rồi giao quần sau",
+      "steps": [
+        "Ghi đúng các thành phần có hàng để giao ở lần đầu.",
+        "Giữ phần thiếu trong kế hoạch.",
+        "Khi có hàng, mở lại phần còn chờ và kiểm tra bản xem trước mới.",
+        "Ghi thêm phiếu cho phần thực giao của lần sau."
+      ],
+      "note": "Phần hoàn thành cùng bộ không được trừ quyền nhận thêm một lần chỉ vì giao thành nhiều đợt.",
+      "links": [
+        {
+          "label": "Xem phần còn chờ",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA085",
+        "QA097",
+        "QA098"
+      ]
+    },
+    {
+      "id": "ky-sau",
+      "topic": "dong-phuc",
+      "title": "In phiếu trước và ghi nhận chữ ký sau",
+      "steps": [
+        "Khi giao hàng chưa lấy được chữ ký, để Đã ký nhận phiếu bàn giao chưa tích.",
+        "Mở Theo dõi hoặc mở liên kết phiếu vừa tạo và in phiếu.",
+        "Sau khi nhận bản ký, mở đúng số phiếu và ghi nhận đã ký phiếu này.",
+        "Kiểm tra trạng thái chữ ký của chính phiếu đó."
+      ],
+      "note": "Chữ ký được ghi theo phiếu, không phải xác nhận chung cho tất cả lịch sử của nhân viên.",
+      "links": [
+        {
+          "label": "Tra phiếu bàn giao",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA083",
+        "QA084",
+        "QA098"
+      ]
+    },
+    {
+      "id": "doi-co",
+      "topic": "dong-phuc",
+      "title": "Đổi cỡ trang phục đã giao",
+      "steps": [
+        "Mở Theo dõi và Đổi cỡ đã cấp.",
+        "Tìm đúng nhân viên và hàng đã cấp cần đổi.",
+        "Chọn mặt hàng giao đổi, cỡ mới, lượng đổi và lý do; chọn nhớ cỡ nếu phù hợp.",
+        "Ghi nhận rồi kiểm tra phiếu xuất đổi và số hàng người đó đang giữ."
+      ],
+      "note": "Phiếu đã ký trước đó được giữ nguyên để đối chiếu.",
+      "links": [
+        {
+          "label": "Mở đổi cỡ",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA099"
+      ]
+    },
+    {
+      "id": "dao-nhan-hang",
+      "topic": "dong-phuc",
+      "title": "Sửa một lần nhận hàng đồng phục bị ghi nhầm",
+      "steps": [
+        "Mở Nhập hàng và tìm đúng phiếu nhập đã ghi.",
+        "Chọn Đảo lần nhận, ghi lý do và đọc điều kiện đang được kiểm tra.",
+        "Nếu bị chặn do hàng đã dùng hoặc đang phân, đối chiếu các phiếu liên quan trước.",
+        "Khi đảo được, kiểm tra số còn chờ rồi ghi nhận lần đúng nếu cần."
+      ],
+      "note": "Xử lý từ kế hoạch đồng phục để giữ đồng bộ đơn, tồn và lịch sử.",
+      "links": [
+        {
+          "label": "Tra lần nhận hàng",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA082",
+        "QA086",
+        "QA087"
+      ]
+    },
+    {
+      "id": "dao-giao-hang",
+      "topic": "dong-phuc",
+      "title": "Sửa phiếu bàn giao đã ghi",
+      "steps": [
+        "Mở Theo dõi và xác định đúng số phiếu sai.",
+        "Đọc thông báo về các lần giao bổ sung hoặc đổi cỡ liên quan.",
+        "Đảo theo đúng thứ tự được phép, bắt đầu từ lần mới hơn có phụ thuộc nếu cần, và ghi lý do.",
+        "Kiểm tra tồn và phần còn chờ trước khi lập phiếu đúng."
+      ],
+      "note": "Không dùng thao tác đảo chung trong kho để vượt ràng buộc của kế hoạch.",
+      "links": [
+        {
+          "label": "Mở lịch sử bàn giao",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA076",
+        "QA082",
+        "QA087"
+      ]
+    },
+    {
+      "id": "phu-kien-theo-nhu-cau",
+      "topic": "dong-phuc",
+      "title": "Điều chỉnh nón bảo hiểm và ba lô theo nhu cầu",
+      "steps": [
+        "Chọn đúng người hoặc lọc phạm vi cần xử lý.",
+        "Mở Điều chỉnh lượng cần cấp và chọn loại đồ.",
+        "Nhập lượng dự kiến cho mỗi người trong phạm vi rồi kiểm tra lại bảng.",
+        "Ghi giao theo số thực tế khi phát đồ."
+      ],
+      "note": "Không giảm dự kiến dưới phần đã giao. Thủ kho quyết định hai loại này theo nhu cầu thực tế.",
+      "links": [
+        {
+          "label": "Điều chỉnh dự kiến cấp",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA088"
+      ]
+    },
+    {
+      "id": "ket-thuc-ke-hoach",
+      "topic": "dong-phuc",
+      "title": "Kết thúc kế hoạch cấp phát năm",
+      "steps": [
+        "Đối chiếu các đơn, lần nhận, phiếu bàn giao và phần còn chờ.",
+        "Xử lý các sai lệch hoặc ghi rõ căn cứ kết thúc theo thực tế.",
+        "Mở Theo dõi và Kết thúc kế hoạch, ghi lý do theo cửa sổ.",
+        "Sau khi kết thúc vẫn tra đúng phiếu chờ ký để ghi nhận chữ ký khi có."
+      ],
+      "note": "Hàng đã phân được giải phóng theo quy trình. Không coi kết thúc kế hoạch là xóa lịch sử.",
+      "links": [
+        {
+          "label": "Đối chiếu kế hoạch",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "evidence": [
+        "QA083"
+      ]
+    },
+    {
+      "id": "chon-nuoc-cung-dong",
+      "topic": "nuoc",
+      "title": "Chọn loại nước và nhập số lượng ngay bên cạnh",
+      "steps": [
+        "Mở Đặt nước, nhập nước, cấp nước hoặc lịch đặt cần thao tác.",
+        "Tích ô của đúng loại nước; ô số lượng sẽ sáng và cho nhập.",
+        "Với nước chai, điền số thùng và chai lẻ theo quy cách đang lưu.",
+        "Bỏ tích loại không cần; ô sẽ mờ và khóa nhập dù vẫn giữ số đã gõ."
+      ],
+      "note": "Chỉ các loại đang tích được đưa vào phiếu hoặc đơn. Chọn loại không làm mở thêm hàng để nhập số lượng.",
+      "links": [
+        {
+          "label": "Mở đặt nước",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "evidence": [
+        "QA154",
+        "QA155"
+      ]
+    },
+    {
+      "id": "setup-nuoc",
+      "topic": "nuoc",
+      "title": "Thiết lập nhà cung cấp và tồn nước ban đầu",
+      "steps": [
+        "Bấm Nhà cung cấp / thiết lập ngay trong Nước uống.",
+        "Thêm nhà cung cấp bằng tên và số điện thoại; thông tin thêm là tùy chọn.",
+        "Nhập quy cách thùng theo thực tế và ngưỡng nhắc của từng loại rồi lưu.",
+        "Nếu chưa mở sổ, chọn ngày bắt đầu và nhập đủ số nước còn nguyên; nhập 0 khi đã xác định không có.",
+        "Kiểm tra và chốt tồn ban đầu."
+      ],
+      "note": "Không dùng số trong dữ liệu thử làm quy cách mặc định. Tồn mở sổ đã chốt cần sửa sai bằng nghiệp vụ phù hợp.",
+      "links": [
+        {
+          "label": "Mở thiết lập nước",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "evidence": [
+        "QA115",
+        "QA118",
+        "QA119",
+        "QA152",
+        "QA153"
+      ]
+    },
+    {
+      "id": "dat-va-nhan-nuoc",
+      "topic": "nuoc",
+      "title": "Đặt nước và nhận hàng theo thực tế",
+      "steps": [
+        "Mở Lịch đặt hàng và bấm Đặt nước.",
+        "Chọn nhà cung cấp, ngày đặt, ngày cần nhận, các loại nước và lượng cần đặt.",
+        "Lưu nháp nếu đang chuẩn bị; chỉ ghi Đã đặt sau khi đã liên hệ nhà cung cấp.",
+        "Mở đúng đơn để ghi nhận hàng đã tới; nhập lượng thực nhận của lần này.",
+        "Đối chiếu phần đã nhận và phần còn chờ."
+      ],
+      "note": "Đơn đặt chưa tăng tồn. Có thể nhận thành nhiều lần.",
+      "links": [
+        {
+          "label": "Mở lịch đặt nước",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "evidence": [
+        "QA121",
+        "QA132",
+        "QA154"
+      ]
+    },
+    {
+      "id": "lich-nuoc-hai-mau",
+      "topic": "nuoc",
+      "title": "Xem ngày đặt và ngày nhận trên lịch tháng",
+      "steps": [
+        "Chọn tháng cần xem và đọc chú giải hai màu.",
+        "Rê chuột hoặc dùng bàn phím để xem thông tin trên dấu ngày.",
+        "Đối chiếu ngày đặt, ngày dự kiến nhận và số lượng từng loại.",
+        "Nếu hai ngày nằm ở hai tháng khác nhau, xem cả tháng đặt và tháng nhận."
+      ],
+      "note": "Ngày nhận trên lịch là dự kiến của đơn hoặc lịch, chưa phải số đã nhập kho.",
+      "links": [
+        {
+          "label": "Mở lịch tháng",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "evidence": [
+        "QA103",
+        "QA104",
+        "QA105",
+        "QA106",
+        "QA107"
+      ]
+    },
+    {
+      "id": "dung-nhan-nuoc",
+      "topic": "nuoc",
+      "title": "Đóng phần nước không nhận tiếp",
+      "steps": [
+        "Mở đúng đơn đang còn chờ.",
+        "Chọn Đóng phần còn lại.",
+        "Điền lý do không nhận tiếp rồi kiểm tra lại phần đã nhận.",
+        "Xác nhận và đối chiếu trạng thái đơn."
+      ],
+      "note": "Phần nước đã nhận vẫn giữ trong tồn và lịch sử.",
+      "links": [
+        {
+          "label": "Tìm đơn nước",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "evidence": [
+        "QA133"
+      ]
+    },
+    {
+      "id": "nuoc-cu",
+      "topic": "nuoc",
+      "title": "Đối chiếu dữ liệu cũ có vỏ bình",
+      "steps": [
+        "Dùng giao diện hiện tại để theo dõi nước còn nguyên có thể cấp.",
+        "Nếu chứng từ cũ có thông tin vỏ hoặc nơi giữ cũ, đối chiếu riêng với người phụ trách.",
+        "Không tạo thêm phiếu nước để bù thông tin vỏ rỗng.",
+        "Chỉ nhận lại nước khi bình hoặc chai thực sự còn nguyên và còn đủ căn cứ trả."
+      ],
+      "note": "Các ràng buộc vỏ cũ được kiểm tra ở mức tương thích dữ liệu; không phải chức năng nhập vỏ mới cho người dùng.",
+      "links": [
+        {
+          "label": "Xem lịch sử nước",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "evidence": [
+        "QA122",
+        "QA125",
+        "QA126",
+        "QA139",
+        "QA142"
+      ]
+    },
+    {
+      "id": "doi-chieu-kiem-ke",
+      "topic": "kho",
+      "title": "Xử lý kiểm kê bị báo số sổ đã đổi",
+      "steps": [
+        "Lưu lại số đếm thực tế và thời điểm đếm.",
+        "Kiểm tra các phiếu vừa phát sinh kể từ lúc chụp số sổ.",
+        "Chụp lại số sổ theo chức năng, đối chiếu hoặc đếm lại rồi nhập số thực tế.",
+        "Nêu lý do chênh lệch trước khi ghi nhận."
+      ],
+      "note": "Áp dụng tương tự cho kiểm kê vật tư và nước, tại đúng chức năng riêng của từng sổ.",
+      "links": [
+        {
+          "label": "Kiểm kê kho",
+          "href": "/kho/kiem-ke"
+        },
+        {
+          "label": "Kiểm kê nước",
+          "href": "/nuoc-uong/kiem-ke"
+        }
+      ],
+      "evidence": [
+        "QA070",
+        "QA136",
+        "QA146"
+      ]
+    },
+    {
+      "id": "hoa-don-thieu-thong-tin",
+      "topic": "thu",
+      "title": "Lưu liên kết hóa đơn trước khi có đủ chứng từ",
+      "steps": [
+        "Mở Hóa đơn và chọn các thư đúng cùng hóa đơn.",
+        "Gán số hóa đơn trước nếu đã biết số.",
+        "Khi có chứng từ, mở đúng hóa đơn để bổ sung ngày và tổng tiền.",
+        "Đối chiếu chênh lệch trước khi chốt đối chiếu."
+      ],
+      "note": "Chưa có tổng tiền thì chưa được coi là đã đối chiếu hoàn tất.",
+      "links": [
+        {
+          "label": "Mở hóa đơn",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "evidence": [
+        "QA030",
+        "QA031",
+        "QA032"
+      ]
+    },
+    {
+      "id": "sua-so-hoa-don",
+      "topic": "thu",
+      "title": "Sửa số hóa đơn đã nhập nhầm",
+      "steps": [
+        "Tìm đúng thư hoặc hóa đơn và đối chiếu chứng từ gốc.",
+        "Nếu cần bỏ số trên thư, dùng thao tác phù hợp và ghi lý do.",
+        "Nếu đổi số hóa đơn, kiểm tra số mới chưa thuộc một hóa đơn khác.",
+        "Với hóa đơn đã đối chiếu, xử lý trạng thái theo đúng quy trình trước khi thay liên kết."
+      ],
+      "note": "Không gán đè số khác để che số cũ.",
+      "links": [
+        {
+          "label": "Tìm hóa đơn",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "evidence": [
+        "QA023",
+        "QA026",
+        "QA027",
+        "QA036"
+      ]
+    },
+    {
+      "id": "import-tai-chuc-nang",
+      "topic": "danh-muc",
+      "title": "Nhập Excel tại đúng chức năng",
+      "steps": [
+        "Ở Thư gửi hoặc danh mục cần bổ sung, bấm Nhập Excel; dữ liệu kho có trong Thiết lập kho.",
+        "Tải tệp mẫu của đúng loại và điền từ dòng dữ liệu được chỉ dẫn.",
+        "Đọc và kiểm tra tệp, sửa hết các dòng có lỗi.",
+        "Với danh mục, xem ảnh hưởng và nhập đúng câu xác nhận nếu được yêu cầu.",
+        "Chỉ nhập đợt khi bản xem trước đã đúng, rồi kiểm tra kết quả."
+      ],
+      "note": "Tệp cần đúng định dạng, không chỉ đổi đuôi. Giới hạn hiện tại được hiển thị ngay tại cửa sổ nhập.",
+      "links": [
+        {
+          "label": "Nhập thư gửi",
+          "href": "/thu-gui?setup=import&importKind=shipments"
+        },
+        {
+          "label": "Nhập nhân sự",
+          "href": "/danh-muc/nhan-su?setup=import&importKind=employees"
+        }
+      ],
+      "evidence": [
+        "QA016",
+        "QA158",
+        "QA159",
+        "QA167"
+      ]
+    },
+    {
+      "id": "loi-ket-noi-khi-luu",
+      "topic": "sua-sai",
+      "title": "Mất phản hồi sau khi bấm lưu",
+      "steps": [
+        "Giữ nguyên biểu mẫu và nội dung đang nhập.",
+        "Đọc thông báo, kiểm tra danh sách hoặc số phiếu để biết thao tác đã được ghi hay chưa.",
+        "Khi kết nối ổn định, thử lại từ cùng biểu mẫu nếu vẫn cần; không tạo nhiều biểu mẫu khác nhau cho cùng nghiệp vụ.",
+        "Sau khi có kết quả, đối chiếu số phiếu và lượng đã ghi."
+      ],
+      "note": "Ca kiểm thử đã xác nhận thử lại cùng yêu cầu có thể nhận lại kết quả đã lưu mà không tạo trùng.",
+      "links": [
+        {
+          "label": "Mở lịch nước",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "evidence": [
+        "QA074",
+        "QA130",
+        "QA165"
+      ]
+    },
+    {
+      "id": "het-phien-khi-nhap",
+      "topic": "sua-sai",
+      "title": "Hết phiên đăng nhập khi đang nhập liệu",
+      "steps": [
+        "Giữ nguyên cửa sổ đang làm và đọc thông báo đăng nhập lại.",
+        "Đăng nhập bằng tài khoản được cấp ở cửa sổ xuất hiện.",
+        "Kiểm tra các dữ liệu đang giữ bên dưới sau khi đăng nhập thành công.",
+        "Kiểm tra lịch sử trước khi lưu lại nếu lần trước mất phản hồi."
+      ],
+      "note": "Không tải lại trang khi còn nội dung chưa lưu nếu không cần thiết.",
+      "links": [
+        {
+          "label": "Mở ứng dụng",
+          "href": "/"
+        }
+      ],
+      "evidence": [
+        "QA166"
+      ]
+    },
+    {
+      "id": "tai-thiet-lap-loi",
+      "topic": "sua-sai",
+      "title": "Không tải được cửa sổ thiết lập",
+      "steps": [
+        "Đọc thông báo lỗi ngay trong cửa sổ.",
+        "Kiểm tra kết nối rồi bấm Thử lại.",
+        "Chỉ sửa hoặc lưu khi dữ liệu đã tải xong.",
+        "Có thể đóng cửa sổ để tiếp tục màn hình bên dưới rồi mở lại sau."
+      ],
+      "note": "Cửa sổ đã đóng không tự mở lại chỉ vì phản hồi cũ đến muộn.",
+      "links": [
+        {
+          "label": "Mở Nước uống",
+          "href": "/nuoc-uong"
+        }
+      ],
+      "evidence": [
+        "QA163",
+        "QA164"
+      ]
+    },
+    {
+      "id": "khong-co-ket-qua",
+      "topic": "sua-sai",
+      "title": "Không tìm thấy người hoặc chứng từ cần xem",
+      "steps": [
+        "Kiểm tra từ khóa, năm, kỳ và các cấp đơn vị đang lọc.",
+        "Thử Bỏ lọc hoặc Xóa bộ lọc tại chức năng đó.",
+        "Tìm bằng mã nhân viên, số phiếu hoặc mã vận đơn chính xác hơn.",
+        "Chỉ nhập mới sau khi đã chắc chắn chưa có bản ghi tương ứng."
+      ],
+      "note": "Danh sách rỗng theo bộ lọc không có nghĩa dữ liệu đã bị xóa.",
+      "links": [
+        {
+          "label": "Tìm nhân sự",
+          "href": "/danh-muc/nhan-su"
+        },
+        {
+          "label": "Tìm thư",
+          "href": "/thu-gui"
+        }
+      ],
+      "evidence": [
+        "QA168"
+      ]
+    },
+    {
+      "id": "ban-phim-va-man-hinh",
+      "topic": "sua-sai",
+      "title": "Thao tác khi màn hình nhỏ hoặc dùng bàn phím",
+      "steps": [
+        "Cuộn trong cửa sổ để đến trường cần nhập; thanh lưu nằm tách khỏi phần nội dung.",
+        "Dùng Tab và Shift Tab để chuyển điều khiển, Esc để đóng cửa sổ trên cùng.",
+        "Với bảng rộng, cuộn ngang ngay trong vùng bảng.",
+        "Nếu nội dung còn bị cắt sau khi thu phóng phù hợp, ghi lại màn hình và báo người phụ trách."
+      ],
+      "note": "Trình duyệt có thể đưa Tab lên thanh điều khiển riêng; Tab tiếp để quay về nội dung. Không có thao tác ghi tự động khi chỉ đổi kích thước màn hình.",
+      "links": [
+        {
+          "label": "Mở hướng dẫn",
+          "href": "/huong-dan"
+        }
+      ],
+      "evidence": [
+        "QA161",
+        "QA162",
+        "QA169"
+      ]
+    },
+    {
+      "id": "khoi-phuc-cho-quan-tri",
+      "topic": "cai-dat",
+      "title": "Chuẩn bị thông tin khi cần khôi phục dữ liệu",
+      "steps": [
+        "Ngừng các thao tác ghi nếu đang nghi mất hoặc sai dữ liệu diện rộng.",
+        "Xác định thời điểm dữ liệu đúng gần nhất và giữ bản dữ liệu hiện tại để đối chiếu.",
+        "Chuẩn bị bản sao lưu và khóa tương ứng; người phụ trách thực hiện thử khôi phục ở môi trường riêng.",
+        "Chỉ đưa dữ liệu khôi phục vào dùng sau khi đối chiếu chứng từ, tồn và các phát sinh cần giữ."
+      ],
+      "note": "Giao diện hiện tại cung cấp tạo và tải sao lưu; không có nút để người dùng tự nạp gói khôi phục. Kết nối cloud thực không nằm trong bộ kiểm thử localhost này.",
+      "links": [
+        {
+          "label": "Mở sao lưu",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "evidence": [
+        "QA042",
+        "QA050",
+        "QA051",
+        "QA052"
+      ]
+    },
+    {
+      "id": "bao-loi-day-du",
+      "topic": "sua-sai",
+      "title": "Chuẩn bị thông tin để người phụ trách xử lý lỗi",
+      "steps": [
+        "Ghi chức năng đang dùng, thời điểm, số phiếu hoặc mã nhân viên liên quan.",
+        "Ghi bộ lọc, bước vừa làm và nội dung thông báo đầy đủ.",
+        "Chụp màn hình phù hợp và cho biết đã kiểm tra lịch sử hay thử lại chưa.",
+        "Giữ chứng từ gốc và tránh ghi bù tùy ý khi chưa rõ nguyên nhân."
+      ],
+      "note": "Không đưa mật khẩu hoặc khóa khôi phục vào ảnh hay nội dung báo lỗi. Tình huống chưa có trong tài liệu cần được xác minh riêng.",
+      "links": [
+        {
+          "label": "Mở nhật ký",
+          "href": "/cai-dat/nhat-ky"
+        }
+      ],
+      "evidence": [
+        "QA163",
+        "QA165",
+        "QA170"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-QA001",
+      "evidenceId": "QA001",
+      "topic": "cai-dat",
+      "title": "Khôi phục tài khoản đang sử dụng",
+      "steps": [
+        "Liên hệ người phụ trách tài khoản bằng email đã được cấp",
+        "Chỉ yêu cầu đặt lại mật khẩu cho tài khoản đang hoạt động"
+      ],
+      "note": "Kết quả cần kiểm tra: Khôi phục không tự tạo thêm tài khoản hay quyền truy cập. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat"
+        }
+      ],
+      "keywords": "QA001",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA002",
+      "evidenceId": "QA002",
+      "topic": "cai-dat",
+      "title": "Email không được phép hoặc tài khoản đã ngừng",
+      "steps": [
+        "Kiểm tra lại email công ty",
+        "Nếu tài khoản đã ngừng, nhờ người phụ trách xác minh trước khi tiếp tục"
+      ],
+      "note": "Kết quả cần kiểm tra: Email lạ hoặc tài khoản ngừng không được đổi mật khẩu. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat"
+        }
+      ],
+      "keywords": "QA002",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA003",
+      "evidenceId": "QA003",
+      "topic": "dong-phuc",
+      "title": "Nhận đúng cột đơn vị và khu vực trong Excel",
+      "steps": [
+        "Dùng cột Phòng ban/Chi nhánh cho đơn vị và Khu vực/Bộ phận cho cấp dưới",
+        "Xem phần đối chiếu cột trước khi nhập"
+      ],
+      "note": "Kết quả cần kiểm tra: Hai cấp được lưu riêng và dùng đúng bộ lọc.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA003",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA004",
+      "evidenceId": "QA004",
+      "topic": "dong-phuc",
+      "title": "Chọn ngành KTR và PCO trong cùng cơ cấu",
+      "steps": [
+        "Chọn Ngành KTR - PCO",
+        "Chọn tiếp Phòng ban/Chi nhánh rồi Khu vực/Bộ phận nếu xuất hiện"
+      ],
+      "note": "Kết quả cần kiểm tra: Danh sách chỉ hiện các cấp liên quan thực sự có trong dữ liệu.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA004",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA005",
+      "evidenceId": "QA005",
+      "topic": "dong-phuc",
+      "title": "Lọc đúng nhóm nhân sự cần phát đồ",
+      "steps": [
+        "Chọn ngành, chi nhánh và khu vực theo thứ tự",
+        "Đối chiếu số người và vài mã nhân viên trước khi chuẩn bị giao"
+      ],
+      "note": "Kết quả cần kiểm tra: Phạm vi hiển thị khớp cả ba cấp đã chọn.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA005",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA006",
+      "evidenceId": "QA006",
+      "topic": "dong-phuc",
+      "title": "Nhập bổ sung tệp không có cột khu vực",
+      "steps": [
+        "Giữ nguyên mã nhân viên",
+        "Nếu muốn giữ khu vực cũ, chọn Không có cột này; nếu muốn xóa khu vực, nhập cột đó với ô trống"
+      ],
+      "note": "Kết quả cần kiểm tra: Thiếu cột được phân biệt với chủ ý để trống.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA006",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA007",
+      "evidenceId": "QA007",
+      "topic": "dong-phuc",
+      "title": "Khu vực quá dài hoặc dữ liệu sai",
+      "steps": [
+        "Sửa ô khu vực thành văn bản ngắn, đúng cấu trúc tệp",
+        "Đọc và kiểm tra lại danh sách trước khi lưu"
+      ],
+      "note": "Kết quả cần kiểm tra: Dữ liệu không hợp lệ không làm thay đổi kế hoạch.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA007",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA008",
+      "evidenceId": "QA008",
+      "topic": "dong-phuc",
+      "title": "Sửa công việc cho riêng một khu vực",
+      "steps": [
+        "Lọc đúng ngành, chi nhánh và khu vực",
+        "Mở nhóm công việc và xác nhận thông tin thực tế của nhóm đang xem"
+      ],
+      "note": "Kết quả cần kiểm tra: Lựa chọn đã nhớ không lan sang khu vực khác.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA008",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA009",
+      "evidenceId": "QA009",
+      "topic": "dong-phuc",
+      "title": "Điều chỉnh dự kiến hoặc giao theo bộ lọc",
+      "steps": [
+        "Chọn đúng phạm vi trước khi điều chỉnh",
+        "Đọc lại dòng Phạm vi bàn giao và số người trong bảng xem trước"
+      ],
+      "note": "Kết quả cần kiểm tra: Chỉ các nhân sự thuộc phạm vi được xử lý.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA009",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA010",
+      "evidenceId": "QA010",
+      "topic": "dong-phuc",
+      "title": "Đại diện chi nhánh ký cho nhân sự KTR và PCO",
+      "steps": [
+        "Lọc Ngành KTR - PCO và chi nhánh cần nhận",
+        "Chọn ký đại diện và kiểm tra danh sách thực giao"
+      ],
+      "note": "Kết quả cần kiểm tra: Một phiếu có thể gom đúng chi nhánh mà vẫn giữ định mức riêng theo công việc.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA010",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA011",
+      "evidenceId": "QA011",
+      "topic": "danh-muc",
+      "title": "Ứng dụng yêu cầu xác nhận thay đổi danh mục",
+      "steps": [
+        "Đọc danh sách ảnh hưởng",
+        "Nhập đúng Tôi đồng ý rồi xác nhận nếu nội dung đúng"
+      ],
+      "note": "Kết quả cần kiểm tra: Thay đổi chỉ thực hiện trên nội dung đã được xem xét. Thông báo có thể gặp: Nhập đúng Tôi đồng ý trong cửa sổ xác nhận.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "QA011 CONFIRMATION_REQUIRED",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA012",
+      "evidenceId": "QA012",
+      "topic": "danh-muc",
+      "title": "Dữ liệu đổi sau khi đã xem ảnh hưởng",
+      "steps": [
+        "Mở lại phần xem ảnh hưởng",
+        "Đối chiếu nội dung mới rồi xác nhận lại"
+      ],
+      "note": "Kết quả cần kiểm tra: Xác nhận cũ không được dùng cho dữ liệu đã thay đổi.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "QA012",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA013",
+      "evidenceId": "QA013",
+      "topic": "danh-muc",
+      "title": "Không thể xóa đơn vị còn nhân sự",
+      "steps": [
+        "Xem các đơn vị cấp dưới và số người liên quan",
+        "Chọn đơn vị tiếp nhận hợp lệ trước khi xác nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Không để nhân sự đang hoạt động mất đơn vị quản lý.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "QA013",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA014",
+      "evidenceId": "QA014",
+      "topic": "danh-muc",
+      "title": "Xóa nhánh có chứng từ và nhân sự",
+      "steps": [
+        "Chọn đơn vị tiếp nhận nằm ngoài nhánh xóa",
+        "Kiểm tra phạm vi xóa và xác nhận theo màn hình"
+      ],
+      "note": "Kết quả cần kiểm tra: Liên kết được chuyển và tên đã ghi trên chứng từ cũ được giữ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "QA014",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA015",
+      "evidenceId": "QA015",
+      "topic": "danh-muc",
+      "title": "Sửa công việc hoặc cỡ tại Danh mục nhân sự",
+      "steps": [
+        "Kiểm tra đúng mã nhân viên",
+        "Xem ảnh hưởng rồi xác nhận thay đổi"
+      ],
+      "note": "Kết quả cần kiểm tra: Các thay đổi danh mục nhạy cảm có bước xem xét rõ ràng. Thông báo có thể gặp: Nhập đúng Tôi đồng ý trong cửa sổ xác nhận.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "QA015 CONFIRMATION_REQUIRED",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA016",
+      "evidenceId": "QA016",
+      "topic": "danh-muc",
+      "title": "Xác nhận nhập nhiều dòng danh mục",
+      "steps": [
+        "Kiểm tra toàn bộ bản xem trước",
+        "Sửa hết lỗi rồi nhập đúng câu xác nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Cả đợt được xử lý cùng nhau. Thông báo có thể gặp: Nhập đúng Tôi đồng ý trong cửa sổ xác nhận.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "QA016 CONFIRMATION_REQUIRED",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA017",
+      "evidenceId": "QA017",
+      "topic": "danh-muc",
+      "title": "Dùng lại tên của một đơn vị đã xóa",
+      "steps": [
+        "Tạo đơn vị mới đúng cấp",
+        "Kiểm tra mã và đơn vị trực thuộc trước khi lưu"
+      ],
+      "note": "Kết quả cần kiểm tra: Đơn vị mới không đổi lịch sử của đơn vị đã xử lý. Thông báo có thể gặp: Tên này đã được dùng bởi một đơn vị đang hoạt động cùng cấp quản lý. Kiểm tra mục Trực thuộc hoặc chọn tên khác.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "QA017 ORGANIZATION_NAME_EXISTS",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA018",
+      "evidenceId": "QA018",
+      "topic": "danh-muc",
+      "title": "Mã đơn vị bị trùng",
+      "steps": [
+        "Tìm mã đang được dùng",
+        "Chọn mã khác hoặc xử lý đơn vị cũ theo đúng quy trình"
+      ],
+      "note": "Kết quả cần kiểm tra: Hai đơn vị đang tồn tại không dùng chung mã bị cấm. Thông báo có thể gặp: Mã đơn vị này đã được dùng. Chọn mã khác; nếu chỉ sửa tên thì giữ nguyên mã hiện tại.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "QA018 ORGANIZATION_CODE_EXISTS",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA019",
+      "evidenceId": "QA019",
+      "topic": "thu",
+      "title": "Không mở được nhập hóa đơn khi chưa đăng nhập",
+      "steps": [
+        "Đăng nhập bằng tài khoản đã được cấp",
+        "Mở lại Thư gửi và Hóa đơn"
+      ],
+      "note": "Kết quả cần kiểm tra: Danh sách hóa đơn được bảo vệ bởi phiên đăng nhập.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA019",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA020",
+      "evidenceId": "QA020",
+      "topic": "thu",
+      "title": "Tìm các thư chưa có hóa đơn",
+      "steps": [
+        "Mở Hóa đơn và xem nhóm ngày gửi",
+        "Thu hẹp ngày hoặc tìm thư cần bổ sung"
+      ],
+      "note": "Kết quả cần kiểm tra: Chỉ các thư đã gửi và chưa có số hóa đơn được đưa vào nhóm cần xử lý.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA020",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA021",
+      "evidenceId": "QA021",
+      "topic": "thu",
+      "title": "Gán một số hóa đơn cho nhiều thư",
+      "steps": [
+        "Chọn đúng ngày và các thư thuộc hóa đơn",
+        "Nhập số hóa đơn rồi kiểm tra trước khi lưu"
+      ],
+      "note": "Kết quả cần kiểm tra: Mỗi thư đã chọn được liên kết cùng số hóa đơn.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA021",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA022",
+      "evidenceId": "QA022",
+      "topic": "thu",
+      "title": "Bấm lưu hóa đơn lại sau khi chờ phản hồi",
+      "steps": [
+        "Đợi thao tác hoàn tất và kiểm tra danh sách",
+        "Nếu thử lại, giữ đúng nội dung vừa nhập"
+      ],
+      "note": "Kết quả cần kiểm tra: Cùng yêu cầu không tạo thêm lần gán trùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA022",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA023",
+      "evidenceId": "QA023",
+      "topic": "thu",
+      "title": "Thư đã có số hóa đơn khác",
+      "steps": [
+        "Mở thư và đối chiếu chứng từ gốc",
+        "Xử lý số cũ đúng chức năng trước khi gán lại"
+      ],
+      "note": "Kết quả cần kiểm tra: Ứng dụng không ghi đè âm thầm một số hóa đơn khác.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA023",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA024",
+      "evidenceId": "QA024",
+      "topic": "thu",
+      "title": "Chọn nhầm thư nháp hoặc bỏ trống số hóa đơn",
+      "steps": [
+        "Chỉ chọn thư đã gửi",
+        "Điền số hóa đơn hợp lệ và kiểm tra lại danh sách chọn"
+      ],
+      "note": "Kết quả cần kiểm tra: Dữ liệu không hợp lệ không được ghi một phần.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA024",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA025",
+      "evidenceId": "QA025",
+      "topic": "thu",
+      "title": "Thêm thư vào hóa đơn đang mở",
+      "steps": [
+        "Dùng đúng số hóa đơn đã có",
+        "Kiểm tra các thư đã liên kết trước khi bổ sung"
+      ],
+      "note": "Kết quả cần kiểm tra: Thư được nối vào hóa đơn phù hợp để đối chiếu.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA025",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA026",
+      "evidenceId": "QA026",
+      "topic": "thu",
+      "title": "Xóa số hóa đơn đã nhập sai",
+      "steps": [
+        "Mở thao tác bỏ số hóa đơn",
+        "Ghi rõ lý do và kiểm tra lại liên kết sau khi lưu"
+      ],
+      "note": "Kết quả cần kiểm tra: Lịch sử sửa sai vẫn có thể đối chiếu.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA026",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA027",
+      "evidenceId": "QA027",
+      "topic": "thu",
+      "title": "Hóa đơn đã đối chiếu không cho bỏ số",
+      "steps": [
+        "Mở chi tiết hóa đơn và kiểm tra trạng thái",
+        "Nhờ người phụ trách xử lý trạng thái đối chiếu theo đúng nghiệp vụ"
+      ],
+      "note": "Kết quả cần kiểm tra: Không làm đứt liên kết của hóa đơn đã chốt.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA027",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA028",
+      "evidenceId": "QA028",
+      "topic": "thu",
+      "title": "Máy khác chưa thấy hóa đơn vừa lưu",
+      "steps": [
+        "Đợi lần đồng bộ hoặc tải lại khi đã lưu xong nội dung đang nhập",
+        "Đối chiếu số hóa đơn và ngày gửi"
+      ],
+      "note": "Kết quả cần kiểm tra: Thay đổi có phiên bản dữ liệu mới để các màn hình cập nhật.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA028",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA029",
+      "evidenceId": "QA029",
+      "topic": "thu",
+      "title": "Tìm ngày gửi cũ còn thiếu hóa đơn",
+      "steps": [
+        "Mở nhóm tháng và mở rộng tháng cần xem",
+        "Không chỉ dựa vào những ngày đầu danh sách"
+      ],
+      "note": "Kết quả cần kiểm tra: Tổng còn thiếu vẫn bao gồm các ngày cũ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA029",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA030",
+      "evidenceId": "QA030",
+      "topic": "thu",
+      "title": "Chưa có đủ ngày và tổng tiền hóa đơn",
+      "steps": [
+        "Gán số hóa đơn cho đúng các thư",
+        "Bổ sung ngày và tổng tiền khi có chứng từ"
+      ],
+      "note": "Kết quả cần kiểm tra: Có thể lập liên kết trước, đối chiếu sau.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA030",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA031",
+      "evidenceId": "QA031",
+      "topic": "thu",
+      "title": "Bổ sung thư hoặc tổng tiền vào hóa đơn cũ",
+      "steps": [
+        "Chọn đúng số hóa đơn đang dùng",
+        "Thêm các thư còn thiếu và cập nhật tổng theo chứng từ"
+      ],
+      "note": "Kết quả cần kiểm tra: Không tạo hóa đơn khác chỉ vì bổ sung dữ liệu.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA031",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA032",
+      "evidenceId": "QA032",
+      "topic": "thu",
+      "title": "Không đối chiếu được khi thiếu tổng hóa đơn",
+      "steps": [
+        "Mở chi tiết hóa đơn",
+        "Điền tổng tiền theo chứng từ rồi xem lại chênh lệch"
+      ],
+      "note": "Kết quả cần kiểm tra: Thiếu tổng tiền không được coi là đã đối chiếu xong.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA032",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA033",
+      "evidenceId": "QA033",
+      "topic": "thu",
+      "title": "Sửa số hóa đơn ngay trên thư gửi",
+      "steps": [
+        "Mở sửa thư và nhập đúng số mới",
+        "Kiểm tra lại hóa đơn cũ và mới sau khi lưu"
+      ],
+      "note": "Kết quả cần kiểm tra: Liên kết theo số hóa đơn được cập nhật nhất quán.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA033",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA034",
+      "evidenceId": "QA034",
+      "topic": "thu",
+      "title": "Hóa đơn rỗng biến mất sau khi bỏ liên kết cuối",
+      "steps": [
+        "Kiểm tra hóa đơn đó có tổng tiền hay không",
+        "Tra lịch sử của thư vừa sửa nếu cần đối chiếu"
+      ],
+      "note": "Kết quả cần kiểm tra: Hóa đơn tự tạo còn rỗng có thể được dọn khi không còn thư.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA034",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA035",
+      "evidenceId": "QA035",
+      "topic": "thu",
+      "title": "Hóa đơn vẫn còn sau khi đã bỏ hết thư",
+      "steps": [
+        "Kiểm tra tổng tiền và chứng từ đã ghi",
+        "Giữ lại để người phụ trách đối chiếu thay vì tự coi là lỗi"
+      ],
+      "note": "Kết quả cần kiểm tra: Hóa đơn có thông tin tài chính được giữ để kiểm tra.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA035",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA036",
+      "evidenceId": "QA036",
+      "topic": "thu",
+      "title": "Đổi số hóa đơn bị báo đã có",
+      "steps": [
+        "Tìm số mới trong danh sách hóa đơn",
+        "Chọn đúng hóa đơn liên quan hoặc sửa lại số theo chứng từ"
+      ],
+      "note": "Kết quả cần kiểm tra: Không gộp nhầm hai hóa đơn đang tồn tại.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA036",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA037",
+      "evidenceId": "QA037",
+      "topic": "thu",
+      "title": "Sửa thư thuộc hóa đơn đã đối chiếu",
+      "steps": [
+        "Giữ nguyên số hóa đơn nếu liên kết vẫn đúng",
+        "Chỉ sửa thông tin được phép và kiểm tra lại phiếu"
+      ],
+      "note": "Kết quả cần kiểm tra: Sửa thông tin thư không tự phá liên kết hóa đơn đã chốt.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA037",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA038",
+      "evidenceId": "QA038",
+      "topic": "cai-dat",
+      "title": "Nhiều màn hình cùng đọc dữ liệu",
+      "steps": [
+        "Đợi các lần tải hoàn tất",
+        "Nếu còn khác nhau sau khi lưu, dùng Làm mới dữ liệu trong Lưu trữ và sao lưu"
+      ],
+      "note": "Kết quả cần kiểm tra: Việc đọc dữ liệu không tự thay đổi dữ liệu nghiệp vụ. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA038",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA039",
+      "evidenceId": "QA039",
+      "topic": "cai-dat",
+      "title": "Dữ liệu tạm được làm mới",
+      "steps": [
+        "Lưu xong nội dung đang nhập trước khi tải lại",
+        "Dùng chức năng làm mới nếu cần đối chiếu số vừa thay đổi"
+      ],
+      "note": "Kết quả cần kiểm tra: Bộ nhớ đệm có giới hạn và có thời gian làm mới. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA039",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA040",
+      "evidenceId": "QA040",
+      "topic": "cai-dat",
+      "title": "Một phản hồi cũ đến sau khi đã lưu",
+      "steps": [
+        "Đối chiếu theo phiếu đã ghi nhận và lần cập nhật mới nhất",
+        "Mở lại phạm vi đang xem nếu còn nghi ngờ"
+      ],
+      "note": "Kết quả cần kiểm tra: Dữ liệu cũ không được dùng để thay thế phiên bản mới trong bộ nhớ đệm. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA040",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA041",
+      "evidenceId": "QA041",
+      "topic": "cai-dat",
+      "title": "Một thao tác trước bị lỗi rồi mở lại màn hình",
+      "steps": [
+        "Xem thông báo lỗi và kiểm tra lịch sử trước",
+        "Thử lại thao tác hợp lệ khi kết nối đã có"
+      ],
+      "note": "Kết quả cần kiểm tra: Một yêu cầu lỗi không làm kẹt toàn bộ hàng đợi xử lý. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA041",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA042",
+      "evidenceId": "QA042",
+      "topic": "cai-dat",
+      "title": "Khóa khôi phục sai hoặc gói sao lưu bị sửa",
+      "steps": [
+        "Giữ nguyên bản sao lưu",
+        "Gửi bản sao lưu và khóa tương ứng cho người phụ trách qua kênh phù hợp để xác minh"
+      ],
+      "note": "Kết quả cần kiểm tra: Không khôi phục dữ liệu từ khóa sai hay gói đã bị thay đổi. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA042",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA043",
+      "evidenceId": "QA043",
+      "topic": "cai-dat",
+      "title": "Chưa cấu hình nơi lưu tệp bên ngoài",
+      "steps": [
+        "Xem nguồn lưu trong Lưu trữ và sao lưu",
+        "Dùng cơ chế tại máy đang có và nhờ người phụ trách cấu hình nếu cần"
+      ],
+      "note": "Kết quả cần kiểm tra: Không tự tải dữ liệu lên dịch vụ bên ngoài khi chưa cấu hình. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA043",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA044",
+      "evidenceId": "QA044",
+      "topic": "cai-dat",
+      "title": "Đường dẫn hoặc nội dung tệp không hợp lệ",
+      "steps": [
+        "Dùng nút tải từ đúng chức năng",
+        "Không sửa đường dẫn hay đổi nội dung bản sao lưu rồi dùng lại"
+      ],
+      "note": "Kết quả cần kiểm tra: Tệp và đường dẫn phải qua kiểm tra trước khi được dùng. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA044",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA045",
+      "evidenceId": "QA045",
+      "topic": "cai-dat",
+      "title": "Không thể gắn tệp mới vào chứng từ",
+      "steps": [
+        "Ghi số hóa đơn trực tiếp ở Thư gửi",
+        "Với dữ liệu hàng loạt, dùng Nhập Excel đúng mẫu"
+      ],
+      "note": "Kết quả cần kiểm tra: Ứng dụng không mở lại chức năng đính kèm mới. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA045",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA046",
+      "evidenceId": "QA046",
+      "topic": "cai-dat",
+      "title": "Sao lưu cần giữ tài liệu cũ",
+      "steps": [
+        "Tạo bản sao lưu qua Lưu trữ và sao lưu",
+        "Cất cả bản sao lưu và khóa khôi phục ngoài máy đang chạy"
+      ],
+      "note": "Kết quả cần kiểm tra: Tài liệu cũ thuộc dữ liệu sao lưu vẫn được giữ. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA046",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA047",
+      "evidenceId": "QA047",
+      "topic": "cai-dat",
+      "title": "Tệp quá lớn bị từ chối",
+      "steps": [
+        "Kiểm tra giới hạn của chức năng đang nhập",
+        "Chia tệp Excel thành các đợt hợp lệ và kiểm tra lại"
+      ],
+      "note": "Kết quả cần kiểm tra: Yêu cầu không hợp lệ không được ghi một phần. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA047",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA048",
+      "evidenceId": "QA048",
+      "topic": "cai-dat",
+      "title": "Liên kết tải tệp cũ đã hết hạn",
+      "steps": [
+        "Mở lại đúng chứng từ để xin liên kết mới nếu có",
+        "Nếu không còn nút tải, nhờ người phụ trách kiểm tra bản sao lưu"
+      ],
+      "note": "Kết quả cần kiểm tra: Liên kết có thời hạn; ký liên kết đã được kiểm tra ngoại tuyến, chưa xác minh dịch vụ R2 thực. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA048",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA049",
+      "evidenceId": "QA049",
+      "topic": "cai-dat",
+      "title": "Sao lưu sau khi có thay đổi nghiệp vụ",
+      "steps": [
+        "Lưu và kiểm tra chứng từ trước",
+        "Sau đó tạo bản sao lưu để lấy dữ liệu mới nhất"
+      ],
+      "note": "Kết quả cần kiểm tra: Thay đổi nghiệp vụ được đánh dấu phiên bản để sao lưu nhận biết. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA049",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA050",
+      "evidenceId": "QA050",
+      "topic": "cai-dat",
+      "title": "Tạo và kiểm tra một bản sao lưu",
+      "steps": [
+        "Bấm Sao lưu ngay và đợi hoàn tất",
+        "Tải bản sao lưu và khóa; việc thử khôi phục do người phụ trách thực hiện trên môi trường riêng"
+      ],
+      "note": "Kết quả cần kiểm tra: Bản thử đã khôi phục được dữ liệu cùng tài liệu cũ. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA050",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA051",
+      "evidenceId": "QA051",
+      "topic": "cai-dat",
+      "title": "Sao lưu báo dữ liệu chưa thay đổi",
+      "steps": [
+        "Kiểm tra thời điểm bản gần nhất",
+        "Có thể tiếp tục dùng bản đó nếu chưa có phát sinh mới"
+      ],
+      "note": "Kết quả cần kiểm tra: Không cần tạo nhiều bản giống nhau cho cùng dữ liệu. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA051",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA052",
+      "evidenceId": "QA052",
+      "topic": "cai-dat",
+      "title": "Nghi bản sao lưu hỏng hoặc đã bị thay đổi",
+      "steps": [
+        "Ngừng dùng gói nghi hỏng",
+        "Giữ lại để kiểm tra và chọn bản còn nguyên vẹn gần nhất"
+      ],
+      "note": "Kết quả cần kiểm tra: Gói hỏng phải bị phát hiện trước khi phục hồi cơ sở dữ liệu. Phần kỹ thuật được kiểm tra trên môi trường thử; không xác nhận dịch vụ cloud thực hoặc một lần khôi phục dữ liệu đang dùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA052",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người phụ trách hệ thống"
+    },
+    {
+      "id": "case-QA053",
+      "evidenceId": "QA053",
+      "topic": "kho",
+      "title": "Xem tồn theo đúng kho",
+      "steps": [
+        "Chọn Kho chính, Kho phụ hoặc Cả hai kho",
+        "Kiểm tra lại kho khi so sánh thẻ kho và báo cáo"
+      ],
+      "note": "Kết quả cần kiểm tra: Số tồn thuộc riêng từng kho.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/ton-kho"
+        }
+      ],
+      "keywords": "QA053",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA054",
+      "evidenceId": "QA054",
+      "topic": "kho",
+      "title": "Giờ nghiệp vụ không hợp lệ",
+      "steps": [
+        "Nhập giờ từ 00:00 đến 23:59",
+        "Nếu không rõ giờ, để trống theo chức năng cho phép"
+      ],
+      "note": "Kết quả cần kiểm tra: 24:00 không phải giờ hợp lệ của cùng ngày.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/ton-kho"
+        }
+      ],
+      "keywords": "QA054",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA055",
+      "evidenceId": "QA055",
+      "topic": "kho",
+      "title": "Chuyển vật tư giữa hai kho",
+      "steps": [
+        "Chọn đúng kho đi và kho đến",
+        "Điền số lượng thực chuyển rồi ghi nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Kho đi giảm, kho đến tăng và tổng hai kho được giữ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/chuyen-kho"
+        }
+      ],
+      "keywords": "QA055",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA056",
+      "evidenceId": "QA056",
+      "topic": "kho",
+      "title": "Thử lưu lại phiếu chuyển kho",
+      "steps": [
+        "Kiểm tra phiếu vừa tạo trước khi thao tác tiếp",
+        "Khi thử lại, giữ đúng nội dung yêu cầu"
+      ],
+      "note": "Kết quả cần kiểm tra: Một yêu cầu không làm chuyển kho hai lần.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/chuyen-kho"
+        }
+      ],
+      "keywords": "QA056",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA057",
+      "evidenceId": "QA057",
+      "topic": "kho",
+      "title": "Chọn cùng kho đi và kho đến",
+      "steps": [
+        "Đổi một trong hai kho",
+        "Kiểm tra lại tên kho trước khi lưu"
+      ],
+      "note": "Kết quả cần kiểm tra: Không tạo phiếu chuyển trong cùng một kho.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/chuyen-kho"
+        }
+      ],
+      "keywords": "QA057",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA058",
+      "evidenceId": "QA058",
+      "topic": "kho",
+      "title": "Chưa chọn kho nhận",
+      "steps": [
+        "Chọn kho nhận khác kho đi",
+        "Kiểm tra số lượng ở từng dòng"
+      ],
+      "note": "Kết quả cần kiểm tra: Không ghi nhận phiếu còn thiếu nơi đến.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/chuyen-kho"
+        }
+      ],
+      "keywords": "QA058",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA059",
+      "evidenceId": "QA059",
+      "topic": "kho",
+      "title": "Kho đã chọn không đủ hàng nhưng kho khác còn",
+      "steps": [
+        "Kiểm tra đúng kho đang thực hiện",
+        "Chuyển kho thật trước hoặc chọn lại đúng nguồn thực cấp"
+      ],
+      "note": "Kết quả cần kiểm tra: Ứng dụng không tự lấy bù từ kho khác.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/cap-phat"
+        }
+      ],
+      "keywords": "QA059",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA060",
+      "evidenceId": "QA060",
+      "topic": "kho",
+      "title": "Xuất kho phụ thiếu phương thức",
+      "steps": [
+        "Chọn Cho/biếu tặng, Hủy hoặc phương thức phù hợp",
+        "Điền bên nhận hay đơn vị thực hiện"
+      ],
+      "note": "Kết quả cần kiểm tra: Xuất kho phụ phải có căn cứ rõ ràng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/cap-phat"
+        }
+      ],
+      "keywords": "QA060",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA061",
+      "evidenceId": "QA061",
+      "topic": "kho",
+      "title": "Thiếu bên nhận hoặc ghi chú khi xuất kho phụ",
+      "steps": [
+        "Điền đúng bên nhận hoặc đơn vị thực hiện",
+        "Bổ sung ghi chú nghiệp vụ rồi kiểm tra lại"
+      ],
+      "note": "Kết quả cần kiểm tra: Không ghi phiếu xuất thiếu thông tin bắt buộc.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/cap-phat"
+        }
+      ],
+      "keywords": "QA061",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA062",
+      "evidenceId": "QA062",
+      "topic": "kho",
+      "title": "Ghi nhận cho biếu từ kho phụ",
+      "steps": [
+        "Chọn đúng kho phụ và phương thức Cho/biếu tặng",
+        "Ghi số thực xuất và bên nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Tồn kho phụ và tổng tồn công ty giảm đúng số thực xuất.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/cap-phat"
+        }
+      ],
+      "keywords": "QA062",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA063",
+      "evidenceId": "QA063",
+      "topic": "kho",
+      "title": "Xem báo cáo hàng giao cho bên ngoài",
+      "steps": [
+        "Lọc đúng phương thức xuất và kỳ",
+        "Đối chiếu bên nhận trên phiếu nguồn"
+      ],
+      "note": "Kết quả cần kiểm tra: Báo cáo không tự coi bên ngoài là nhân viên công ty.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/cap-phat"
+        }
+      ],
+      "keywords": "QA063",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA064",
+      "evidenceId": "QA064",
+      "topic": "kho",
+      "title": "Đảo một phiếu chuyển kho sai",
+      "steps": [
+        "Mở đúng phiếu chuyển và ghi lý do",
+        "Kiểm tra cả kho đi lẫn kho đến sau khi đảo"
+      ],
+      "note": "Kết quả cần kiểm tra: Hai vế của phiếu chuyển được xử lý cùng nhau.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/chuyen-kho"
+        }
+      ],
+      "keywords": "QA064",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA065",
+      "evidenceId": "QA065",
+      "topic": "kho",
+      "title": "Ghi lùi ngày làm âm lịch sử tồn",
+      "steps": [
+        "Kiểm tra ngày phát sinh thực và các phiếu trước đó",
+        "Sửa sai theo chứng từ, không chọn ngày khác chỉ để vượt cảnh báo"
+      ],
+      "note": "Kết quả cần kiểm tra: Lịch sử tồn không được âm do giao dịch lùi ngày.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/cap-phat"
+        }
+      ],
+      "keywords": "QA065",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA066",
+      "evidenceId": "QA066",
+      "topic": "kho",
+      "title": "Không đảo được phiếu nhập vì hàng đã dùng",
+      "steps": [
+        "Tra các phiếu xuất hoặc chuyển liên quan",
+        "Xử lý đúng thứ tự hoặc nhờ người phụ trách đối chiếu"
+      ],
+      "note": "Kết quả cần kiểm tra: Không đảo phiếu nhập nếu làm thiếu tồn đã sử dụng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/nhap"
+        }
+      ],
+      "keywords": "QA066",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA067",
+      "evidenceId": "QA067",
+      "topic": "bao-cao",
+      "title": "Đối chiếu báo cáo riêng và tổng hai kho",
+      "steps": [
+        "Chạy cùng kỳ cho từng kho rồi Cả hai kho",
+        "Đối chiếu các phiếu chuyển nội bộ"
+      ],
+      "note": "Kết quả cần kiểm tra: Báo cáo tổng không đếm chuyển nội bộ thành phát sinh bên ngoài.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/bao-cao/kho"
+        }
+      ],
+      "keywords": "QA067",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA068",
+      "evidenceId": "QA068",
+      "topic": "kho",
+      "title": "Tra số dư chạy trên thẻ kho",
+      "steps": [
+        "Mở đúng mặt hàng và kho",
+        "Xem từng mốc ngày cùng số phiếu nguồn"
+      ],
+      "note": "Kết quả cần kiểm tra: Số dư chạy được tính riêng cho kho đang xem.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/ton-kho"
+        }
+      ],
+      "keywords": "QA068",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA069",
+      "evidenceId": "QA069",
+      "topic": "kho",
+      "title": "Kiểm kê kho phụ",
+      "steps": [
+        "Chụp số sổ của kho phụ",
+        "Nhập số đếm thực tế và lý do rồi ghi nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Kiểm kê kho phụ không tự đổi tồn kho chính.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/kiem-ke"
+        }
+      ],
+      "keywords": "QA069",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA070",
+      "evidenceId": "QA070",
+      "topic": "kho",
+      "title": "Có phát sinh sau khi chụp kiểm kê",
+      "steps": [
+        "Chụp lại số sổ",
+        "Đếm lại hoặc đối chiếu các phát sinh mới rồi nhập số thực tế"
+      ],
+      "note": "Kết quả cần kiểm tra: Không dùng ảnh chụp sổ cũ để ghi chênh lệch mới.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/kiem-ke"
+        }
+      ],
+      "keywords": "QA070",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA071",
+      "evidenceId": "QA071",
+      "topic": "kho",
+      "title": "Kiểm tra sổ và số tồn hai kho",
+      "steps": [
+        "Mở Thiết lập kho để đối chiếu",
+        "Nếu báo lệch, ghi nhận thông tin và kiểm tra phiếu nguồn"
+      ],
+      "note": "Kết quả cần kiểm tra: Số dư hiện tại và lịch sử phải đối chiếu được.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/ton-kho"
+        }
+      ],
+      "keywords": "QA071",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA072",
+      "evidenceId": "QA072",
+      "topic": "kho",
+      "title": "Không thấy bảng nguồn nhập cũ",
+      "steps": [
+        "Dùng danh mục và các chứng từ hiện hành",
+        "Giữ tệp gốc ngoài ứng dụng để đối chiếu khi cần"
+      ],
+      "note": "Kết quả cần kiểm tra: Luồng xác nhận nguồn cũ không được mở lại.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/ton-kho"
+        }
+      ],
+      "keywords": "QA072",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA073",
+      "evidenceId": "QA073",
+      "topic": "kho",
+      "title": "Không dùng được thao tác xác nhận nguồn cũ",
+      "steps": [
+        "Quay về chức năng hiện hành",
+        "Không nhập lại toàn bộ tồn chỉ để thay thế bước xác nhận đã bỏ"
+      ],
+      "note": "Kết quả cần kiểm tra: Các thao tác đã ngừng không được ghi vào dữ liệu.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/ton-kho"
+        }
+      ],
+      "keywords": "QA073",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA074",
+      "evidenceId": "QA074",
+      "topic": "dong-phuc",
+      "title": "Thử lại sau khi bấm ghi bàn giao",
+      "steps": [
+        "Trong kế hoạch, chọn bước Cấp phát.",
+        "Tìm phiếu vừa tạo và kiểm tra số người, số lượng",
+        "Nếu cần thử lại cùng yêu cầu, chờ phản hồi rồi kiểm tra lịch sử"
+      ],
+      "note": "Kết quả cần kiểm tra: Không trừ kho và quyền nhận hai lần cho cùng yêu cầu.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA074",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA075",
+      "evidenceId": "QA075",
+      "topic": "dong-phuc",
+      "title": "Hai người cùng xác nhận một bản xem trước",
+      "steps": [
+        "Trong kế hoạch, chọn bước Cấp phát.",
+        "Mở lại Chuẩn bị bàn giao để lấy số mới",
+        "Kiểm tra phần đã giao trước khi xác nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Bản xem trước cũ không được ghi thêm lần giao trùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA075",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA076",
+      "evidenceId": "QA076",
+      "topic": "dong-phuc",
+      "title": "Đảo bàn giao có các lần cấp bổ sung về sau",
+      "steps": [
+        "Trong kế hoạch, chọn bước Theo dõi.",
+        "Mở Theo dõi và đối chiếu các lần giao",
+        "Đảo lần mới nhất có liên quan trước theo thông báo"
+      ],
+      "note": "Kết quả cần kiểm tra: Thứ tự đảo giữ đúng phần đã dùng của định mức. Thông báo có thể gặp: Nhân viên trong phiếu đã có lần giao bổ sung cùng loại đồ. Hãy đảo lần giao mới nhất trước, rồi mới đảo phiếu này để giữ đúng định mức.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA076 CYCLE_REVERSE_DEPENDENCY",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA077",
+      "evidenceId": "QA077",
+      "topic": "dong-phuc",
+      "title": "Quy cách hàng đổi sau khi đã giao một phần",
+      "steps": [
+        "Trong kế hoạch, chọn bước Danh sách và định mức.",
+        "Giữ nguyên phiếu đã ghi",
+        "Sửa lựa chọn cho lần phát tiếp theo và đối chiếu số thực giao trên phiếu cũ"
+      ],
+      "note": "Kết quả cần kiểm tra: Thay quy cách không viết lại lượng thực giao cũ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA077",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA078",
+      "evidenceId": "QA078",
+      "topic": "dong-phuc",
+      "title": "Mặt hàng dùng hệ số quy đổi",
+      "steps": [
+        "Trong kế hoạch, chọn bước Danh sách và định mức.",
+        "Kiểm tra đơn vị cơ sở và lượng trong một đơn vị định mức",
+        "Không tự chia một bộ thành một áo"
+      ],
+      "note": "Kết quả cần kiểm tra: Tồn thực và số bộ định mức được theo dõi đúng quan hệ quy đổi.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA078",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA079",
+      "evidenceId": "QA079",
+      "topic": "dong-phuc",
+      "title": "Nhân viên bị bỏ khỏi tệp rồi nhập lại",
+      "steps": [
+        "Chọn đúng mã nhân viên cũ khi bổ sung",
+        "Kiểm tra lịch sử đã nhận trước khi cấp tiếp"
+      ],
+      "note": "Kết quả cần kiểm tra: Lịch sử cũ không bị mất và phần còn thiếu được tính lại.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA079",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA080",
+      "evidenceId": "QA080",
+      "topic": "dong-phuc",
+      "title": "Nhập trùng dòng hoặc nhận quá số chờ",
+      "steps": [
+        "Trong kế hoạch, chọn bước Nhập hàng.",
+        "Mỗi mặt hàng chỉ giữ một dòng nhận trong lần đó",
+        "Đối chiếu phần còn chờ của đơn"
+      ],
+      "note": "Kết quả cần kiểm tra: Lần nhập lỗi không ghi dở một phần phiếu kho.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA080",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA081",
+      "evidenceId": "QA081",
+      "topic": "dong-phuc",
+      "title": "Ngày nhận trước ngày đặt hàng",
+      "steps": [
+        "Trong kế hoạch, chọn bước Nhập hàng.",
+        "Sửa ngày nhận theo chứng từ thực tế",
+        "Ngày nhận phải từ ngày đặt đến hôm nay"
+      ],
+      "note": "Kết quả cần kiểm tra: Không tạo lần nhận có trình tự ngày sai.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA081",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA082",
+      "evidenceId": "QA082",
+      "topic": "dong-phuc",
+      "title": "Đơn đã có hàng nhập không cho hủy",
+      "steps": [
+        "Trong kế hoạch, chọn bước Nhập hàng.",
+        "Giữ đơn để đối chiếu các lần nhận",
+        "Nếu nhập sai, xử lý Đảo lần nhận từ kế hoạch"
+      ],
+      "note": "Kết quả cần kiểm tra: Không hủy đơn để làm mất dấu hàng đã nhập. Thông báo có thể gặp: Phiếu thuộc kế hoạch đồng phục. Xử lý từ đúng phiếu bàn giao để giữ thống nhất lịch sử và định mức.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA082 CYCLE_DOCUMENT_LOCKED",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA083",
+      "evidenceId": "QA083",
+      "topic": "dong-phuc",
+      "title": "Kết thúc kế hoạch còn phiếu chờ ký",
+      "steps": [
+        "Trong kế hoạch, chọn bước Theo dõi.",
+        "Kiểm tra các phần chưa giao trước khi kết thúc",
+        "Với phiếu đã giao, mở đúng phiếu để ghi nhận chữ ký khi nhận được"
+      ],
+      "note": "Kết quả cần kiểm tra: Đóng kế hoạch giải phóng tồn đã phân nhưng không xóa phiếu chờ ký. Thông báo có thể gặp: Đợt chưa ở trạng thái phù hợp. Mở lại đợt và kiểm tra trạng thái hiện tại.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA083 ALLOCATION_STATE",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA084",
+      "evidenceId": "QA084",
+      "topic": "dong-phuc",
+      "title": "Chưa có chữ ký khi ghi giao",
+      "steps": [
+        "Trong kế hoạch, chọn bước Cấp phát.",
+        "Để ô Đã ký nhận chưa tích",
+        "In phiếu rồi ghi nhận đã ký tại đúng phiếu sau"
+      ],
+      "note": "Kết quả cần kiểm tra: Phiếu được lưu ở trạng thái chờ ký.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA084",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA085",
+      "evidenceId": "QA085",
+      "topic": "dong-phuc",
+      "title": "Mới giao áo mà chưa có quần",
+      "steps": [
+        "Trong kế hoạch, chọn bước Cấp phát.",
+        "Ghi đúng áo thực giao",
+        "Để quần còn chờ và cấp tiếp khi có hàng"
+      ],
+      "note": "Kết quả cần kiểm tra: Phần dự kiến của bộ được giữ để tiếp tục hoàn thành.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA085",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA086",
+      "evidenceId": "QA086",
+      "topic": "dong-phuc",
+      "title": "Đảo phiếu nhập chung ảnh hưởng hàng đã phân",
+      "steps": [
+        "Trong kế hoạch, chọn bước Đặt hàng.",
+        "Kiểm tra phần tồn đang phân cho kế hoạch",
+        "Xử lý phân bổ và phiếu liên quan trước khi đảo"
+      ],
+      "note": "Kết quả cần kiểm tra: Không làm thiếu phần hàng đã dành cho cấp phát. Thông báo có thể gặp: Phần tồn này đã được phân cho kế hoạch cấp phát. Kiểm tra số có thể dùng hoặc điều chỉnh phân bổ trước khi xuất.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA086 CYCLE_STOCK_RESERVED",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA087",
+      "evidenceId": "QA087",
+      "topic": "dong-phuc",
+      "title": "Sửa lần nhận hàng sai trong kế hoạch",
+      "steps": [
+        "Trong kế hoạch, chọn bước Nhập hàng.",
+        "Mở phần Nhập hàng và chọn Đảo lần nhận",
+        "Ghi lý do, kiểm tra số chờ rồi ghi lần nhận đúng nếu đủ điều kiện"
+      ],
+      "note": "Kết quả cần kiểm tra: Phần nhận bị đảo quay lại thành lượng còn chờ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA087",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA088",
+      "evidenceId": "QA088",
+      "topic": "dong-phuc",
+      "title": "Nhập số nón bảo hiểm hoặc ba lô",
+      "steps": [
+        "Trong kế hoạch, chọn bước Danh sách và định mức.",
+        "Dùng Điều chỉnh lượng cần cấp cho đúng người hoặc phạm vi",
+        "Nhập theo nhu cầu thực tế, không giảm dưới số đã giao"
+      ],
+      "note": "Kết quả cần kiểm tra: Thủ kho quyết định lượng thực cấp cho hai loại này. Thông báo có thể gặp: Số dự kiến không thể thấp hơn phần đã giao. Dùng phiếu đổi hoặc xử lý lần giao đã ghi nếu cần.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA088 CYCLE_ALREADY_GIVEN",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA089",
+      "evidenceId": "QA089",
+      "topic": "dong-phuc",
+      "title": "Xác định công việc KTR hoặc PCO khi ngành đã gộp",
+      "steps": [
+        "Trong kế hoạch, chọn bước Danh sách và định mức.",
+        "Giữ bộ lọc cơ cấu Ngành KTR - PCO",
+        "Xác nhận công việc thực tế phù hợp với KTR hoặc PCO khi hệ thống chưa đủ thông tin"
+      ],
+      "note": "Kết quả cần kiểm tra: Định mức dựa trên công việc thực tế của từng người.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA089",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA090",
+      "evidenceId": "QA090",
+      "topic": "dong-phuc",
+      "title": "Lập kế hoạch cho năm cấp khác ngày chốt danh sách",
+      "steps": [
+        "Chọn đúng năm cấp và ngày chốt danh sách",
+        "Kiểm tra năm trên thanh kế hoạch sau khi import"
+      ],
+      "note": "Kết quả cần kiểm tra: Năm cấp không bị thay bằng năm của lần nhập hàng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA090",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA091",
+      "evidenceId": "QA091",
+      "topic": "dong-phuc",
+      "title": "Nhập cỡ áo và quần riêng",
+      "steps": [
+        "Trong kế hoạch, chọn bước Danh sách và định mức.",
+        "Dùng đúng cột cỡ của từng thành phần",
+        "Kiểm tra bản xem trước trước khi cập nhật"
+      ],
+      "note": "Kết quả cần kiểm tra: Không gộp cỡ áo và cỡ quần thành một giá trị.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA091",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA092",
+      "evidenceId": "QA092",
+      "topic": "dong-phuc",
+      "title": "Bổ sung nhiều tệp vào một kế hoạch",
+      "steps": [
+        "Chọn cập nhật kế hoạch đang có và chế độ Bổ sung",
+        "Dùng mã nhân viên ổn định"
+      ],
+      "note": "Kết quả cần kiểm tra: Người không có trong tệp bổ sung vẫn được giữ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA092",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA093",
+      "evidenceId": "QA093",
+      "topic": "dong-phuc",
+      "title": "Chọn mặt hàng theo loại thành phần và cỡ",
+      "steps": [
+        "Trong kế hoạch, chọn bước Danh sách và định mức.",
+        "Mở Chọn mặt hàng cho từng loại và cỡ",
+        "Chọn đúng hàng trong kho và hệ số thực tế"
+      ],
+      "note": "Kết quả cần kiểm tra: Nhu cầu đặt hàng được cộng theo đúng các thành phần.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA093",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA094",
+      "evidenceId": "QA094",
+      "topic": "dong-phuc",
+      "title": "Lập đơn đặt nhưng chưa nhận hàng",
+      "steps": [
+        "Trong kế hoạch, chọn bước Đặt hàng.",
+        "Ghi nhà cung cấp, ngày đặt và số cần đặt",
+        "Chỉ nhận kho khi hàng thực về"
+      ],
+      "note": "Kết quả cần kiểm tra: Đơn đặt chưa làm tăng tồn hoặc số người đã nhận.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA094",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA095",
+      "evidenceId": "QA095",
+      "topic": "dong-phuc",
+      "title": "Nhận hàng thành nhiều lần",
+      "steps": [
+        "Trong kế hoạch, chọn bước Nhập hàng.",
+        "Nhập số thực nhận của lần này",
+        "Giữ phần chưa về để tiếp tục nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Không nhận vượt số còn chờ và không mất phần đang chờ. Thông báo có thể gặp: Số nhận vượt phần còn chờ của đơn. Kiểm tra lại số lượng thực nhận.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA095 CYCLE_RECEIPT_EXCEEDS",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA096",
+      "evidenceId": "QA096",
+      "topic": "dong-phuc",
+      "title": "Kho còn hàng nhưng không cấp được ở chức năng khác",
+      "steps": [
+        "Trong kế hoạch, chọn bước Đặt hàng.",
+        "Kiểm tra phần tồn đã phân cho kế hoạch",
+        "Chỉ xuất số có thể dùng hoặc điều chỉnh phân bổ có căn cứ"
+      ],
+      "note": "Kết quả cần kiểm tra: Hàng đã dành cho kế hoạch được bảo vệ. Thông báo có thể gặp: Phần tồn này đã được phân cho kế hoạch cấp phát. Kiểm tra số có thể dùng hoặc điều chỉnh phân bổ trước khi xuất.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA096 CYCLE_STOCK_RESERVED",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA097",
+      "evidenceId": "QA097",
+      "topic": "dong-phuc",
+      "title": "Chỉ một phần trang phục sẵn để giao",
+      "steps": [
+        "Trong kế hoạch, chọn bước Cấp phát.",
+        "Xem bảng thực giao và giữ đúng các món có hàng",
+        "Để phần thiếu cỡ, thiếu hàng hoặc thiếu thông tin cấp tiếp"
+      ],
+      "note": "Kết quả cần kiểm tra: Không coi thiếu quần là đã giao đủ cả bộ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA097",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA098",
+      "evidenceId": "QA098",
+      "topic": "dong-phuc",
+      "title": "Cấp tiếp phần còn lại của bộ và ký nhận",
+      "steps": [
+        "Trong kế hoạch, chọn bước Cấp phát.",
+        "Mở đúng phạm vi còn chờ",
+        "Kiểm tra số thực giao và chọn cá nhân hoặc đại diện đúng số người"
+      ],
+      "note": "Kết quả cần kiểm tra: Không trừ định mức hai lần cho phần hoàn thành cùng bộ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA098",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA099",
+      "evidenceId": "QA099",
+      "topic": "dong-phuc",
+      "title": "Đổi cỡ sau khi đã nhận",
+      "steps": [
+        "Trong kế hoạch, chọn bước Theo dõi.",
+        "Mở Theo dõi và Đổi cỡ đã cấp",
+        "Chọn hàng nhận lại, hàng giao đổi, lượng đổi và lý do"
+      ],
+      "note": "Kết quả cần kiểm tra: Đổi cỡ không viết lại phiếu ký nhận cũ hay tăng quyền nhận.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA099",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA100",
+      "evidenceId": "QA100",
+      "topic": "dong-phuc",
+      "title": "Chuẩn bị hàng cuối năm cho năm sau",
+      "steps": [
+        "Trong kế hoạch, chọn bước Đặt hàng.",
+        "Tạo kế hoạch năm cấp tương ứng",
+        "Có thể đặt và nhập trước, nhưng ghi giao trong đúng năm cấp"
+      ],
+      "note": "Kết quả cần kiểm tra: Ngày nhập kho không đổi năm hưởng định mức. Thông báo có thể gặp: Năm này đã có kế hoạch đang thực hiện. Chọn cập nhật kế hoạch đó để bổ sung danh sách.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA100 CYCLE_YEAR_EXISTS",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA101",
+      "evidenceId": "QA101",
+      "topic": "dong-phuc",
+      "title": "Không đọc hoặc sửa được cấp phát khi hết quyền",
+      "steps": [
+        "Đăng nhập lại bằng tài khoản được cấp",
+        "Nếu vẫn bị từ chối, nhờ người phụ trách xác minh tài khoản"
+      ],
+      "note": "Kết quả cần kiểm tra: Dữ liệu cấp phát không mở trực tiếp cho phiên chưa hợp lệ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA101",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA102",
+      "evidenceId": "QA102",
+      "topic": "dong-phuc",
+      "title": "Danh sách ít người hoặc nhiều người",
+      "steps": [
+        "Import theo số người thực tế",
+        "Dùng bộ lọc, phân trang và xuất toàn bộ phạm vi để đối chiếu"
+      ],
+      "note": "Kết quả cần kiểm tra: Tổng người không bị tính theo số dòng của một trang.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA102",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA103",
+      "evidenceId": "QA103",
+      "topic": "nuoc",
+      "title": "Ngày đặt và ngày nhận ở hai tháng khác nhau",
+      "steps": [
+        "Mở lần lượt tháng đặt và tháng nhận",
+        "Xem cùng mã đơn để đối chiếu"
+      ],
+      "note": "Kết quả cần kiểm tra: Đơn vẫn hiện ở tháng dự kiến nhận.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA103",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA104",
+      "evidenceId": "QA104",
+      "topic": "nuoc",
+      "title": "Phân biệt dấu ngày đặt và ngày nhận",
+      "steps": [
+        "Đọc chú giải hai màu",
+        "Rê chuột hoặc dùng bàn phím để xem chi tiết lần đặt"
+      ],
+      "note": "Kết quả cần kiểm tra: Hai loại dấu trỏ về cùng đơn nhưng phân biệt vai trò ngày.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA104",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA105",
+      "evidenceId": "QA105",
+      "topic": "nuoc",
+      "title": "Đặt và dự kiến nhận cùng ngày",
+      "steps": [
+        "Mở chi tiết dấu của ngày đó",
+        "Đối chiếu đủ ngày đặt và ngày nhận trên đơn"
+      ],
+      "note": "Kết quả cần kiểm tra: Cùng ngày vẫn có hai ý nghĩa được thể hiện.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA105",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA106",
+      "evidenceId": "QA106",
+      "topic": "nuoc",
+      "title": "Xem số bình và số thùng trên lịch",
+      "steps": [
+        "Mở thông tin dấu ngày đặt hoặc nhận",
+        "Kiểm tra riêng từng loại nước và quy cách thùng"
+      ],
+      "note": "Kết quả cần kiểm tra: Lượng đặt được trình bày nhất quán ở cả hai mốc.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA106",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA107",
+      "evidenceId": "QA107",
+      "topic": "nuoc",
+      "title": "Lịch lặp có ngày nhận sang tháng sau",
+      "steps": [
+        "Chuyển sang tháng nhận để kiểm tra",
+        "Mở đúng lịch và lần dự kiến liên quan"
+      ],
+      "note": "Kết quả cần kiểm tra: Không bỏ mất lần nhận chỉ vì ngày đặt ở tháng trước.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA107",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA108",
+      "evidenceId": "QA108",
+      "topic": "nuoc",
+      "title": "Dời một lần trong lịch lặp",
+      "steps": [
+        "Chọn Dời hoặc bỏ lần này của đúng lần đặt",
+        "Nhập ngày thay thế và lý do"
+      ],
+      "note": "Kết quả cần kiểm tra: Chỉ lần đó đổi mốc, không tạo thêm một danh tính lịch khác.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA108",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA109",
+      "evidenceId": "QA109",
+      "topic": "nuoc",
+      "title": "Lần đặt đã hủy",
+      "steps": [
+        "Kiểm tra trạng thái và lý do của lần đó",
+        "Chỉ tạo đơn khác khi thực sự có nhu cầu mới"
+      ],
+      "note": "Kết quả cần kiểm tra: Không hiển thị ngày nhận như một cam kết còn hiệu lực.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA109",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA110",
+      "evidenceId": "QA110",
+      "topic": "nuoc",
+      "title": "Lần đặt được bỏ qua",
+      "steps": [
+        "Dùng Bỏ qua lần này và ghi lý do",
+        "Kiểm tra các lần lặp khác vẫn giữ"
+      ],
+      "note": "Kết quả cần kiểm tra: Lần bị bỏ không được coi là một lần giao sẽ đến.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA110",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA111",
+      "evidenceId": "QA111",
+      "topic": "nuoc",
+      "title": "Nước uống yêu cầu đăng nhập hợp lệ",
+      "steps": [
+        "Đăng nhập lại rồi mở Nước uống",
+        "Không dùng tài khoản đã ngừng"
+      ],
+      "note": "Kết quả cần kiểm tra: Chỉ thành viên đang hoạt động được đọc và ghi nghiệp vụ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong"
+        }
+      ],
+      "keywords": "QA111",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA112",
+      "evidenceId": "QA112",
+      "topic": "nuoc",
+      "title": "Chưa có tồn nước ban đầu",
+      "steps": [
+        "Mở Thiết lập nước uống",
+        "Kiểm kê số nước còn nguyên trước khi chốt"
+      ],
+      "note": "Kết quả cần kiểm tra: Chưa thiết lập được hiển thị khác với thực tế có tồn bằng 0.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA112",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA113",
+      "evidenceId": "QA113",
+      "topic": "nuoc",
+      "title": "Không sửa trực tiếp được số dư nước",
+      "steps": [
+        "Dùng phiếu nhập, cấp, nhận lại hoặc kiểm kê",
+        "Mọi điều chỉnh cần căn cứ thực tế"
+      ],
+      "note": "Kết quả cần kiểm tra: Số dư thay đổi qua nghiệp vụ có lịch sử.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA113",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA114",
+      "evidenceId": "QA114",
+      "topic": "nuoc",
+      "title": "Chưa chốt tồn nên không ghi được nhập cấp",
+      "steps": [
+        "Mở Thiết lập nước uống",
+        "Nhập và chốt tồn ban đầu đã kiểm tra rồi quay lại thao tác"
+      ],
+      "note": "Kết quả cần kiểm tra: Không tạo phát sinh khi chưa có số mở sổ. Thông báo có thể gặp: Chưa chốt tồn nước ban đầu. Mở Thiết lập nước uống ngay trong Nước uống.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA114 WATER_NOT_INITIALIZED",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA115",
+      "evidenceId": "QA115",
+      "topic": "nuoc",
+      "title": "Ô tồn ban đầu còn trống",
+      "steps": [
+        "Điền đủ số đã xác định",
+        "Nhập 0 chỉ khi chắc chắn không có số lượng đó"
+      ],
+      "note": "Kết quả cần kiểm tra: Ô bỏ trống không tự được coi là số 0.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA115",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA116",
+      "evidenceId": "QA116",
+      "topic": "nuoc",
+      "title": "Nhà cung cấp bị báo phiên bản cũ",
+      "steps": [
+        "Mở lại thiết lập nhà cung cấp",
+        "Xem dữ liệu mới nhất rồi sửa và lưu lại"
+      ],
+      "note": "Kết quả cần kiểm tra: Không ghi đè thay đổi vừa được người khác lưu.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA116",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA117",
+      "evidenceId": "QA117",
+      "topic": "nuoc",
+      "title": "Không chọn được nước chai vì thiếu quy cách",
+      "steps": [
+        "Bấm Thiết lập quy cách nước",
+        "Nhập số chai trong một thùng theo thực tế trước khi đặt"
+      ],
+      "note": "Kết quả cần kiểm tra: Không dùng quy cách thùng tự đoán. Thông báo có thể gặp: Thiết lập số chai trong một thùng VFC trước khi ghi nước chai.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA117 WATER_PACK_REQUIRED",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA118",
+      "evidenceId": "QA118",
+      "topic": "nuoc",
+      "title": "Chọn quy cách thùng khi bắt đầu dùng app",
+      "steps": [
+        "Xác minh số chai thực tế với nhà cung cấp",
+        "Lưu tại Thiết lập nước uống trước khi ghi tồn"
+      ],
+      "note": "Kết quả cần kiểm tra: Con số trong dữ liệu thử không phải quy cách mặc định của công ty.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA118",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA119",
+      "evidenceId": "QA119",
+      "topic": "nuoc",
+      "title": "Chốt tồn nước nguyên ban đầu",
+      "steps": [
+        "Chọn ngày bắt đầu, điền đủ bình đầy và thùng/chai lẻ",
+        "Tích đã kiểm tra rồi Chốt tồn ban đầu"
+      ],
+      "note": "Kết quả cần kiểm tra: Giao diện hiện tại không yêu cầu theo dõi vỏ rỗng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA119",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA120",
+      "evidenceId": "QA120",
+      "topic": "nuoc",
+      "title": "Muốn thay số mở sổ hoặc quy cách đã khóa",
+      "steps": [
+        "Kiểm tra các phát sinh hiện có",
+        "Dùng kiểm kê hoặc phiếu điều chỉnh cho chênh lệch, nhờ người phụ trách khi cần thay quy cách"
+      ],
+      "note": "Kết quả cần kiểm tra: Số mở sổ và quy cách sau phát sinh được giữ để bảo vệ lịch sử. Thông báo có thể gặp: Quy cách đã có số liệu liên quan nên được giữ nguyên. Kiểm tra quy cách trước khi tiếp tục.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA120 WATER_PACK_LOCKED",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA121",
+      "evidenceId": "QA121",
+      "topic": "nuoc",
+      "title": "Lưu nháp hoặc hủy bản nháp nước",
+      "steps": [
+        "Kiểm tra trạng thái Nháp trước khi sửa hoặc hủy",
+        "Chỉ coi đã tăng giảm tồn khi phiếu được ghi nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Nháp và hủy nháp không tự đổi số tồn.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA121",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA122",
+      "evidenceId": "QA122",
+      "topic": "nuoc",
+      "title": "Đối chiếu phiếu cũ có thông tin trả vỏ",
+      "steps": [
+        "Đọc riêng số nước thực nhận và số vỏ trên hồ sơ cũ",
+        "Giao diện hiện tại chỉ ghi nước còn nguyên"
+      ],
+      "note": "Kết quả cần kiểm tra: Không cộng số vỏ thành nước có thể cấp. Phần liên quan vỏ bình chỉ dùng khi đối chiếu dữ liệu cũ; giao diện hiện tại quản lý nước còn nguyên.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA122",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Dữ liệu cũ"
+    },
+    {
+      "id": "case-QA123",
+      "evidenceId": "QA123",
+      "topic": "nuoc",
+      "title": "Phiếu cũ bị chặn do số vỏ không đủ",
+      "steps": [
+        "Không tạo phiếu nước để bù vỏ",
+        "Nhờ người phụ trách kiểm tra chuỗi chứng từ cũ"
+      ],
+      "note": "Kết quả cần kiểm tra: Một lỗi ràng buộc cũ không được làm ghi dở phiếu nước. Thông báo có thể gặp: Số nước hoặc vỏ đang còn không đủ cho phiếu này. Kiểm tra số lượng và đúng nơi giữ; phiếu chưa được ghi. Phần liên quan vỏ bình chỉ dùng khi đối chiếu dữ liệu cũ; giao diện hiện tại quản lý nước còn nguyên.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA123 WATER_INSUFFICIENT",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Dữ liệu cũ"
+    },
+    {
+      "id": "case-QA124",
+      "evidenceId": "QA124",
+      "topic": "nuoc",
+      "title": "Theo dõi nước đã cấp cho đúng nơi nhận",
+      "steps": [
+        "Chọn nhân sự, phòng ban hoặc khu vực sử dụng thực tế",
+        "Kiểm tra nơi nhận trên phiếu"
+      ],
+      "note": "Kết quả cần kiểm tra: Nước đã cấp được gắn với đúng người hoặc nơi sử dụng. Phần liên quan vỏ bình chỉ dùng khi đối chiếu dữ liệu cũ; giao diện hiện tại quản lý nước còn nguyên.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA124",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Dữ liệu cũ"
+    },
+    {
+      "id": "case-QA125",
+      "evidenceId": "QA125",
+      "topic": "nuoc",
+      "title": "Thu hồi vỏ cũ không làm tăng nước đầy",
+      "steps": [
+        "Đối chiếu dữ liệu cũ riêng với số bình đầy đang có",
+        "Chỉ dùng Nhận lại nước còn nguyên cho bình thực sự còn đầy"
+      ],
+      "note": "Kết quả cần kiểm tra: Vỏ rỗng không phải tồn nước có thể cấp. Phần liên quan vỏ bình chỉ dùng khi đối chiếu dữ liệu cũ; giao diện hiện tại quản lý nước còn nguyên.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA125",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Dữ liệu cũ"
+    },
+    {
+      "id": "case-QA126",
+      "evidenceId": "QA126",
+      "topic": "nuoc",
+      "title": "Nhận lại vượt số đã cấp còn có thể trả",
+      "steps": [
+        "Chọn đúng nơi trả và phiếu nguồn",
+        "Giảm số nhận lại theo lượng còn được trả"
+      ],
+      "note": "Kết quả cần kiểm tra: Không nhận lại nhiều hơn số còn liên quan đến nguồn cấp. Thông báo có thể gặp: Số thu / nhận lại vượt lượng chưa trả của nơi giữ này. Kiểm tra lại nơi trả và số lượng. Phần liên quan vỏ bình chỉ dùng khi đối chiếu dữ liệu cũ; giao diện hiện tại quản lý nước còn nguyên.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA126 WATER_RETURN_EXCEEDS",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Dữ liệu cũ"
+    },
+    {
+      "id": "case-QA127",
+      "evidenceId": "QA127",
+      "topic": "nuoc",
+      "title": "Dữ liệu mở đầu cũ có nơi giữ chưa rõ",
+      "steps": [
+        "Giữ chứng từ cũ để đối chiếu",
+        "Nhờ người phụ trách xác minh nơi giữ thay vì tự nhập thêm nước"
+      ],
+      "note": "Kết quả cần kiểm tra: Việc phân định nơi giữ cũ không tự làm tăng tổng. Phần liên quan vỏ bình chỉ dùng khi đối chiếu dữ liệu cũ; giao diện hiện tại quản lý nước còn nguyên.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA127",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Dữ liệu cũ"
+    },
+    {
+      "id": "case-QA128",
+      "evidenceId": "QA128",
+      "topic": "nuoc",
+      "title": "Phiếu cấp đã có phiếu nhận lại liên quan",
+      "steps": [
+        "Tra các phiếu nhận lại trước",
+        "Xử lý các liên kết đúng thứ tự theo thông báo"
+      ],
+      "note": "Kết quả cần kiểm tra: Không đảo phiếu nguồn làm mất căn cứ của lần nhận lại. Phần liên quan vỏ bình chỉ dùng khi đối chiếu dữ liệu cũ; giao diện hiện tại quản lý nước còn nguyên.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA128",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Dữ liệu cũ"
+    },
+    {
+      "id": "case-QA129",
+      "evidenceId": "QA129",
+      "topic": "nuoc",
+      "title": "Số lượng âm lẻ hoặc ngày không hợp lệ",
+      "steps": [
+        "Nhập số nguyên không âm cho nước",
+        "Chọn ngày thực tế trong thời gian quản lý và không sau hôm nay"
+      ],
+      "note": "Kết quả cần kiểm tra: Không ghi phát sinh có số hoặc ngày không hợp lệ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA129",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA130",
+      "evidenceId": "QA130",
+      "topic": "nuoc",
+      "title": "Lưu nước bị chậm và muốn thử lại",
+      "steps": [
+        "Đợi phản hồi, kiểm tra danh sách phiếu",
+        "Nếu vẫn cần thử lại thì dùng cùng biểu mẫu đang giữ"
+      ],
+      "note": "Kết quả cần kiểm tra: Một yêu cầu đã lưu không tạo thêm lần tăng giảm tồn.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA130",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA131",
+      "evidenceId": "QA131",
+      "topic": "nuoc",
+      "title": "Hai người cùng cấp phần nước còn cuối",
+      "steps": [
+        "Mở lại số tồn và đối chiếu phiếu vừa phát sinh",
+        "Chỉ cấp phần còn có thể cấp"
+      ],
+      "note": "Kết quả cần kiểm tra: Không cho hai yêu cầu cùng dùng hết một lượng tồn.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA131",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA132",
+      "evidenceId": "QA132",
+      "topic": "nuoc",
+      "title": "Đặt nước rồi nhận từng phần",
+      "steps": [
+        "Tạo đơn đặt và giữ nguyên tồn hiện tại",
+        "Khi hàng tới, ghi số thực nhận từ đúng đơn"
+      ],
+      "note": "Kết quả cần kiểm tra: Phần chưa nhận còn chờ, tồn chỉ tăng theo hàng đã nhận. Thông báo có thể gặp: Số nhận vượt phần đang chờ của đơn. Kiểm tra số thực nhận hoặc tạo đơn bổ sung.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA132 WATER_ORDER_EXCEEDS",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA133",
+      "evidenceId": "QA133",
+      "topic": "nuoc",
+      "title": "Không nhận tiếp phần còn thiếu của đơn",
+      "steps": [
+        "Mở đơn và Đóng phần còn lại",
+        "Ghi lý do và kiểm tra số đã nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Nước đã nhận và lịch sử của đơn được giữ nguyên. Thông báo có thể gặp: Đơn đã nhận một phần. Dùng Đóng phần còn lại để giữ lịch sử hàng đã nhận.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA133 WATER_ORDER_PARTIAL",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA134",
+      "evidenceId": "QA134",
+      "topic": "nuoc",
+      "title": "Một lần trong lịch đã có đơn",
+      "steps": [
+        "Mở đơn đã liên kết với lần đó",
+        "Không bấm tạo đơn mới chỉ vì vừa tải lại lịch"
+      ],
+      "note": "Kết quả cần kiểm tra: Cùng lần lịch không tạo thêm đơn thứ hai. Thông báo có thể gặp: Lần lịch này đã có đơn. Xem và xử lý đơn liên quan.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA134 WATER_SCHEDULE_ORDERED",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA135",
+      "evidenceId": "QA135",
+      "topic": "nuoc",
+      "title": "Dời lịch nhưng vẫn giữ đúng lần đặt",
+      "steps": [
+        "Dùng Dời hoặc bỏ lần này",
+        "Sau khi đổi ngày, kiểm tra đơn hoặc dấu lịch liên quan"
+      ],
+      "note": "Kết quả cần kiểm tra: Ngày thay đổi không làm nhân đôi lần lịch.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA135",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA136",
+      "evidenceId": "QA136",
+      "topic": "nuoc",
+      "title": "Kiểm kê nước bị báo số sổ đã thay đổi",
+      "steps": [
+        "Chụp lại số sổ sau phát sinh",
+        "Kiểm tra và nhập lại số đếm thực tế"
+      ],
+      "note": "Kết quả cần kiểm tra: Không ghi chênh lệch theo ảnh chụp đã cũ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/kiem-ke"
+        }
+      ],
+      "keywords": "QA136",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA137",
+      "evidenceId": "QA137",
+      "topic": "nuoc",
+      "title": "Kiểm đếm khớp hoàn toàn số trên sổ",
+      "steps": [
+        "Nhập đúng số đếm và ghi nhận theo quy trình",
+        "Giữ kết quả để đối chiếu"
+      ],
+      "note": "Kết quả cần kiểm tra: Kết quả khớp không tạo tăng giảm tồn giả.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/kiem-ke"
+        }
+      ],
+      "keywords": "QA137",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA138",
+      "evidenceId": "QA138",
+      "topic": "nuoc",
+      "title": "Đối chiếu báo cáo nước với sổ",
+      "steps": [
+        "Chọn cùng kỳ báo cáo và loại nước",
+        "Mở phiếu nguồn của các phát sinh cần kiểm tra"
+      ],
+      "note": "Kết quả cần kiểm tra: Nhập xuất tồn phải đối chiếu được với lịch sử lượng nước.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/bao-cao"
+        }
+      ],
+      "keywords": "QA138",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA139",
+      "evidenceId": "QA139",
+      "topic": "nuoc",
+      "title": "Hồ sơ cũ có trao đổi vỏ với nhà cung cấp",
+      "steps": [
+        "Đọc thông tin vỏ như dữ liệu lịch sử",
+        "Không dùng tổng vỏ để quyết định số nước nguyên có thể cấp"
+      ],
+      "note": "Kết quả cần kiểm tra: Thông tin nhà cung cấp về vỏ được tách khỏi lượng nước còn dùng. Phần liên quan vỏ bình chỉ dùng khi đối chiếu dữ liệu cũ; giao diện hiện tại quản lý nước còn nguyên.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA139",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Dữ liệu cũ"
+    },
+    {
+      "id": "case-QA140",
+      "evidenceId": "QA140",
+      "topic": "nuoc",
+      "title": "Sao lưu sau khi sửa lịch hoặc phiếu nước",
+      "steps": [
+        "Lưu xong và kiểm tra lịch hoặc phiếu",
+        "Tạo bản sao lưu khi cần giữ mốc dữ liệu mới"
+      ],
+      "note": "Kết quả cần kiểm tra: Thay đổi nước được nhận biết bởi phiên bản sao lưu.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA140",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA141",
+      "evidenceId": "QA141",
+      "topic": "nuoc",
+      "title": "Không thấy nước trong tồn vật tư",
+      "steps": [
+        "Mở Nước uống để xem tồn và báo cáo nước",
+        "Dùng Kho vật tư cho vật tư theo danh mục kho"
+      ],
+      "note": "Kết quả cần kiểm tra: Hai sổ không bị cộng lẫn nhau.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong"
+        }
+      ],
+      "keywords": "QA141",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA142",
+      "evidenceId": "QA142",
+      "topic": "nuoc",
+      "title": "Không thấy phiếu chỉ theo dõi vỏ trong giao diện mới",
+      "steps": [
+        "Xem lịch sử nước nguyên bằng chức năng hiện tại",
+        "Nhờ người phụ trách khi cần tra hồ sơ cũ về vỏ"
+      ],
+      "note": "Kết quả cần kiểm tra: Danh sách hiện hành tập trung vào nước có thể sử dụng. Phần liên quan vỏ bình chỉ dùng khi đối chiếu dữ liệu cũ; giao diện hiện tại quản lý nước còn nguyên.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA142",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Dữ liệu cũ"
+    },
+    {
+      "id": "case-QA143",
+      "evidenceId": "QA143",
+      "topic": "nuoc",
+      "title": "Tổng lịch sử khác số dòng đang xem",
+      "steps": [
+        "Kiểm tra bộ lọc và phân trang",
+        "Dùng tổng hiển thị theo phạm vi thay vì tự đếm trang đầu"
+      ],
+      "note": "Kết quả cần kiểm tra: Bộ lọc được áp dụng trước khi tính tổng và phân trang.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA143",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA144",
+      "evidenceId": "QA144",
+      "topic": "nuoc",
+      "title": "Mở lại đường dẫn đơn hoặc phiếu nước cũ",
+      "steps": [
+        "Dùng liên kết hiện có và kiểm tra mã chứng từ",
+        "Quay về Nước uống nếu đường dẫn được chuyển sang nơi mới"
+      ],
+      "note": "Kết quả cần kiểm tra: Các liên kết cũ vẫn có đường tra cứu phù hợp.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA144",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA145",
+      "evidenceId": "QA145",
+      "topic": "nuoc",
+      "title": "Đúng ngưỡng mà không thấy cảnh báo",
+      "steps": [
+        "Mở Thiết lập để xem ngưỡng từng loại",
+        "So sánh theo bình hoặc thùng đúng quy cách"
+      ],
+      "note": "Kết quả cần kiểm tra: Chỉ cảnh báo khi tồn thấp hơn ngưỡng, không cảnh báo chỉ vì bằng ngưỡng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA145",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA146",
+      "evidenceId": "QA146",
+      "topic": "nuoc",
+      "title": "Ghi chênh lệch kiểm kê nước có căn cứ",
+      "steps": [
+        "Chụp lại số sổ nếu đã có phát sinh",
+        "Nhập số đếm, nêu lý do và kiểm tra trước khi ghi nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Điều chỉnh phản ánh đúng chênh lệch đã được xác minh.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/kiem-ke"
+        }
+      ],
+      "keywords": "QA146",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA147",
+      "evidenceId": "QA147",
+      "topic": "nuoc",
+      "title": "Nhập trùng một loại nước trong kiểm kê",
+      "steps": [
+        "Giữ một dòng cho mỗi loại",
+        "Kiểm tra lại toàn bộ số đếm trước khi ghi"
+      ],
+      "note": "Kết quả cần kiểm tra: Dữ liệu trùng không được ghi một phần.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/kiem-ke"
+        }
+      ],
+      "keywords": "QA147",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA148",
+      "evidenceId": "QA148",
+      "topic": "nuoc",
+      "title": "Xem lịch sử cấp ở kỳ trước khi có nhận lại",
+      "steps": [
+        "Chọn đúng ngày kết thúc báo cáo",
+        "So sánh phiếu cấp với phiếu nhận lại theo ngày phát sinh"
+      ],
+      "note": "Kết quả cần kiểm tra: Nhận lại sau ngày kết thúc không bị trừ vào kỳ đã chọn.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/bao-cao"
+        }
+      ],
+      "keywords": "QA148",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA149",
+      "evidenceId": "QA149",
+      "topic": "nuoc",
+      "title": "Muốn tải tệp đính kèm mới cho nước",
+      "steps": [
+        "Ghi nội dung cần thiết bằng trường thông tin trên phiếu",
+        "Giữ tệp chứng từ theo quy trình lưu riêng của đơn vị"
+      ],
+      "note": "Kết quả cần kiểm tra: Không mở chức năng đính kèm mới hay thay đổi tồn chỉ vì tải tệp.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA149",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA150",
+      "evidenceId": "QA150",
+      "topic": "nuoc",
+      "title": "Tháng nước và kỳ vật tư có trạng thái khóa khác nhau",
+      "steps": [
+        "Mở đúng Khóa tháng nước hoặc Khóa kỳ kho",
+        "Xử lý mở lại có lý do tại đúng chức năng khi cần"
+      ],
+      "note": "Kết quả cần kiểm tra: Khóa một sổ không tự khóa hay mở sổ còn lại.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/khoa-ky"
+        }
+      ],
+      "keywords": "QA150",
+      "verification": {
+        "status": "passed",
+        "method": "Kiểm tra máy chủ"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA151",
+      "evidenceId": "QA151",
+      "topic": "cai-dat",
+      "title": "Cài đặt chung chỉ giữ phần dùng chung",
+      "steps": [
+        "Mở Cài đặt để quản lý tài khoản, giao diện, sao lưu và nhật ký",
+        "Mở thiết lập nghiệp vụ tại chính chức năng tương ứng"
+      ],
+      "note": "Kết quả cần kiểm tra: Không phải chuyển về Cài đặt để thiết lập nước hay cấp phát.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat"
+        }
+      ],
+      "keywords": "QA151",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA152",
+      "evidenceId": "QA152",
+      "topic": "nuoc",
+      "title": "Thêm nhà cung cấp khi đang đặt nước",
+      "steps": [
+        "Giữ nguyên cửa sổ Đặt nước và bấm Thêm nhà cung cấp",
+        "Thêm tên và điện thoại trong cửa sổ thiết lập, lưu rồi đóng để quay lại đơn"
+      ],
+      "note": "Kết quả cần kiểm tra: Ghi chú và nội dung đơn đang nhập được giữ, nhà cung cấp mới có trong lựa chọn.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA152",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA153",
+      "evidenceId": "QA153",
+      "topic": "nuoc",
+      "title": "Lưu ngưỡng nước và chốt tồn ngay tại thiết lập",
+      "steps": [
+        "Xác minh quy cách thùng rồi lưu",
+        "Điền đủ tồn ban đầu nếu chưa chốt; kiểm tra lại ngưỡng sau mỗi lần lưu"
+      ],
+      "note": "Kết quả cần kiểm tra: Có thể lưu thay đổi hợp lệ liên tiếp mà không dùng phiên bản cũ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong?setup=water"
+        }
+      ],
+      "keywords": "QA153",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA154",
+      "evidenceId": "QA154",
+      "topic": "nuoc",
+      "title": "Bỏ tích loại nước đã gõ số lượng",
+      "steps": [
+        "Bỏ tích loại không đặt hoặc không cấp",
+        "Giữ các loại thực sự cần và nhập số đúng đơn vị bên cạnh"
+      ],
+      "note": "Kết quả cần kiểm tra: Ô bỏ tích mờ và khóa, số đang giữ không được ghi vào đơn.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA154",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA155",
+      "evidenceId": "QA155",
+      "topic": "nuoc",
+      "title": "Dòng nhập lượng nước không giãn khi chọn",
+      "steps": [
+        "Tích loại nước cần dùng trong đơn, phiếu hoặc lịch",
+        "Nhập ở ô nằm sẵn cùng dòng"
+      ],
+      "note": "Kết quả cần kiểm tra: Chọn hoặc bỏ chọn không mở thêm một hàng nhập số lượng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA155",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA156",
+      "evidenceId": "QA156",
+      "topic": "dong-phuc",
+      "title": "Sửa thiết lập cấp phát khi đã lọc nhân sự",
+      "steps": [
+        "Giữ bộ lọc ngành, chi nhánh và khu vực đang cần",
+        "Bấm Thiết lập cấp phát, sửa phần cần rồi đóng"
+      ],
+      "note": "Kết quả cần kiểm tra: Biểu mẫu thiết lập xử lý tại chỗ và bộ lọc bên dưới được giữ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA156",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA157",
+      "evidenceId": "QA157",
+      "topic": "kho",
+      "title": "Đối chiếu kho và nhập Excel không rời trang tồn",
+      "steps": [
+        "Mở Thiết lập kho",
+        "Chọn nhập mặt hàng hoặc tồn đầu kỳ nếu phù hợp, hay xem kết quả đối chiếu"
+      ],
+      "note": "Kết quả cần kiểm tra: Các công cụ liên quan nằm trong cùng chức năng Kho vật tư.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/ton-kho?setup=stock"
+        }
+      ],
+      "keywords": "QA157",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA158",
+      "evidenceId": "QA158",
+      "topic": "danh-muc",
+      "title": "Nhập danh sách đúng chức năng",
+      "steps": [
+        "Bấm Nhập Excel tại Thư gửi, Nhân sự hoặc Cơ cấu tổ chức",
+        "Kiểm tra loại dữ liệu đang chọn trước khi tải mẫu"
+      ],
+      "note": "Kết quả cần kiểm tra: Cửa sổ chỉ đưa ra các loại nhập liên quan.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/nhan-su"
+        }
+      ],
+      "keywords": "QA158",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA159",
+      "evidenceId": "QA159",
+      "topic": "thu",
+      "title": "Nhập một tệp thư gửi hoàn chỉnh",
+      "steps": [
+        "Tải mẫu, điền đủ ngày gửi, người gửi, đơn vị và bên nhận, địa chỉ",
+        "Kiểm tra tệp rồi nhập khi không còn lỗi"
+      ],
+      "note": "Kết quả cần kiểm tra: Dữ liệu được lưu và có thể tiếp tục ở đúng trang đang xem.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui"
+        }
+      ],
+      "keywords": "QA159",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA160",
+      "evidenceId": "QA160",
+      "topic": "cai-dat",
+      "title": "Mở đường dẫn cài đặt nghiệp vụ cũ",
+      "steps": [
+        "Cho phép ứng dụng chuyển về đúng chức năng chính",
+        "Đóng cửa sổ khi đã xem hoặc sửa xong"
+      ],
+      "note": "Kết quả cần kiểm tra: Đường dẫn cũ mở thiết lập tương ứng thay vì giữ người dùng ở tab Cài đặt.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong"
+        }
+      ],
+      "keywords": "QA160",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA161",
+      "evidenceId": "QA161",
+      "topic": "sua-sai",
+      "title": "Cửa sổ ở máy tính và điện thoại",
+      "steps": [
+        "Cuộn phần nội dung bên trong khi cửa sổ dài",
+        "Dùng nút thao tác ở vị trí riêng của cửa sổ"
+      ],
+      "note": "Kết quả cần kiểm tra: Hai bên cửa sổ cân nhau, nội dung vẫn nằm trong khung xem.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong"
+        }
+      ],
+      "keywords": "QA161",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA162",
+      "evidenceId": "QA162",
+      "topic": "sua-sai",
+      "title": "Đóng cửa sổ con bằng Esc",
+      "steps": [
+        "Nhấn Esc để đóng cửa sổ đang nằm trên cùng",
+        "Kiểm tra phần thiết lập hoặc biểu mẫu bên dưới rồi tiếp tục"
+      ],
+      "note": "Kết quả cần kiểm tra: Không đóng nhầm cả chuỗi cửa sổ và mất ngữ cảnh đang làm.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong"
+        }
+      ],
+      "keywords": "QA162",
+      "verification": {
+        "status": "passed",
+        "method": "Thao tác trình duyệt"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA163",
+      "evidenceId": "QA163",
+      "topic": "sua-sai",
+      "title": "Thiết lập báo lỗi tải dữ liệu",
+      "steps": [
+        "Kiểm tra kết nối và bấm Thử lại trong cửa sổ",
+        "Chỉ sửa khi dữ liệu đã tải xong"
+      ],
+      "note": "Kết quả cần kiểm tra: Tải lại thành công mà không chuyển trang.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA163",
+      "verification": {
+        "status": "passed",
+        "method": "Phục hồi và kiểm tra truy cập"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA164",
+      "evidenceId": "QA164",
+      "topic": "sua-sai",
+      "title": "Đã đóng thiết lập nhưng phản hồi còn đang về",
+      "steps": [
+        "Có thể tiếp tục màn hình bên dưới",
+        "Khi cần, mở lại thiết lập và chờ dữ liệu mới"
+      ],
+      "note": "Kết quả cần kiểm tra: Phản hồi cũ không tự mở lại cửa sổ đã đóng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA164",
+      "verification": {
+        "status": "passed",
+        "method": "Phục hồi và kiểm tra truy cập"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA165",
+      "evidenceId": "QA165",
+      "topic": "sua-sai",
+      "title": "Mất phản hồi sau khi đơn đã được lưu",
+      "steps": [
+        "Giữ nội dung và xem thông báo",
+        "Kiểm tra lịch sử, rồi thử lại cùng yêu cầu nếu cần"
+      ],
+      "note": "Kết quả cần kiểm tra: Không tạo hai đơn do thử lại sau mất phản hồi.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA165",
+      "verification": {
+        "status": "passed",
+        "method": "Phục hồi và kiểm tra truy cập"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA166",
+      "evidenceId": "QA166",
+      "topic": "sua-sai",
+      "title": "Đăng nhập lại trong lúc đang nhập đơn",
+      "steps": [
+        "Đăng nhập ở cửa sổ được yêu cầu",
+        "Kiểm tra nội dung đã giữ và lưu lại khi cần"
+      ],
+      "note": "Kết quả cần kiểm tra: Nội dung biểu mẫu vẫn còn sau khi đăng nhập lại.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA166",
+      "verification": {
+        "status": "passed",
+        "method": "Phục hồi và kiểm tra truy cập"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA167",
+      "evidenceId": "QA167",
+      "topic": "sua-sai",
+      "title": "Tệp hỏng hoặc sai định dạng",
+      "steps": [
+        "Đọc thông báo kiểm tra tệp",
+        "Thay bằng tệp Excel đúng mẫu và kiểm tra lại"
+      ],
+      "note": "Kết quả cần kiểm tra: Tệp lỗi không ghi dữ liệu, có thể phục hồi thao tác bằng cách chọn tệp đúng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui"
+        }
+      ],
+      "keywords": "QA167",
+      "verification": {
+        "status": "passed",
+        "method": "Phục hồi và kiểm tra truy cập"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA168",
+      "evidenceId": "QA168",
+      "topic": "sua-sai",
+      "title": "Danh sách đang rỗng vì bộ lọc",
+      "steps": [
+        "Kiểm tra từ khóa và các cấp đang lọc",
+        "Bấm Bỏ lọc để xem lại danh sách"
+      ],
+      "note": "Kết quả cần kiểm tra: Không tạo mới ngay khi chưa kiểm tra bộ lọc.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA168",
+      "verification": {
+        "status": "passed",
+        "method": "Phục hồi và kiểm tra truy cập"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA169",
+      "evidenceId": "QA169",
+      "topic": "sua-sai",
+      "title": "Dùng bàn phím ở màn hình thấp",
+      "steps": [
+        "Cuộn tới trường cần nhập",
+        "Dùng Tab, Shift Tab và Esc; nếu Tab lên thanh trình duyệt thì Tab tiếp để quay lại"
+      ],
+      "note": "Kết quả cần kiểm tra: Thanh lưu không che trường nhập và thao tác không chuyển vào nội dung nền của cửa sổ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA169",
+      "verification": {
+        "status": "passed",
+        "method": "Phục hồi và kiểm tra truy cập"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA170",
+      "evidenceId": "QA170",
+      "topic": "sua-sai",
+      "title": "Yêu cầu bị từ chối vì phiên hoặc định dạng",
+      "steps": [
+        "Đăng nhập bằng tài khoản hợp lệ",
+        "Dùng chức năng trên giao diện và sửa dữ liệu theo thông báo"
+      ],
+      "note": "Kết quả cần kiểm tra: Các yêu cầu thiếu phiên, sai định dạng hoặc khác nguồn không được xử lý như hợp lệ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA170",
+      "verification": {
+        "status": "passed",
+        "method": "Phục hồi và kiểm tra truy cập"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA171",
+      "evidenceId": "QA171",
+      "topic": "kho",
+      "title": "Xem tổng quan trên nhiều kích thước màn hình",
+      "steps": [
+        "Mở Tổng quan và xem các nhóm chỉ số",
+        "Dùng liên kết tới chức năng cần xử lý"
+      ],
+      "note": "Kết quả cần kiểm tra: Nội dung không bị cắt và hai lề nội dung cân nhau.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/"
+        }
+      ],
+      "keywords": "QA171",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA172",
+      "evidenceId": "QA172",
+      "topic": "kho",
+      "title": "Xem tồn và thẻ kho",
+      "steps": [
+        "Chọn đúng kho, mặt hàng và kỳ",
+        "Mở thẻ kho để tra phiếu nguồn; cuộn trong bảng nếu có nhiều cột"
+      ],
+      "note": "Kết quả cần kiểm tra: Trang cũ chuyển đúng nơi xem tồn và bảng vẫn đọc được.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/ton-kho"
+        }
+      ],
+      "keywords": "QA172",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA173",
+      "evidenceId": "QA173",
+      "topic": "kho",
+      "title": "Nhập kho và xem phiếu nhập",
+      "steps": [
+        "Tạo phiếu nhập với đúng kho, nguồn nhập và đơn vị",
+        "Đối chiếu phiếu đã ghi thay vì chỉ nhìn dòng nháp"
+      ],
+      "note": "Kết quả cần kiểm tra: Biểu mẫu, phiếu và danh sách giữ khoảng cách dễ đọc.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/nhap"
+        }
+      ],
+      "keywords": "QA173",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA174",
+      "evidenceId": "QA174",
+      "topic": "kho",
+      "title": "Cấp vật tư từ kho",
+      "steps": [
+        "Chọn người hoặc bên nhận, kho và số thực cấp",
+        "Kiểm tra trước khi ghi nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Các trường và nút thao tác không bị cắt trên màn hình nhỏ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/cap-phat"
+        }
+      ],
+      "keywords": "QA174",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA175",
+      "evidenceId": "QA175",
+      "topic": "kho",
+      "title": "Chuyển kho",
+      "steps": [
+        "Chọn hai kho khác nhau và lượng chuyển",
+        "Kiểm tra lại hướng đi trước khi ghi"
+      ],
+      "note": "Kết quả cần kiểm tra: Tên kho và bảng dòng hàng vẫn đọc được theo kích thước màn hình.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/chuyen-kho"
+        }
+      ],
+      "keywords": "QA175",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA176",
+      "evidenceId": "QA176",
+      "topic": "kho",
+      "title": "Nhận lại vật tư",
+      "steps": [
+        "Chọn người trả và dòng cấp nguồn",
+        "Điền số trả, tình trạng và cách xử lý phù hợp"
+      ],
+      "note": "Kết quả cần kiểm tra: Biểu mẫu giữ rõ quan hệ với nguồn cấp.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/nhan-lai"
+        }
+      ],
+      "keywords": "QA176",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA177",
+      "evidenceId": "QA177",
+      "topic": "kho",
+      "title": "Mở kiểm kê vật tư",
+      "steps": [
+        "Chụp số sổ, nhập số đếm và lý do",
+        "Xem lại kết quả khi ghi nhận"
+      ],
+      "note": "Kết quả cần kiểm tra: Phần nhập và bảng kiểm kê không bị che bởi thanh thao tác.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/kiem-ke"
+        }
+      ],
+      "keywords": "QA177",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA178",
+      "evidenceId": "QA178",
+      "topic": "kho",
+      "title": "Điều chỉnh kho",
+      "steps": [
+        "Chọn tăng hoặc giảm đúng nhu cầu",
+        "Điền ngày, mặt hàng, lượng và căn cứ"
+      ],
+      "note": "Kết quả cần kiểm tra: Trường bắt buộc và nút lưu vẫn ở trong khung làm việc.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dieu-chinh"
+        }
+      ],
+      "keywords": "QA178",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA179",
+      "evidenceId": "QA179",
+      "topic": "kho",
+      "title": "Xem và khóa kỳ kho",
+      "steps": [
+        "Chọn đúng kỳ vật tư",
+        "Đối chiếu trước khi khóa, mở lại có lý do nếu cần xử lý"
+      ],
+      "note": "Kết quả cần kiểm tra: Trạng thái và thao tác được trình bày rõ theo kỳ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/khoa-ky"
+        }
+      ],
+      "keywords": "QA179",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA180",
+      "evidenceId": "QA180",
+      "topic": "dong-phuc",
+      "title": "In đúng khu vực đã chọn",
+      "steps": [
+        "Ưu tiên in đúng phiếu bàn giao thực tế",
+        "Nếu dùng màn in danh sách cũ có bộ lọc khu vực, kiểm tra số người và phạm vi trước khi in"
+      ],
+      "note": "Kết quả cần kiểm tra: Bộ lọc khu vực không bị bỏ qua ở màn in cũ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc"
+        }
+      ],
+      "keywords": "QA180",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA181",
+      "evidenceId": "QA181",
+      "topic": "dong-phuc",
+      "title": "Cấp lẻ và tra đợt cũ",
+      "steps": [
+        "Chọn đúng nhân sự hoặc đợt cấp cần tra",
+        "Kiểm tra ngày, nhu cầu và phiếu ký nhận liên quan"
+      ],
+      "note": "Kết quả cần kiểm tra: Các màn cũ vẫn mở được và không cắt nội dung chính.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc/cap-le"
+        }
+      ],
+      "keywords": "QA181",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA182",
+      "evidenceId": "QA182",
+      "topic": "dong-phuc",
+      "title": "Tra phiếu bàn giao và chữ ký",
+      "steps": [
+        "Mở Lịch sử cấp hoặc Theo dõi của kế hoạch",
+        "Chọn đúng số phiếu để in hoặc ghi nhận đã ký"
+      ],
+      "note": "Kết quả cần kiểm tra: Danh sách thực giao và người ký thuộc đúng phiếu.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/kho/dong-phuc/lich-su"
+        }
+      ],
+      "keywords": "QA182",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA183",
+      "evidenceId": "QA183",
+      "topic": "nuoc",
+      "title": "Xem tồn nước nguyên",
+      "steps": [
+        "Mở Nước uống và đọc từng loại",
+        "Xem cảnh báo theo ngưỡng đã lưu"
+      ],
+      "note": "Kết quả cần kiểm tra: Tồn chưa thiết lập được phân biệt với đã biết bằng 0.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong"
+        }
+      ],
+      "keywords": "QA183",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA184",
+      "evidenceId": "QA184",
+      "topic": "nuoc",
+      "title": "Xem lịch đặt nước trên màn hình hẹp",
+      "steps": [
+        "Chọn tháng và xem dấu đặt, nhận",
+        "Cuộn bảng lịch hoặc đổi cách xem, mở nút xem đơn đúng dòng"
+      ],
+      "note": "Kết quả cần kiểm tra: Thông tin và nút xem đơn không bị cắt ở mép màn hình.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/lich-dat"
+        }
+      ],
+      "keywords": "QA184",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA185",
+      "evidenceId": "QA185",
+      "topic": "nuoc",
+      "title": "Tra danh sách và phiếu nhập xuất nước",
+      "steps": [
+        "Chọn kỳ và loại phiếu",
+        "Mở số phiếu để xem chi tiết nguồn và lượng thực tế"
+      ],
+      "note": "Kết quả cần kiểm tra: Phiếu và danh sách giữ các trường trong vùng đọc được.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/nhap-xuat"
+        }
+      ],
+      "keywords": "QA185",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA186",
+      "evidenceId": "QA186",
+      "topic": "nuoc",
+      "title": "Đối chiếu báo cáo và lịch sử nước",
+      "steps": [
+        "Chọn cùng kỳ và loại nước",
+        "Tra các phiếu nguồn nếu số tổng khác dự kiến"
+      ],
+      "note": "Kết quả cần kiểm tra: Báo cáo và bảng lịch sử vẫn có thể đọc, cuộn đúng vùng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/bao-cao"
+        }
+      ],
+      "keywords": "QA186",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA187",
+      "evidenceId": "QA187",
+      "topic": "nuoc",
+      "title": "Mở kiểm kê nước",
+      "steps": [
+        "Đọc số chụp sổ và nhập số nước đếm thực tế",
+        "Xử lý phát sinh mới trước khi ghi chênh lệch"
+      ],
+      "note": "Kết quả cần kiểm tra: Trường số lượng và thao tác đủ khoảng trống để kiểm tra.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/kiem-ke"
+        }
+      ],
+      "keywords": "QA187",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA188",
+      "evidenceId": "QA188",
+      "topic": "nuoc",
+      "title": "Khóa tháng nước",
+      "steps": [
+        "Mở đúng sổ Nước uống và chọn tháng",
+        "Kiểm tra trước khi khóa hoặc ghi lý do khi mở lại"
+      ],
+      "note": "Kết quả cần kiểm tra: Không nhầm với khóa kỳ vật tư.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/nuoc-uong/khoa-ky"
+        }
+      ],
+      "keywords": "QA188",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA189",
+      "evidenceId": "QA189",
+      "topic": "thu",
+      "title": "Xem danh sách và chi tiết thư",
+      "steps": [
+        "Dùng vận đơn, người gửi, nơi nhận và kỳ để tìm",
+        "Mở chi tiết đúng thư trước khi sửa"
+      ],
+      "note": "Kết quả cần kiểm tra: Bảng rộng cuộn trong vùng bảng, thông tin không bị mất.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui"
+        }
+      ],
+      "keywords": "QA189",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA190",
+      "evidenceId": "QA190",
+      "topic": "thu",
+      "title": "Thêm hoặc sửa thư",
+      "steps": [
+        "Điền đủ người gửi, đơn vị, bên nhận và địa chỉ",
+        "Kiểm tra cách gửi, hàng hóa và thông tin cước"
+      ],
+      "note": "Kết quả cần kiểm tra: Biểu mẫu và thanh thao tác vẫn dùng được ở màn hình nhỏ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/moi"
+        }
+      ],
+      "keywords": "QA190",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA191",
+      "evidenceId": "QA191",
+      "topic": "thu",
+      "title": "Xem hóa đơn và các thư liên quan",
+      "steps": [
+        "Mở đúng số hóa đơn",
+        "Đọc trạng thái, tổng tiền và các thư đã liên kết"
+      ],
+      "note": "Kết quả cần kiểm tra: Thông tin hóa đơn và bảng liên quan không bị cắt.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don"
+        }
+      ],
+      "keywords": "QA191",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA192",
+      "evidenceId": "QA192",
+      "topic": "thu",
+      "title": "Mở cửa sổ nhập hóa đơn",
+      "steps": [
+        "Bấm Nhập hóa đơn trong tab Hóa đơn",
+        "Với đường dẫn cũ, chờ ứng dụng chuyển đến cửa sổ tương ứng"
+      ],
+      "note": "Kết quả cần kiểm tra: Chuyển hướng cũ vẫn đưa về đúng chức năng.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/thu-gui/hoa-don/nhap"
+        }
+      ],
+      "keywords": "QA192",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA193",
+      "evidenceId": "QA193",
+      "topic": "bao-cao",
+      "title": "Đọc kỳ báo cáo kho trên màn hình hẹp",
+      "steps": [
+        "Chọn kho và kỳ, đọc lại ngày bắt đầu và kết thúc",
+        "Cuộn bảng để xem các cột lượng"
+      ],
+      "note": "Kết quả cần kiểm tra: Dải ngày được xuống dòng hợp lý và không bị cắt.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/bao-cao/kho"
+        }
+      ],
+      "keywords": "QA193",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA194",
+      "evidenceId": "QA194",
+      "topic": "bao-cao",
+      "title": "Xem báo cáo thư",
+      "steps": [
+        "Chọn đúng kỳ và bộ lọc",
+        "Đối chiếu chỉ tiêu với các thư nguồn trước khi xuất"
+      ],
+      "note": "Kết quả cần kiểm tra: Bộ lọc và số liệu nằm trong khung làm việc.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/bao-cao/thu-gui"
+        }
+      ],
+      "keywords": "QA194",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA195",
+      "evidenceId": "QA195",
+      "topic": "danh-muc",
+      "title": "Tra nhân sự và danh bạ",
+      "steps": [
+        "Tìm theo mã hoặc thông tin liên quan",
+        "Chỉ thêm mới sau khi chắc chắn chưa có"
+      ],
+      "note": "Kết quả cần kiểm tra: Bộ lọc và bảng không tràn ra ngoài màn hình.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/nhan-su"
+        }
+      ],
+      "keywords": "QA195",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA196",
+      "evidenceId": "QA196",
+      "topic": "danh-muc",
+      "title": "Xem cơ cấu theo cấp",
+      "steps": [
+        "Chọn ngành hoặc khối, mở dần các đơn vị con",
+        "Đọc đơn vị trực thuộc để phân biệt tên trùng"
+      ],
+      "note": "Kết quả cần kiểm tra: Cấp cây và nút thao tác vẫn rõ trên màn hình nhỏ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/phong-ban"
+        }
+      ],
+      "keywords": "QA196",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA197",
+      "evidenceId": "QA197",
+      "topic": "danh-muc",
+      "title": "Quản lý mặt hàng và các danh mục kho",
+      "steps": [
+        "Mở đúng mục Mặt hàng, Đơn vị tính, Nhóm vật tư hoặc Quy đổi",
+        "Kiểm tra ảnh hưởng trước khi lưu thay đổi"
+      ],
+      "note": "Kết quả cần kiểm tra: Các bảng và biểu mẫu được căn nhất quán.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/danh-muc/mat-hang"
+        }
+      ],
+      "keywords": "QA197",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA198",
+      "evidenceId": "QA198",
+      "topic": "cai-dat",
+      "title": "Đổi giao diện và xem nhật ký",
+      "steps": [
+        "Mở Giao diện để chọn font hoặc Nhật ký để tra thao tác",
+        "Chọn theo nhu cầu của trình duyệt đang dùng"
+      ],
+      "note": "Kết quả cần kiểm tra: Thẻ font không vượt khỏi khối nội dung ở màn hình nhỏ.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat"
+        }
+      ],
+      "keywords": "QA198",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA199",
+      "evidenceId": "QA199",
+      "topic": "cai-dat",
+      "title": "Xem dung lượng và sao lưu",
+      "steps": [
+        "Mở Lưu trữ và sao lưu",
+        "Kiểm tra nguồn lưu, trạng thái công việc và các bản đã có"
+      ],
+      "note": "Kết quả cần kiểm tra: Các nút tải và trạng thái nằm trong vùng đọc được.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/cai-dat/luu-tru"
+        }
+      ],
+      "keywords": "QA199",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    },
+    {
+      "id": "case-QA200",
+      "evidenceId": "QA200",
+      "topic": "sua-sai",
+      "title": "Tra cứu hướng dẫn theo việc hoặc tình huống",
+      "steps": [
+        "Chọn chủ đề hoặc tìm bằng từ khóa, thông báo hay mã ca kiểm thử",
+        "Đọc các bước và kết quả cần kiểm tra"
+      ],
+      "note": "Kết quả cần kiểm tra: Sổ tay mở được trên cả máy tính và điện thoại.",
+      "links": [
+        {
+          "label": "Mở chức năng liên quan",
+          "href": "/huong-dan"
+        }
+      ],
+      "keywords": "QA200",
+      "verification": {
+        "status": "passed",
+        "method": "Giao diện và nội dung ở ba kích thước"
+      },
+      "audience": "Người dùng"
+    }
+  ],
+  "scope": "Hướng dẫn bám theo phiên bản được kiểm tra tại localhost. Bộ 200 ca gồm 150 kiểm tra máy chủ, 12 luồng thao tác, 8 tình huống phục hồi và 30 nhóm màn hình; mỗi nhóm màn hình được xem ở ba kích thước. Đây không phải xác nhận mọi tình huống ngoài thực tế hoặc nghiệm thu dịch vụ cloud."
+}

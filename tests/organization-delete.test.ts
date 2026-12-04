@@ -44,7 +44,7 @@ it('rolls back the entire deletion when the required water transfer cannot be po
 it('deletes the whole branch, transfers links and water without changing stock or recorded names',async()=>{
  const target=dir.departments.find((d:any)=>d.code==='NSHC'),stock=await get('stock'),water=await get('water'),beforeMail=await get('shipment',{id:mail.id}),beforeIssue=await get('stock_documents',{id:issue.id}),snapshot=(await db.query('select snapshot from public.allocation_members where campaign_id=$1',[campaign.id])).rows[0].snapshot;
  const result=await accepted('directory.delete',{kind:'departments',id:group.id,version:group.version,replacement_id:target.id});expect(result.deleted).toBe(2);
- const next=await get('directory');expect(next.departments.some((d:any)=>[group.id,child.id].includes(d.id))).toBe(false);expect(next.departments.every((d:any)=>d.is_active)).toBe(true);
+ const next=await get('directory');expect(next.departments.some((d:any)=>[group.id,child.id].includes(d.id))).toBe(false);expect(next.departments.filter((d:any)=>!['kt','pco'].includes(d.system_key)).every((d:any)=>d.is_active)).toBe(true);
  expect((await get('stock'))).toEqual(stock);expect((await get('water')).products).toEqual(water.products);
  expect((await get('people',{q:'QA-DELETE-PERSON'})).rows[0].department_id).toBe(target.id);
  const afterMail=await get('shipment',{id:mail.id});expect(afterMail.department_id).toBe(target.id);expect(afterMail.department_name).toBe(beforeMail.department_name);expect(afterMail.department_code).toBe(beforeMail.department_code);

@@ -6,6 +6,8 @@ import {DateField} from '@/components/date-field';
 import {date} from '@/lib/format';
 import type {Row} from '@/lib/types';
 
+export function WaterSettingsContent({data}:{data:Row}){return <><section className="panel" id="nha-cung-cap"><div className="panel-heading"><div><h2>Nhà cung cấp nước</h2><p>Thêm hoặc sửa nhanh bằng tên và số điện thoại</p></div><WaterSupplierForm/></div><div className="table-wrap"><table><thead><tr><th>Tên nhà cung cấp</th><th>Điện thoại</th><th>Trạng thái</th><th scope="col"><span className="sr-only">Thao tác</span></th></tr></thead><tbody>{data.suppliers.map((s:Row)=><tr key={s.id}><td>{s.name}</td><td>{s.phone||'—'}</td><td>{s.is_active?'Đang sử dụng':'Đã ngừng'}</td><td><WaterSupplierForm initial={s}/></td></tr>)}</tbody></table>{!data.suppliers.length&&<p className="water-empty">Chưa có nhà cung cấp nước.</p>}</div></section><WaterSetup data={data}/></>;}
+
 export function WaterSetup({data}:{data:Row}){
  const cmd=useCommand(),init=useCommand(),[k,setK]=useState(data.settings.bottles_per_case??''),[thresholds,setThresholds]=useState<Row>(Object.fromEntries(data.products.map((p:Row)=>[p.id,p.threshold]))),[day,setDay]=useState(data.today),[agreed,setAgreed]=useState(false),[opening,setOpening]=useState<Row>(()=>Object.fromEntries(data.products.map((p:Row)=>[p.id,{cases:'',units:''}])));
  const patch=(id:string,key:string,value:string)=>setOpening(v=>({...v,[id]:{...v[id],[key]:value}}));

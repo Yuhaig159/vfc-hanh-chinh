@@ -15,6 +15,9 @@ export async function initializeStock(db,data,{actor,replaceExisting=false}={}){
   if(!replaceExisting&&(await tx.query('select 1 from public.stock_ledger limit 1')).rows.length)throw new Error('Refusing to replace an existing ledger');
   const allocations=(await tx.query("select to_regclass('public.allocation_deliveries') present")).rows[0].present;
   if(allocations&&(await tx.query('select 1 from public.allocation_deliveries union all select 1 from public.allocation_recipes limit 1')).rows.length)throw new Error('Refusing to replace stock linked to allocation data');
+  const cycleTables=['allocation_cycle_choices','allocation_cycle_reservations','allocation_cycle_order_lines','allocation_cycle_receipts','allocation_cycle_handover_lines','allocation_cycle_handovers','allocation_cycle_exchanges','allocation_cycle_orders'];
+  const cyclePresent=(await tx.query("select to_regclass('public.allocation_cycle_orders') present")).rows[0].present;
+  if(cyclePresent){for(const table of cycleTables)if((await tx.query('select 1 from public.'+table+' limit 1')).rows.length)throw new Error('Refusing to replace stock linked to annual planning data');}
   if(!actor)actor=(await tx.query('select user_id from public.app_members where is_active order by user_id limit 1')).rows[0]?.user_id;
   if(!actor)throw new Error('An active member is required');
   await tx.query("select set_config('request.jwt.claim.sub',$1,true)",[actor]);
@@ -24,7 +27,7 @@ export async function initializeStock(db,data,{actor,replaceExisting=false}={}){
   archive.audit=(await tx.query("select coalesce(jsonb_agg(to_jsonb(t)),'[]') data from public.audit_events t where object_type in('stock','count','period','items','groups','conversions','source_review')")).rows[0].data;
   archive.attachments=(await tx.query("select coalesce(jsonb_agg(to_jsonb(t)),'[]') data from public.attachments t where object_type='stock'")).rows[0].data;
   await tx.query('insert into private.initial_stock_archive(reason,payload) values($1,$2::jsonb)',['Khởi tạo tồn kho theo số chốt ngày 26/11/2026',JSON.stringify(archive)]);
-  await tx.exec('truncate '+(allocations?'public.allocation_deliveries,':'')+'public.stock_initial_records,public.stock_count_lines,public.stock_counts,public.stock_period_snapshots,public.stock_periods,public.stock_ledger,public.stock_balances,public.stock_document_lines,public.stock_documents,public.item_unit_conversions,public.items,public.item_groups restart identity');
+  await tx.exec('truncate '+(cyclePresent?cycleTables.map(t=>'public.'+t).join(',')+',':'')+(allocations?'public.allocation_deliveries,':'')+'public.stock_initial_records,public.stock_count_lines,public.stock_counts,public.stock_period_snapshots,public.stock_periods,public.stock_ledger,public.stock_balances,public.stock_document_lines,public.stock_documents,public.item_unit_conversions,public.items,public.item_groups restart identity');
   await tx.exec("alter table public.audit_events disable trigger audit_immutable;delete from public.audit_events where object_type in('stock','count','period','items','groups','conversions','source_review');alter table public.audit_events enable trigger audit_immutable;");
   await tx.exec("delete from public.attachments where object_type='stock';delete from public.operation_requests where op_type like 'stock.%' or op_type like 'count.%' or op_type like 'period.%' or op_type='source.review';delete from public.doc_counters where prefix in('NK','XK','NL','TD','DC','CK','DP','KK');");
   const unit=(await tx.query("insert into public.units(code,name) values('DV','Đơn vị') on conflict(code) do update set code=excluded.code returning id")).rows[0].id;

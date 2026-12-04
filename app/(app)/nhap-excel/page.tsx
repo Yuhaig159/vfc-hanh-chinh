@@ -1,2 +1,2 @@
 import {redirect} from 'next/navigation';
-export default function PreviousImportPage(){redirect('/cai-dat/nhap-du-lieu');}
+export default function PreviousImportPage(){redirect('/danh-muc/nhan-su?setup=import&importKind=employees');}

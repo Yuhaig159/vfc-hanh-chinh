@@ -11,7 +11,7 @@
 .page-actions{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
 .panel-heading{flex-wrap:wrap}
 .tabs{max-width:100%;gap:clamp(14px,1.5vw,26px);scrollbar-width:thin}
-.table-wrap{overscroll-behavior-x:contain;scrollbar-width:thin}
+.table-wrap{position:relative;overscroll-behavior-x:contain;scrollbar-width:thin}
 .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .filters>*{max-width:100%}
 .filter-field{min-width:100px;max-width:100%}

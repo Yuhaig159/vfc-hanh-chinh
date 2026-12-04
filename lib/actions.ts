@@ -41,7 +41,7 @@ export async function logoutAction(){
 function validate(op:string,p:Row){
  if(op.startsWith('blob.')||op==='attachment.add_blob'||op==='attachment.add')throw new AppError('NOT_MEMBER');
  if(JSON.stringify(p).length>6_000_000)throw new AppError('VALIDATION');
- const walk=(v:unknown,depth=0)=>{if(depth>10)throw new AppError('VALIDATION');if(typeof v==='string'&&v.length>4000)throw new AppError('VALIDATION');if(typeof v==='number'&&!Number.isSafeInteger(v)&&!Number.isFinite(v))throw new AppError('VALIDATION');if(Array.isArray(v)){if(v.length>5000)throw new AppError('VALIDATION');v.forEach(x=>walk(x,depth+1));}else if(v&&typeof v==='object')Object.values(v).forEach(x=>walk(x,depth+1));};walk(p);
+ const walk=(v:unknown,depth=0)=>{if(depth>10)throw new AppError('VALIDATION');if(typeof v==='string'&&v.length>4000)throw new AppError('VALIDATION');if(typeof v==='number'&&!Number.isSafeInteger(v)&&!Number.isFinite(v))throw new AppError('VALIDATION');if(Array.isArray(v)){if(v.length>(['allocation.batch_deliver','allocation.annual_quantities'].includes(op)?28000:5000))throw new AppError('VALIDATION');v.forEach(x=>walk(x,depth+1));}else if(v&&typeof v==='object')Object.values(v).forEach(x=>walk(x,depth+1));};walk(p);
  if(op==='shipment.save'){
   z.object({status:z.enum(['draft','sent']),sender_name:z.string().max(240).optional(),cost_status:z.enum(['unknown','estimated','confirmed']),recipient_phone:z.string().max(40).optional(),tracking_code:z.string().max(100).nullable().optional()}).passthrough().parse(p);
   if(p.cost_status!=='unknown')z.coerce.number().int().min(0).max(1_000_000_000_000).parse(p.cost_amount);

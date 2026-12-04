@@ -1,0 +1,71 @@
+'use client';
+import Link from 'next/link';
+import {useState} from 'react';
+import {ArrowLeft,ArrowRight,Check,Printer} from 'lucide-react';
+import {ModuleSettingsButton} from '@/components/module-settings';
+import {ActionBar} from '@/components/action-bar';
+import {Modal,useCommand,Busy} from '@/components/ui';
+import {DepartmentSelect} from '@/components/department-select';
+import {DateField} from '@/components/date-field';
+import {date,quantity} from '@/lib/format';
+import {allocationCategoryRank,allocationKinds} from '@/lib/allocations';
+import {InlineWorkProfile,ReadinessChoice,useAllocationWorkflow} from './workflow-fields';
+import type {Directory,Row} from '@/lib/types';
+
+const steps=['Chọn đơn vị và đồ','Kiểm tra sẵn sàng','Bảng giao','In ký nhận'];
+const issueCount=(data:Row)=>Object.values(data.issues??{}).reduce<number>((n,v)=>n+Number(v),0);
+
+export function CampaignWizard({directory,config,stock,initial}:{directory:Directory;config:Row;stock:Row[];initial?:Row}){
+ const [kind,setKind]=useState(initial?.kind??'periodic'),[approval,setApproval]=useState<Row>({reason:initial?.reason??'',manager_name:initial?.manager_name??'',confirmation_note:initial?.confirmation_note??''}),[showAll,setShowAll]=useState(false),[open,setOpen]=useState(false),[step,setStep]=useState(1),[name,setName]=useState(initial?.name??''),[department,setDepartment]=useState(''),[cats,setCats]=useState<string[]>(initial?.category_ids??[]),[cutoff,setCutoff]=useState(initial?.cutoff??directory.today),[campaign,setCampaign]=useState<Row|null>(initial??null),[page,setPage]=useState(1),[picks,setPicks]=useState<Row>({}),[day,setDay]=useState(directory.today),[handover,setHandover]=useState('unit'),[receiver,setReceiver]=useState(''),[result,setResult]=useState<Row|null>(null),cmd=useCommand();
+ const load=useAllocationWorkflow(campaign?{id:campaign.id,page,limit:100}:{department,categories:cats.join(','),date:cutoff,kind,page,limit:100},open&&step>=2),data=load.data;
+ const chosen=Object.values(picks).filter((r:Row)=>Number(r.quantity)>0),categories=config.categories.filter((c:Row)=>cats.includes(c.id)).sort((a:Row,b:Row)=>allocationCategoryRank(a.id)-allocationCategoryRank(b.id));
+ const key=(person:string,category:string)=>person+':'+category;
+ function start(){cmd.clear();setKind(initial?.kind??'periodic');setApproval({reason:initial?.reason??'',manager_name:initial?.manager_name??'',confirmation_note:initial?.confirmation_note??''});setName(initial?.name??'');setCampaign(initial??null);setCats(initial?.category_ids??[]);setCutoff(initial?.cutoff??directory.today);setStep(initial?2:1);setPage(1);setPicks({});setResult(null);setOpen(true);}
+ function close(){if(!cmd.busy)setOpen(false);}
+ async function enterMatrix(){
+  if(!data||issueCount(data)>0)return;
+  if(!campaign){const unit=directory.departments.find(d=>d.id===department);const created=await cmd.run('allocation.campaign_create',{name:name.trim()||'Cấp đồng phục '+(unit?.name??'toàn công ty')+' ngày '+date(cutoff),year:Number(cutoff.slice(0,4)),cutoff,kind,...approval,department,category_ids:cats},'Đã lưu đợt cấp.');if(!created)return;setCampaign(created);}
+  setPage(1);setStep(3);cmd.clear();
+ }
+ function pick(row:Row,category:Row,quantity:string){const ev=row.evaluations.find((e:Row)=>e.category.id===category.id)?.evaluation;if(!ev)return;setPicks(old=>{const next={...old},id=key(row.employee_id,category.id);if(!quantity||Number(quantity)===0)delete next[id];else next[id]={employee_id:row.employee_id,employee_version:row.snapshot.version,category_id:category.id,quantity,size:row.snapshot.size_profile?.[category.id]??'',components:ev.recipe?.components};return next;});}
+ async function deliver(){if(!campaign||!data||!chosen.length)return;const r=await cmd.run('allocation.batch_deliver',{id:campaign.id,version:data.campaign.version,date:day,handover_mode:handover,receiver_name:receiver,acknowledged:false,rows:chosen.map((row:Row)=>({...row,quantity:Number(row.quantity)}))},'Đã ghi giao và xuất kho.');if(r){setResult(r);setStep(4);}}
+ const paging=data&&data.total>100?<div className="allocation-workflow-paging"><span>{quantity(data.total)} người · Trang {page}/{Math.ceil(data.total/100)}</span><div><button type="button" className="button secondary small" disabled={page<=1} onClick={()=>setPage(n=>n-1)}>Trang trước</button><button type="button" className="button secondary small" disabled={page*100>=data.total} onClick={()=>setPage(n=>n+1)}>Trang sau</button></div></div>:null;
+ return <>
+  <button className="button primary" onClick={start}>{initial?'Tiếp tục cấp theo đợt':'Cấp theo đợt'}</button>
+  <Modal wide className="allocation-wizard" open={open} onClose={close} title={step===4?'Đã ghi giao đồng phục':'Cấp theo đợt'}>
+   <ol className="allocation-wizard-steps" aria-label="Các bước cấp theo đợt">{steps.map((label,index)=><li key={label} aria-current={step===index+1?'step':undefined} className={step===index+1?'current':step>index+1?'done':''}><span>{step>index+1?<Check size={14} aria-hidden="true"/>:index+1}</span>{label}</li>)}</ol>
+   {step===1&&<form onSubmit={e=>{e.preventDefault();if(cats.length){setStep(2);setPage(1);}}}>
+    <div className="form-grid"><label className="field"><span>Đơn vị cần cấp</span><DepartmentSelect aria-label="Đơn vị cần cấp" departments={directory.departments} allowGroups value={department} onChange={e=>setDepartment(e.target.value)} emptyLabel="Toàn công ty"/></label><label className="field"><span>Ngày chốt danh sách *</span><DateField value={cutoff} required onChange={setCutoff}/></label><label className="field span-2"><span>Tên đợt (có thể để trống)</span><input value={name} maxLength={240} onChange={e=>setName(e.target.value)} placeholder="Tự đặt theo đơn vị và ngày chốt"/></label></div>
+    <fieldset className="allocation-category-choices"><legend>Loại đồ cần cấp *</legend>{[...config.categories].sort((a:Row,b:Row)=>allocationCategoryRank(a.id)-allocationCategoryRank(b.id)).map((c:Row)=><label className="check-label" key={c.id}><input type="checkbox" checked={cats.includes(c.id)} onChange={e=>setCats(old=>e.target.checked?[...old,c.id]:old.filter(id=>id!==c.id))}/>{c.name}</label>)}</fieldset>
+    <details className="allocation-inline-profile"><summary>Nâng cao</summary><div className="form-grid"><label className="field"><span>Hình thức cấp</span><select value={kind} onChange={e=>setKind(e.target.value)}>{Object.entries(allocationKinds).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>{kind!=='periodic'&&([['reason','Lý do cấp thêm'],['manager_name','Người quản lý đã đồng ý'],['confirmation_note','Căn cứ đã có']] as [string,string][]).map(([id,label])=><label className="field" key={id}><span>{label} *</span><input required maxLength={1000} value={approval[id]} onChange={e=>setApproval(old=>({...old,[id]:e.target.value}))}/></label>)}</div></details>
+    <p className="form-note">Bước sau sẽ gom người thiếu công việc, thiếu cỡ và những loại chưa chọn mặt hàng để sửa ngay tại đây.</p>
+    <ActionBar className="dialog-actions"><button type="button" className="button secondary" onClick={close}>Đóng</button><button className="button primary" disabled={!cats.length||!cutoff}>Kiểm tra sẵn sàng<ArrowRight size={16}/></button></ActionBar>
+   </form>}
+   {step===2&&<div>
+    {load.loading&&<p role="status">Đang kiểm tra danh sách…</p>}{load.error&&<p className="notice error" role="alert">{load.error}</p>}
+    {data&&<>
+     <div className="allocation-readiness-summary"><strong>{quantity(data.total)} người trong đợt</strong><span>{data.issues.profile} người thiếu công việc</span><span>{data.issues.size} chỗ thiếu cỡ</span><span>{data.issues.item} chỗ chưa chọn mặt hàng</span></div>
+     {issueCount(data)===0?<div className="notice success"><Check size={18}/><span>Danh sách đã sẵn sàng. Sang bảng giao để nhập số thực phát cho từng người.</span></div>:<p className="form-note">Sửa các mục dưới đây rồi lưu. Cùng loại, giới tính và cỡ sẽ dùng lại mặt hàng vừa chọn.</p>}
+     <label className="check-label allocation-show-ready"><input type="checkbox" checked={showAll} onChange={e=>setShowAll(e.target.checked)}/>Xem cả người đã đủ thông tin để sửa nếu cần</label>
+     {data.rows.filter((r:Row)=>showAll||r.evaluations.some((e:Row)=>['needs_profile','needs_size','needs_recipe','needs_review'].includes(e.evaluation.status))).map((r:Row)=><section className="allocation-readiness-person" key={r.employee_id}><div className="allocation-readiness-heading"><h3>{r.snapshot.full_name}</h3><span>{r.snapshot.employee_code} · {r.snapshot.department_name}</span></div>
+      <InlineWorkProfile key={'profile-'+r.snapshot.version} person={r.snapshot} expanded={r.evaluations.some((e:Row)=>e.evaluation.status==='needs_profile')} onSaved={load.reload}/>
+      {r.evaluations.filter((e:Row)=>['needs_size','needs_recipe'].includes(e.evaluation.status)||showAll&&['ready_line','as_needed'].includes(e.evaluation.status)).map((e:Row)=><ReadinessChoice key={r.snapshot.version+'-'+e.category.id} row={e} person={r.snapshot} onSaved={load.reload} directory={directory} config={{...config,recipes:data.recipes??config.recipes}} stock={stock}/>)}
+      {r.evaluations.filter((e:Row)=>e.evaluation.status==='needs_review').map((e:Row)=><p className="notice warning" key={e.category.id}>{e.category.name}: {e.evaluation.reason} <ModuleSettingsButton module="allocation" focus="policy" className="text-button" label="Mở Nâng cao"/></p>)}
+     </section>)}{paging}
+    </>}{cmd.feedback}
+    <ActionBar className="dialog-actions"><button className="button secondary" type="button" disabled={cmd.busy} onClick={()=>{if(initial)close();else{setCampaign(null);setStep(1);}}}><ArrowLeft size={16}/>{initial?'Đóng':'Chọn lại phạm vi'}</button><button type="button" className="button primary" disabled={cmd.busy||load.loading||!data||data.total===0||issueCount(data)>0} onClick={()=>void enterMatrix()}><Busy busy={cmd.busy}>Sang bảng giao<ArrowRight size={16}/></Busy></button></ActionBar>
+   </div>}
+   {step===3&&<form onSubmit={e=>{e.preventDefault();void deliver();}}>
+    <p className="form-note">Mỗi hàng là một người, mỗi cột là một loại đồ. Tích món thực giao và sửa số lượng nếu cần. Các trang được ghi trong cùng một lần.</p>
+    {load.loading&&<p role="status">Đang mở bảng giao…</p>}{load.error&&<p className="notice error" role="alert">{load.error}</p>}
+    {data&&<>
+     <div className="allocation-matrix-tools"><button className="button secondary small" type="button" onClick={()=>{const next={...picks};for(const row of data.rows)for(const e of row.evaluations)if(e.evaluation.recipe&&e.evaluation.status==='ready_line'&&Number(e.evaluation.remaining)>0)next[key(row.employee_id,e.category.id)]={employee_id:row.employee_id,employee_version:row.snapshot.version,category_id:e.category.id,quantity:String(e.evaluation.remaining),size:row.snapshot.size_profile?.[e.category.id]??'',components:e.evaluation.recipe.components};setPicks(next);}}>Điền phần còn được nhận trên trang</button><strong>{chosen.length} món đã chọn trong toàn đợt</strong></div>
+     <div className="table-wrap allocation-matrix"><table><thead><tr><th>Người nhận</th>{categories.map((c:Row)=><th key={c.id}>{c.name}<small>{c.unit}</small></th>)}</tr></thead><tbody>{data.rows.map((row:Row)=><tr key={row.employee_id}><th scope="row"><strong>{row.snapshot.full_name}</strong><small>{row.snapshot.employee_code}</small></th>{categories.map((c:Row)=>{const ev=row.evaluations.find((e:Row)=>e.category.id===c.id)?.evaluation,id=key(row.employee_id,c.id),enabled=ev?.recipe&&['ready_line','as_needed'].includes(ev.status);return <td key={c.id}>{enabled?<><label className="allocation-matrix-input"><input type="checkbox" aria-label={'Giao '+c.name+' cho '+row.snapshot.employee_code} checked={!!picks[id]} onChange={e=>pick(row,c,e.target.checked?String(ev.remaining??1):'')}/><input type="number" aria-label={'Số giao '+c.name+' '+row.snapshot.employee_code} min="0" max={ev.remaining??1000000} step="1" value={picks[id]?.quantity??''} onChange={e=>pick(row,c,e.target.value)}/></label><small>{ev.remaining==null?'Theo lượng thủ kho nhập':'Còn được nhận '+ev.remaining}</small><small>{row.snapshot.size_profile?.[c.id]??''}</small></>:<small>{ev?.status==='exhausted'?'Đã cấp đủ':ev?.status==='not_applicable'?'Không thuộc diện':'Cần bổ sung thông tin'}</small>}</td>;})}</tr>)}</tbody></table></div>{paging}
+    </>}
+    <div className="form-grid allocation-handover-fields"><label className="field"><span>Ngày giao thực tế *</span><DateField value={day} required max={directory.today} onChange={setDay}/></label><label className="field"><span>Giao cho</span><select value={handover} onChange={e=>setHandover(e.target.value)}><option value="unit">Đầu mối đơn vị theo danh sách</option><option value="direct">Trực tiếp từng người</option></select></label>{handover==='unit'&&<label className="field span-2"><span>Người nhận thay đơn vị *</span><input required maxLength={240} value={receiver} onChange={e=>setReceiver(e.target.value)}/></label>}</div>
+    {cmd.feedback}<ActionBar className="dialog-actions"><button className="button secondary" type="button" disabled={cmd.busy} onClick={()=>{setStep(2);setPicks({});load.reload();}}><ArrowLeft size={16}/>Kiểm tra lại</button><button className="button primary" disabled={cmd.busy||load.loading||!data||!chosen.length||day<cutoff||day>directory.today||chosen.some((r:Row)=>!Number.isInteger(Number(r.quantity))||Number(r.quantity)<1)}><Busy busy={cmd.busy}>Ghi giao một lần cho {new Set(chosen.map((r:Row)=>r.employee_id)).size} người</Busy></button></ActionBar>
+   </form>}
+   {step===4&&result&&<div className="allocation-campaign-done"><Check size={32} aria-hidden="true"/><h3>Đã ghi giao cho {result.documents.length} người</h3><p>Mỗi người có một phiếu xuất gồm đủ các món đã chọn. In danh sách để thu chữ ký.</p><Link className="button primary" href={'/kho/dong-phuc/'+result.id+'/ky-nhan'}><Printer size={16}/>In danh sách ký nhận</Link><Link className="text-link" href={'/kho/dong-phuc/'+result.id}>Xem đợt đã giao</Link><ActionBar className="dialog-actions"><button type="button" className="button secondary" onClick={close}>Hoàn tất</button></ActionBar></div>}
+  </Modal>
+ </>;
+}

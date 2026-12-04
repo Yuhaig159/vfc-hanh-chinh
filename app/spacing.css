@@ -1,0 +1,40 @@
+/* Shared screen spacing. Printed receipts keep their own page geometry. */
+.import-guidance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:0 0 24px;font-size:14px;line-height:1.65}
+.import-guidance section{min-width:0}.import-guidance h3{font-size:14px;margin:0 0 10px}.import-guidance ul{margin:0;padding-left:18px;color:var(--muted)}.import-guidance li+li{margin-top:6px}.import-guidance p{margin:0}.import-guidance strong{font-weight:600}.import-guidance details{margin-top:12px}.import-guidance summary{cursor:pointer;color:var(--green);font-weight:600}.import-guidance details p{margin-top:8px;color:var(--muted)}
+.import-check-action{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px}.import-check-action>span{font-size:13px;color:var(--muted)}
+@media(max-width:700px){.import-guidance{grid-template-columns:minmax(0,1fr);gap:20px}.import-check-action>span{flex-basis:100%}}
+:root{--space-page:32px;--space-card:24px;--space-section:24px;--space-field:20px;--space-control:12px}
+@media screen{
+ .workspace-scroll,.workspace-actions{scrollbar-gutter:stable both-edges;scrollbar-width:thin}
+ .main-content{padding:var(--space-page)}
+ .page-heading{gap:16px 24px;margin-bottom:var(--space-section)}.page-actions{gap:var(--space-control)}
+ .panel-heading{padding:20px var(--space-card);gap:16px}.settings-body,.form-section,.detail-body{padding:var(--space-card)}
+ .filters{padding:20px var(--space-card);gap:16px;align-items:flex-end}.filter-field>span{margin-bottom:8px;line-height:1.5}.filters>.button{flex-shrink:0}
+ .field{margin-bottom:var(--space-field)}.field>span:first-child{margin-bottom:8px}.form-grid{gap:20px 24px}.form-grid>.field{margin-bottom:0}
+ .table-wrap th,.table-wrap td{padding:12px 16px}.table-wrap th:first-child,.table-wrap td:first-child{padding-left:var(--space-card)}.table-wrap th:last-child,.table-wrap td:last-child{padding-right:var(--space-card)}
+ .table-foot{padding:16px var(--space-card);gap:16px;flex-wrap:wrap}.panel-subnote{padding-inline:var(--space-card);line-height:1.65}
+ .workspace-actions{padding-inline:calc(var(--space-page) + var(--space-card))}.action-bar{gap:var(--space-control);padding-block:16px}.action-bar.form-actions,.action-bar.dialog-actions{gap:var(--space-control);padding-block:16px}
+ .dialog{--dialog-inset:24px;max-height:calc(100dvh - 32px)}.dialog>.dialog-title{padding:20px var(--dialog-inset);gap:20px}.dialog-body{padding:var(--space-card) var(--dialog-inset)}.dialog-footer{padding-inline:var(--dialog-inset)}.dialog-footer .action-bar{padding-block:16px;gap:var(--space-control)}
+ .dialog-body form>.form-grid{gap:20px 24px;margin-bottom:24px}.dialog-body form>.form-grid>.field{margin-bottom:0}
+ .module-settings-window .dialog-body{padding:var(--dialog-inset)}.module-settings-window .settings-body,.module-settings-window .panel-heading{padding:var(--space-card)}
+ .module-settings-window .water-settings{gap:var(--space-section);margin-top:var(--space-section)}.module-settings-content>.panel,.module-settings-window .water-settings>.panel{margin-bottom:var(--space-section)}
+ .cycle-heading,.cycle-plan-bar{gap:var(--space-section)}.cycle-todo,.cycle-tools,.cycle-filters,.cycle-order-heading{padding:var(--space-card)}.cycle-tools,.cycle-heading-actions,.module-settings-tools{gap:var(--space-control)}
+ .cycle-section{margin-inline:var(--space-card);margin-bottom:var(--space-section);padding-top:20px}.cycle-choice{gap:20px;padding-block:20px}.cycle-todo-links{gap:16px}.cycle-row-actions{gap:12px}
+ .allocation-tasks ul{padding-inline:var(--space-card)}.allocation-person-picker{padding-inline:var(--space-card)}.allocation-recipe-part .field>:is(span,label):first-child{min-height:42px;display:flex;align-items:flex-end}
+ .settings-account{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-section)}.settings-account .panel-heading{padding:20px var(--space-card)}.settings-account .settings-body{padding:0 var(--space-card) var(--space-card)}
+ .water-selection-row{padding-block:16px;gap:24px}.module-tabs-toolbar{gap:16px;margin-bottom:var(--space-section)}.backup-actions,.detail-buttons{gap:var(--space-control)}
+ .form-feedback:not(:empty),.draft-notice{padding-inline:var(--space-card)}
+ .font-options{min-inline-size:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));padding:0 var(--space-card) var(--space-card)}
+ .water-events{padding-inline:var(--space-card)}.water-event>div{min-width:0}
+ .report-summary{padding:16px var(--space-card)}.report-summary>span{white-space:normal;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px;min-width:0;max-width:100%}.report-summary strong{margin-left:0;overflow-wrap:anywhere}
+}
+@media screen and (max-width:1180px){:root{--space-page:24px;--space-card:20px}.dialog{--dialog-inset:20px}}
+@media screen and (max-width:800px){:root{--space-page:16px;--space-card:16px;--space-section:20px;--space-field:18px}.page-heading{gap:16px;margin-bottom:20px}.dialog{--dialog-inset:16px;max-height:calc(100dvh - 24px)}.dialog.wide,.dialog.module-settings-window{width:calc(100vw - 24px)}.dialog>.dialog-title{padding-block:18px;gap:16px}.dialog-body form>.form-grid{gap:18px 20px;margin-bottom:20px}.filters{padding-block:16px;gap:14px}.table-foot{padding-block:14px}.table-wrap th,.table-wrap td{padding-block:12px}.settings-account{grid-template-columns:minmax(0,1fr);max-width:none}.module-settings-window .water-settings{gap:0}.allocation-recipe-part .field>:is(span,label):first-child{min-height:22px}.cycle-choice{padding-block:18px}.water-selection-row{padding-block:14px;gap:10px}.action-bar .form-note{line-height:1.6}}
+@media screen and (max-width:800px){.water-event{flex-wrap:wrap;gap:12px}.water-event>div{flex:1 1 100%}.water-event-actions{align-items:flex-start;flex-direction:row;flex-wrap:wrap}.water-event-actions .button{white-space:normal;text-align:left;overflow-wrap:anywhere}}
+@media screen {
+ .handbook-modes{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+ .handbook-modes>span,.handbook-verification{font-size:13px;color:var(--muted)}
+ .handbook-modes>span{margin-left:auto}
+ .handbook-verification{margin:0 0 16px}
+ @media(max-width:800px){.handbook-modes>span{margin-left:0;width:100%}}
+}
